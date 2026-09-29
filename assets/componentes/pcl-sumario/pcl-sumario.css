@@ -1,0 +1,24 @@
+pcl-sumario {
+  display: block;
+}
+
+@media (min-width: 992px) {
+  pcl-sumario {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+pcl-sumario .titulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.75rem;
+}
+
+pcl-sumario li {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
