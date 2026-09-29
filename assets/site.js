@@ -11,6 +11,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcl-botao-tema",
     "pcl-menu",
     "pcl-rodape",
+    "pcl-apresentacao",
   ];
 
   const carregar = (caminho) => {
