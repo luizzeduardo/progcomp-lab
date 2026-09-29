@@ -1,0 +1,14 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1;
+}
+
+/* Âncoras não ficam escondidas atrás do menu fixo. */
+[id] {
+  scroll-margin-top: 5rem;
+}
