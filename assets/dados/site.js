@@ -2,6 +2,8 @@
 const SITE = {
   nome: "ProgComp Lab",
   slogan: "Algoritmos de programação competitiva, explicados passo a passo.",
+  descricao:
+    "Das estruturas básicas ao Aho-Corasick: explicações em português, código C++ testado e problemas para praticar em cada tópico.",
 
   secoes: [
     {

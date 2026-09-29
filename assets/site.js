@@ -10,7 +10,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcl-icone",
     "pcl-botao-tema",
     "pcl-menu",
-    "pcl-apresentacao",
+    "pcl-destaque",
     "pcl-lista-secoes",
     "pcl-card-topico",
     "pcl-pagina-topico",
