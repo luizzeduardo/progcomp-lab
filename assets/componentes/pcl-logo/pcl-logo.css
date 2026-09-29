@@ -1,0 +1,36 @@
+pcl-logo {
+  --pcl-logo-principal: #082e45;
+  --pcl-logo-contraste: #ffffff;
+  display: inline-block;
+  line-height: 0;
+}
+
+/* No tema escuro as cores se invertem, para o azul-escuro não sumir no fundo. */
+[data-bs-theme="dark"] pcl-logo {
+  --pcl-logo-principal: #d7e3ee;
+  --pcl-logo-contraste: #082e45;
+}
+
+pcl-logo svg {
+  width: 100%;
+  height: auto;
+}
+
+pcl-logo .circulo {
+  fill: var(--pcl-logo-principal);
+}
+
+pcl-logo .simbolo {
+  fill: none;
+  stroke: var(--pcl-logo-contraste);
+  stroke-width: 16;
+  stroke-linejoin: miter;
+}
+
+pcl-logo .nome {
+  fill: var(--pcl-logo-principal);
+  font-family: "Bahnschrift", "Oswald", "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  font-size: 151px;
+  font-stretch: condensed;
+  font-weight: 700;
+}
