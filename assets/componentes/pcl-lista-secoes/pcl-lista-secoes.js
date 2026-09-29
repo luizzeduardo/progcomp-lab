@@ -18,7 +18,7 @@ class PclListaSecoes extends HTMLElement {
   #secao(secao, topicos) {
     return html`
       <section class="mb-5" id="${secao.id}">
-        <h2 class="h3 mb-1">${secao.titulo}</h2>
+        <h3 class="h4 mb-1">${secao.titulo}</h3>
         <p class="text-body-secondary mb-3">${secao.descricao}</p>
         <div class="row g-3">
           ${topicos.map(

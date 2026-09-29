@@ -11,11 +11,24 @@
   <body>
     <pcl-menu></pcl-menu>
 
-    <main class="container py-5">
-      <pcl-apresentacao></pcl-apresentacao>
-      <pcl-lista-secoes></pcl-lista-secoes>
-    </main>
+    <main>
+      <pcl-destaque></pcl-destaque>
 
+      <div class="container py-5">
+        <section id="trilha" class="mb-5 pb-3">
+          <h2 class="h3 mb-1">Por onde começar</h2>
+          <p class="text-body-secondary mb-4">Uma ordem sugerida de estudo: cada etapa usa ideias das anteriores.</p>
+          <pcl-trilha></pcl-trilha>
+        </section>
+
+        <section id="topicos">
+          <h2 class="h3 mb-4">Todos os tópicos</h2>
+          <pcl-busca-topicos>
+            <pcl-lista-secoes></pcl-lista-secoes>
+          </pcl-busca-topicos>
+        </section>
+      </div>
+    </main>
 
     <script src="assets/site.js"></script>
   </body>
