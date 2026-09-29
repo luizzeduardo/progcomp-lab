@@ -1,0 +1,34 @@
+// <pcl-card-topico topico="grafos"></pcl-card-topico>
+class PclCardTopico extends HTMLElement {
+  connectedCallback() {
+    const topico = Topicos.buscar(this.getAttribute("topico"));
+
+    if (!topico) {
+      console.warn(`pcl-card-topico: tópico "${this.getAttribute("topico")}" não existe em dados/site.js.`);
+      return;
+    }
+
+    const disponivel = Topicos.disponivel(topico);
+
+    this.innerHTML = html`
+      <div class="card h-100 ${disponivel ? "" : "em-breve"}">
+        <div class="card-body">
+          <pcl-icone class="icone" nome="${topico.icone}"></pcl-icone>
+          <h3 class="h5 card-title">${disponivel ? this.#link(topico) : this.#emBreve(topico)}</h3>
+          <p class="card-text text-body-secondary mb-0">${topico.resumo}</p>
+        </div>
+      </div>`;
+  }
+
+  // stretched-link faz o card inteiro ser clicável.
+  #link(topico) {
+    return html`
+      <a class="stretched-link text-reset text-decoration-none" href="${Rotas.topico(topico)}">${topico.titulo}</a>`;
+  }
+
+  #emBreve(topico) {
+    return html`${topico.titulo} <span class="badge text-bg-secondary align-middle">em breve</span>`;
+  }
+}
+
+customElements.define("pcl-card-topico", PclCardTopico);

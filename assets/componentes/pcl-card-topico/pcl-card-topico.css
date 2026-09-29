@@ -1,0 +1,39 @@
+pcl-card-topico {
+  display: block;
+  height: 100%;
+}
+
+pcl-card-topico .card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+pcl-card-topico .card:not(.em-breve):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bs-box-shadow);
+}
+
+pcl-card-topico .card:focus-within {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+pcl-card-topico .em-breve {
+  opacity: 0.6;
+}
+
+pcl-card-topico .icone {
+  display: block;
+  font-size: 1.75rem;
+  color: var(--bs-primary);
+  margin-bottom: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  pcl-card-topico .card {
+    transition: none;
+  }
+
+  pcl-card-topico .card:not(.em-breve):hover {
+    transform: none;
+  }
+}
