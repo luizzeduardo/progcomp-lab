@@ -1,0 +1,28 @@
+pcl-grafo {
+  display: block;
+}
+
+pcl-grafo svg {
+  max-width: 100%;
+  height: auto;
+}
+
+pcl-grafo .aresta {
+  stroke: var(--bs-secondary-color);
+  stroke-width: 2;
+}
+
+pcl-grafo .vertice {
+  fill: var(--bs-body-bg);
+  stroke: var(--bs-primary);
+  stroke-width: 2;
+}
+
+pcl-grafo .rotulo {
+  fill: var(--bs-body-color);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}

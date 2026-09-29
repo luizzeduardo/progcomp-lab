@@ -18,6 +18,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcl-cabecalho-topico",
     "pcl-sumario",
     "pcl-codigo",
+    "pcl-grafo",
   ];
 
   const carregar = (caminho) => {
