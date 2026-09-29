@@ -1,7 +1,7 @@
 // Cada tópico tem uma página em pages/<id>.html. Sem página ainda? Use status: "em-breve".
 // palavrasChave: termos extras que a busca da página inicial reconhece.
 const SITE = {
-  nome: "ProgComp Lab",
+  nome: "Guia PCUFF",
   slogan: "Algoritmos de programação competitiva, explicados passo a passo.",
   descricao:
     "Das estruturas básicas ao Aho-Corasick: explicações em português, código C++ testado e problemas para praticar em cada tópico.",
