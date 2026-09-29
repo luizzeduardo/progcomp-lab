@@ -14,6 +14,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcl-apresentacao",
     "pcl-lista-secoes",
     "pcl-card-topico",
+    "pcl-pagina-topico",
     "pcl-cabecalho-topico",
     "pcl-sumario",
   ];
