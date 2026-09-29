@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grafos · ProgComp Lab</title>
+    <link rel="stylesheet" href="../assets/estilos.css" />
+    <script src="../assets/servicos/tema.js"></script>
+  </head>
+
+  <body>
+    <pcl-menu></pcl-menu>
+
+    <main>
+      <pcl-pagina-topico>
+        <section id="o-que-e">
+          <h2>O que é um grafo</h2>
+          <p>
+            Um <strong>grafo</strong> é formado por <strong>vértices</strong> ligados por
+            <strong>arestas</strong>. Pense num mapa: as cidades são os vértices e as estradas são as
+            arestas. Muitos problemas de maratona são grafos disfarçados: pessoas e amizades, células de
+            um labirinto e os passos entre elas, configurações de um jogo e as jogadas possíveis.
+          </p>
+
+          <pcl-grafo
+            vertices="1:40,100 2:130,40 3:130,160 4:230,40 5:230,160 6:320,100"
+            arestas="1-2 1-3 2-3 2-4 3-5 4-5 4-6 5-6"
+            legenda="Um grafo com 6 vértices e 8 arestas. Vamos usá-lo nos exemplos abaixo."
+          ></pcl-grafo>
+
+          <p>
+            Vamos chamar de <strong>V</strong> o número de vértices e de <strong>E</strong> o número de
+            arestas (nos enunciados costumam aparecer como <code>n</code> e <code>m</code>). Os termos
+            que aparecem o tempo todo:
+          </p>
+          <ul>
+            <li>
+              <strong>Vizinhos:</strong> vértices ligados diretamente por uma aresta. O
+              <strong>grau</strong> de um vértice é o número de vizinhos dele.
+            </li>
+            <li>
+              <strong>Direcionado:</strong> a aresta tem sentido (<code>u -> v</code>), como uma rua de
+              mão única. Num grafo <strong>não direcionado</strong>, toda aresta vale nos dois sentidos.
+            </li>
+            <li><strong>Ponderado:</strong> cada aresta tem um peso (distância, custo, tempo).</li>
+            <li>
+              <strong>Caminho:</strong> sequência de vértices em que cada par seguido é ligado por uma
+              aresta. Um <strong>ciclo</strong> é um caminho que volta ao vértice inicial.
+            </li>
+            <li>
+              <strong>Componente conexa:</strong> um grupo máximo de vértices que conseguem chegar uns
+              nos outros. Um grafo com uma única componente é <strong>conexo</strong>.
+            </li>
+            <li>
+              <strong>Árvore:</strong> grafo conexo e sem ciclos. Uma árvore com V vértices tem sempre
+              exatamente V - 1 arestas.
+            </li>
+          </ul>
+        </section>
+
+        <section id="representacao">
+          <h2>Como guardar um grafo na memória</h2>
+          <p>
+            Existem três formas clássicas. A <strong>lista de adjacência</strong> é a padrão em
+            competições; as outras duas aparecem em algoritmos específicos.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">Lista de adjacência</th>
+                  <th scope="col">Matriz de adjacência</th>
+                  <th scope="col">Lista de arestas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Ideia</th>
+                  <td><code>adj[u]</code> guarda os vizinhos de <code>u</code></td>
+                  <td><code>adj[u][v]</code> diz se existe a aresta (ou o peso dela)</td>
+                  <td>um vetor com todas as arestas <code>(u, v, peso)</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Memória</th>
+                  <td>O(V + E)</td>
+                  <td>O(V²)</td>
+                  <td>O(E)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Percorrer os vizinhos de u</th>
+                  <td>O(grau de u)</td>
+                  <td>O(V)</td>
+                  <td>O(E)</td>
+                </tr>
+                <tr>
+                  <th scope="row">"Existe a aresta u–v?"</th>
+                  <td>O(grau de u)</td>
+                  <td>O(1)</td>
+                  <td>O(E)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bom para</th>
+                  <td>Quase tudo: DFS, BFS, Dijkstra</td>
+                  <td>V pequeno; Floyd-Warshall</td>
+                  <td>Bellman-Ford; Kruskal (ordenar arestas)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Lendo um grafo não direcionado da entrada com lista de adjacência:</p>
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              #include <bits/stdc++.h>
+              using namespace std;
+
+              int main() {
+                  int n, m; // n vértices, m arestas
+                  cin >> n >> m;
+
+                  vector<vector<int>> adj(n + 1); // vértices numerados de 1 a n
+                  for (int i = 0; i < m; i++) {
+                      int u, v;
+                      cin >> u >> v;
+                      adj[u].push_back(v);
+                      adj[v].push_back(u); // tire esta linha se o grafo for direcionado
+                  }
+              }
+            </script>
+          </pcl-codigo>
+        </section>
+
+        <section id="dfs">
+          <h2>Busca em profundidade (DFS)</h2>
+          <p>
+            A DFS segue um caminho enquanto encontrar vértices novos. Quando não há mais para onde ir,
+            ela <strong>volta</strong> (<em>backtracking</em>) e tenta outro caminho a partir do último
+            vértice que ainda tinha vizinhos não visitados. Isso se escreve naturalmente com
+            <strong>recursão</strong>, usando um vetor <code>visitado</code> para não passar duas vezes
+            pelo mesmo vértice.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              vector<vector<int>> adj;
+              vector<bool> visitado;
+
+              void dfs(int u) {
+                  visitado[u] = true;
+                  for (int v : adj[u])
+                      if (!visitado[v])
+                          dfs(v);
+              }
+
+              int contarComponentes(int n) {
+                  visitado.assign(n + 1, false);
+                  int componentes = 0;
+                  for (int u = 1; u <= n; u++) {
+                      if (!visitado[u]) {
+                          componentes++;
+                          dfs(u); // visita a componente inteira de u
+                      }
+                  }
+                  return componentes;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p>
+            <strong>Complexidade:</strong> O(V + E). Cada vértice é visitado uma vez e cada aresta é
+            olhada no máximo duas vezes (uma de cada ponta).
+          </p>
+          <p>
+            Uma aplicação direta: se um grafo tem C componentes, bastam
+            <strong>C - 1 arestas novas</strong> para deixá-lo conexo, ligando um vértice de cada
+            componente a um vértice da componente seguinte.
+          </p>
+
+          <h3 class="h5 mt-4">Três estados e ciclos</h3>
+          <p>
+            Em vez de só "visitado ou não", marque cada vértice com um de três estados:
+            <strong>não visitado</strong>, <strong>em andamento</strong> (a recursão ainda não saiu dele)
+            e <strong>terminado</strong>. Num grafo direcionado, encontrar um vizinho
+            <em>em andamento</em> significa que chegamos de volta a um ancestral: existe um
+            <strong>ciclo</strong>. Com essa ideia e com os instantes de entrada e saída de cada vértice,
+            a DFS resolve muita coisa:
+          </p>
+          <ul>
+            <li>detectar ciclos;</li>
+            <li>ordenação topológica (ordenar tarefas que dependem umas das outras);</li>
+            <li>pontes e pontos de articulação (arestas e vértices cuja remoção desconecta o grafo);</li>
+            <li>componentes fortemente conexas em grafos direcionados;</li>
+            <li>saber se um vértice é ancestral de outro numa árvore.</li>
+          </ul>
+
+          <div class="alert alert-warning" role="note">
+            <strong>Cuidado:</strong> a recursão pode chegar a V níveis de profundidade. Num grafo em
+            forma de "linha" com 10⁵ ou 10⁶ vértices, isso pode estourar a pilha em alguns juízes. Se
+            você só precisa visitar os vértices, prefira a BFS, que não usa recursão.
+          </div>
+        </section>
+
+        <section id="bipartido">
+          <h2>Grafos bipartidos</h2>
+          <p>
+            Um grafo é <strong>bipartido</strong> se dá para pintar os vértices com
+            <strong>duas cores</strong> de modo que toda aresta ligue cores diferentes. Um exemplo
+            clássico: dividir uma turma em dois times sem que dois amigos fiquem no mesmo time.
+          </p>
+          <p>
+            Um resultado importante: <strong>um grafo é bipartido se, e somente se, não tem ciclo de
+            tamanho ímpar</strong>. O nosso grafo de exemplo não é bipartido, porque o triângulo
+            1–2–3 é um ciclo de tamanho 3.
+          </p>
+          <p>
+            Para verificar, pinte o primeiro vértice com a cor 0 e percorra o grafo: cada vizinho novo
+            recebe a cor oposta à do vértice atual. Se aparecer um vizinho já pintado com a
+            <strong>mesma</strong> cor, o grafo não é bipartido. Como o grafo pode ter várias
+            componentes, repita a partir de todo vértice que ainda estiver sem cor.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // cor[v]: -1 = sem cor; 0 ou 1 = uma das duas cores
+              bool ehBipartido(const vector<vector<int>>& adj) {
+                  vector<int> cor(adj.size(), -1);
+
+                  for (int inicio = 0; inicio < (int) adj.size(); inicio++) {
+                      if (cor[inicio] != -1) continue;
+
+                      cor[inicio] = 0;
+                      queue<int> fila;
+                      fila.push(inicio);
+
+                      while (!fila.empty()) {
+                          int u = fila.front();
+                          fila.pop();
+                          for (int v : adj[u]) {
+                              if (cor[v] == -1) {
+                                  cor[v] = 1 - cor[u];
+                                  fila.push(v);
+                              } else if (cor[v] == cor[u]) {
+                                  return false; // aresta ligando duas cores iguais
+                              }
+                          }
+                      }
+                  }
+                  return true;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p><strong>Complexidade:</strong> O(V + E).</p>
+        </section>
+
+        <section id="bfs">
+          <h2>Busca em largura (BFS)</h2>
+          <p>
+            A BFS visita os vértices <strong>em ordem de distância</strong> até a origem: primeiro a
+            própria origem, depois todos os vértices a 1 aresta dela, depois os que estão a 2 arestas,
+            e assim por diante. Para isso usa uma <strong>fila</strong>: quem é descoberto primeiro é
+            processado primeiro. Por isso, num grafo sem pesos, a BFS encontra o
+            <strong>menor número de arestas</strong> da origem até cada vértice.
+          </p>
+          <p>
+            Guardando também <code>pai[v]</code>, o vértice a partir do qual <code>v</code> foi
+            descoberto, dá para <strong>reconstruir o caminho</strong>: basta seguir os pais a partir do
+            destino até chegar na origem e inverter a sequência.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // dist[v] = menor número de arestas até v (-1 se v não for alcançável)
+              // pai[v]  = vértice a partir do qual v foi descoberto
+              void bfs(int origem, const vector<vector<int>>& adj, vector<int>& dist, vector<int>& pai) {
+                  dist.assign(adj.size(), -1);
+                  pai.assign(adj.size(), -1);
+                  queue<int> fila;
+
+                  dist[origem] = 0;
+                  fila.push(origem);
+
+                  while (!fila.empty()) {
+                      int u = fila.front();
+                      fila.pop();
+                      for (int v : adj[u]) {
+                          if (dist[v] == -1) {
+                              dist[v] = dist[u] + 1;
+                              pai[v] = u;
+                              fila.push(v);
+                          }
+                      }
+                  }
+              }
+
+              // Só faz sentido se o destino for alcançável (dist[destino] != -1).
+              vector<int> caminho(int destino, const vector<int>& pai) {
+                  vector<int> resultado;
+                  for (int v = destino; v != -1; v = pai[v])
+                      resultado.push_back(v);
+                  reverse(resultado.begin(), resultado.end());
+                  return resultado;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p>
+            No grafo de exemplo, partindo do vértice 1, as distâncias ficam 1 -> 0, 2 e 3 -> 1, 4 e 5 -> 2,
+            6 -> 3, e o caminho reconstruído até o 6 é 1 -> 2 -> 4 -> 6.
+          </p>
+          <p><strong>Complexidade:</strong> O(V + E).</p>
+
+          <div class="alert alert-info" role="note">
+            <strong>Dica:</strong> marque o vértice como visitado quando ele <em>entra</em> na fila, e
+            não quando sai. Do contrário, o mesmo vértice pode ser enfileirado várias vezes e a solução
+            estoura o tempo.
+          </div>
+
+          <h3 class="h5 mt-4">Onde a BFS aparece</h3>
+          <ul>
+            <li>
+              <strong>Labirintos e grades:</strong> cada célula é um vértice e os vizinhos são as 4
+              células ao lado. Não é preciso montar <code>adj</code>: os vizinhos são calculados na hora.
+            </li>
+            <li>
+              <strong>Menor número de jogadas:</strong> cada configuração de um jogo ou quebra-cabeça é
+              um vértice, e cada jogada é uma aresta.
+            </li>
+            <li><strong>Componentes conexas:</strong> funciona tão bem quanto a DFS.</li>
+            <li>
+              <strong>Pesos 0 e 1 (0-1 BFS):</strong> com uma <code>deque</code>, vértices alcançados
+              por aresta de peso 0 entram na frente e os de peso 1 entram atrás.
+            </li>
+          </ul>
+        </section>
+
+        <section id="dijkstra">
+          <h2>Caminho mínimo com pesos: Dijkstra</h2>
+          <p>
+            Com pesos, a BFS deixa de funcionar: um caminho com mais arestas pode ser mais barato. O
+            algoritmo de <strong>Dijkstra</strong> mantém uma estimativa <code>dist[v]</code> para cada
+            vértice e repete: pega o vértice ainda não finalizado com <strong>menor</strong>
+            <code>dist</code>, finaliza-o e tenta melhorar a distância dos vizinhos passando por ele
+            (isso se chama <strong>relaxar</strong> as arestas). Como os pesos não são negativos, a menor
+            estimativa não pode mais ser melhorada depois.
+          </p>
+          <p>
+            Para achar rápido o vértice de menor <code>dist</code>, usamos uma
+            <code>priority_queue</code>. Ela não permite alterar a prioridade de um elemento, então,
+            quando uma distância melhora, simplesmente colocamos uma cópia nova na fila e deixamos a
+            antiga lá. Ao retirar um elemento, se a distância dele não é mais a atual, é uma
+            <strong>cópia antiga</strong> e a descartamos.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // adj[u] = lista de {vizinho, peso}
+              vector<long long> dijkstra(int origem, const vector<vector<pair<int, int>>>& adj) {
+                  vector<long long> dist(adj.size(), LLONG_MAX);
+                  // fila de prioridade que retira sempre o MENOR {distância, vértice}
+                  priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> fila;
+
+                  dist[origem] = 0;
+                  fila.push({0, origem});
+
+                  while (!fila.empty()) {
+                      auto [d, u] = fila.top();
+                      fila.pop();
+                      if (d != dist[u]) continue; // cópia antiga de u: ignore
+
+                      for (auto [v, peso] : adj[u]) {
+                          if (dist[u] + peso < dist[v]) {
+                              dist[v] = dist[u] + peso;
+                              fila.push({dist[v], v});
+                          }
+                      }
+                  }
+                  return dist;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p><strong>Complexidade:</strong> O((V + E) log V).</p>
+
+          <div class="alert alert-warning" role="note">
+            <strong>Não esqueça o <code>continue</code>:</strong> sem ele, um vértice com muitas arestas
+            chegando nele pode ser processado muitas vezes, percorrendo a lista de vizinhos de novo a
+            cada vez. O algoritmo continua dando a resposta certa, mas fica lento demais e estoura o
+            tempo.
+          </div>
+          <div class="alert alert-warning" role="note">
+            <strong>Cuidado:</strong> Dijkstra só funciona com pesos <strong>não negativos</strong>.
+            Com pesos negativos, use Bellman-Ford, que custa O(V · E). E use <code>long long</code> nas
+            distâncias: somas de pesos estouram <code>int</code> com facilidade.
+          </div>
+        </section>
+
+        <section id="floyd-warshall">
+          <h2>Todos os pares: Floyd-Warshall</h2>
+          <p>
+            Quando o problema pede a distância entre <strong>todos os pares</strong> de vértices e V é
+            pequeno (até uns 500), o <strong>Floyd-Warshall</strong> resolve com três laços e uma matriz.
+          </p>
+          <p>
+            Ele é um exemplo de <strong>programação dinâmica</strong>: depois de processar o vértice
+            <code>k</code>, <code>dist[i][j]</code> guarda o menor caminho de <code>i</code> até
+            <code>j</code> usando só os vértices de 1 a <code>k</code> como paradas intermediárias. A cada
+            etapa, a pergunta é: "passar por <code>k</code> melhora o caminho de <code>i</code> até
+            <code>j</code>?".
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              const long long INF = 1e18;
+
+              // Antes: dist[i][i] = 0, dist[i][j] = peso da aresta i->j, ou INF se ela não existe.
+              void floydWarshall(int n, vector<vector<long long>>& dist) {
+                  for (int k = 1; k <= n; k++)       // k SEMPRE no laço de fora
+                      for (int i = 1; i <= n; i++)
+                          for (int j = 1; j <= n; j++)
+                              if (dist[i][k] < INF && dist[k][j] < INF)
+                                  dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+              }
+            </script>
+          </pcl-codigo>
+
+          <p>
+            <strong>Complexidade:</strong> O(V³). Funciona também com pesos negativos, desde que não haja
+            ciclo negativo. Se no final <code>dist[i][i] &lt; 0</code>, o vértice <code>i</code> está
+            num ciclo negativo.
+          </p>
+
+          <div class="alert alert-warning" role="note">
+            <strong>Erro clássico:</strong> a ordem dos laços precisa ser <code>k</code>, <code>i</code>,
+            <code>j</code>, com o vértice intermediário <code>k</code> por fora. Com outra ordem o código
+            compila, roda e dá resposta errada.
+          </div>
+        </section>
+
+        <section id="qual-usar">
+          <h2>Qual algoritmo usar?</h2>
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Algoritmo</th>
+                  <th scope="col">Complexidade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Explorar o grafo, contar componentes</td>
+                  <td>DFS ou BFS</td>
+                  <td>O(V + E)</td>
+                </tr>
+                <tr>
+                  <td>Dividir em dois grupos (bipartido?)</td>
+                  <td>BFS ou DFS com 2 cores</td>
+                  <td>O(V + E)</td>
+                </tr>
+                <tr>
+                  <td>Menor número de arestas (grafo sem pesos)</td>
+                  <td>BFS</td>
+                  <td>O(V + E)</td>
+                </tr>
+                <tr>
+                  <td>Caminho mínimo a partir de uma origem, pesos não negativos</td>
+                  <td>Dijkstra</td>
+                  <td>O((V + E) log V)</td>
+                </tr>
+                <tr>
+                  <td>Caminho mínimo a partir de uma origem, com pesos negativos</td>
+                  <td>Bellman-Ford</td>
+                  <td>O(V · E)</td>
+                </tr>
+                <tr>
+                  <td>Distância entre todos os pares (V até ~500)</td>
+                  <td>Floyd-Warshall</td>
+                  <td>O(V³)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="praticar">
+          <h2>Para praticar</h2>
+          <p>
+            Problemas do <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES Problem Set</a>,
+            em ordem de dificuldade:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cses.fi/problemset/task/1192" target="_blank" rel="noopener">Counting Rooms</a>
+              - componentes conexas numa grade.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1666" target="_blank" rel="noopener">Building Roads</a>
+              - com C componentes, bastam C - 1 estradas.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1667" target="_blank" rel="noopener">Message Route</a>
+              - BFS com reconstrução do caminho.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1668" target="_blank" rel="noopener">Building Teams</a>
+              - grafo bipartido.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1671" target="_blank" rel="noopener">Shortest Routes I</a>
+              - Dijkstra.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1672" target="_blank" rel="noopener">Shortest Routes II</a>
+              - Floyd-Warshall.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1195" target="_blank" rel="noopener">Flight Discount</a>
+              - desafio: Dijkstra com um estado a mais.
+            </li>
+          </ul>
+          <p>
+            Os módulos do USACO Guide listados nas referências têm muitos outros problemas, separados por
+            dificuldade.
+          </p>
+        </section>
+
+        <section id="referencias">
+          <h2>Referências</h2>
+          <p>
+            Esta página foi escrita com base nos materiais abaixo (em inglês), que valem a leitura para
+            se aprofundar.
+          </p>
+
+          <h3 class="h6">cp-algorithms</h3>
+          <ul>
+            <li><a href="https://cp-algorithms.com/graph/depth-first-search.html" target="_blank" rel="noopener">Depth First Search</a></li>
+            <li><a href="https://cp-algorithms.com/graph/bipartite-check.html" target="_blank" rel="noopener">Check whether a graph is bipartite</a></li>
+            <li><a href="https://cp-algorithms.com/graph/breadth-first-search.html" target="_blank" rel="noopener">Breadth-first search</a></li>
+            <li><a href="https://cp-algorithms.com/graph/dijkstra_sparse.html" target="_blank" rel="noopener">Dijkstra on sparse graphs</a></li>
+            <li><a href="https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html" target="_blank" rel="noopener">Floyd-Warshall algorithm</a></li>
+          </ul>
+
+          <h3 class="h6">USACO Guide</h3>
+          <ul>
+            <li><a href="https://usaco.guide/bronze/intro-graphs" target="_blank" rel="noopener">Introduction to Graphs</a> (Bronze)</li>
+            <li><a href="https://usaco.guide/silver/graph-traversal" target="_blank" rel="noopener">Graph Traversal</a> (Silver)</li>
+            <li><a href="https://usaco.guide/gold/shortest-paths" target="_blank" rel="noopener">Shortest Paths with Non-Negative Edge Weights</a> (Gold)</li>
+          </ul>
+
+          <p class="small text-body-secondary">
+            O conteúdo do cp-algorithms é distribuído sob a licença
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          </p>
+        </section>
+      </pcl-pagina-topico>
+    </main>
+
+    <pcl-rodape></pcl-rodape>
+
+    <script src="../assets/site.js"></script>
+  </body>
+</html>
