@@ -1,0 +1,11 @@
+pcl-menu {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.pcl-menu-simbolo {
+  font-family: var(--bs-font-monospace);
+  color: var(--bs-primary);
+}

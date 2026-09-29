@@ -9,6 +9,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
   const COMPONENTES = [
     "pcl-icone",
     "pcl-botao-tema",
+    "pcl-menu",
   ];
 
   const carregar = (caminho) => {

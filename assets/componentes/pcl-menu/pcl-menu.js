@@ -1,0 +1,65 @@
+class PclMenu extends HTMLElement {
+  connectedCallback() {
+    const atual = Topicos.atual();
+
+    this.innerHTML = html`
+      <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+        <div class="container-fluid px-lg-4">
+          <a class="navbar-brand fw-bold" href="${Rotas.inicio()}">
+            <span class="pcl-menu-simbolo">&lt;/&gt;</span> ${SITE.nome}
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+            aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu-principal">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link ${Rotas.ehInicio() ? "active" : ""}" href="${Rotas.inicio()}"
+                  aria-current="${Rotas.ehInicio() ? "page" : "false"}">Início</a>
+              </li>
+              ${Topicos.secoes().map((secao) => this.#dropdown(secao, atual))}
+            </ul>
+            <pcl-botao-tema></pcl-botao-tema>
+          </div>
+        </div>
+      </nav>`;
+  }
+
+  #dropdown(secao, atual) {
+    const ativa = secao.topicos.includes(atual);
+
+    return html`
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle ${ativa ? "active" : ""}" href="#" role="button"
+          data-bs-toggle="dropdown" aria-expanded="false">${secao.titulo}</a>
+        <ul class="dropdown-menu">
+          ${secao.topicos.map((topico) => this.#item(topico, atual))}
+        </ul>
+      </li>`;
+  }
+
+  #item(topico, atual) {
+    const icone = html`<pcl-icone nome="${topico.icone}"></pcl-icone>`;
+
+    if (!Topicos.disponivel(topico)) {
+      return html`
+        <li>
+          <span class="dropdown-item disabled">
+            ${icone} ${topico.titulo} <span class="badge text-bg-secondary ms-1">em breve</span>
+          </span>
+        </li>`;
+    }
+
+    const ativo = topico === atual;
+    return html`
+      <li>
+        <a class="dropdown-item ${ativo ? "active" : ""}" href="${Rotas.topico(topico)}"
+          aria-current="${ativo ? "page" : "false"}">${icone} ${topico.titulo}</a>
+      </li>`;
+  }
+}
+
+customElements.define("pcl-menu", PclMenu);
