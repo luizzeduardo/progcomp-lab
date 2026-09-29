@@ -4,7 +4,7 @@ pcl-destaque {
   border-bottom: 1px solid var(--bs-border-color);
 }
 
-pcl-destaque pcl-grafo svg {
+pcl-destaque pcl-logo {
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
 }

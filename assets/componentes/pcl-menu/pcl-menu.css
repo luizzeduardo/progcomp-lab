@@ -5,7 +5,12 @@ pcl-menu {
   z-index: 1020;
 }
 
-.pcl-menu-simbolo {
-  font-family: var(--bs-font-monospace);
-  color: var(--bs-primary);
+pcl-menu .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+pcl-menu .navbar-brand pcl-logo {
+  width: 2rem;
 }
