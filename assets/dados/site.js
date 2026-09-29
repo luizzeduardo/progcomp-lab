@@ -78,4 +78,16 @@ const SITE = {
       ],
     },
   ],
+
+  // Ordem sugerida de estudo: cada etapa usa ideias das anteriores.
+  trilha: [
+    { topico: "estruturas-basicas", motivo: "As ferramentas do dia a dia: pilha, fila, set e map." },
+    { topico: "grafos", motivo: "BFS e DFS aparecem em quase toda prova." },
+    { topico: "programacao-dinamica", motivo: "A técnica mais cobrada nos problemas médios." },
+    { topico: "teoria-dos-numeros", motivo: "Contas com módulo, inverso e Teorema Chinês do Resto." },
+    { topico: "union-find", motivo: "Grupos que se juntam, e a base do algoritmo de Kruskal." },
+    { topico: "arvore-de-fenwick", motivo: "Somas de intervalo com valores que mudam." },
+    { topico: "sparse-table", motivo: "Mínimo de intervalo em O(1)." },
+    { topico: "strings", motivo: "Busca de padrões, da trie ao Aho-Corasick." },
+  ],
 };
