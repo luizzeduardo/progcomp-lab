@@ -1,0 +1,11 @@
+pcl-icone {
+  display: inline-block;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+
+pcl-icone svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
