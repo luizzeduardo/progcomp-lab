@@ -1,0 +1,12 @@
+pcuff-pagina-topico {
+  display: block;
+}
+
+pcuff-pagina-topico article h2 {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+pcuff-pagina-topico article > section:first-child h2 {
+  margin-top: 0;
+}

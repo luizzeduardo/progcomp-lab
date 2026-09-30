@@ -1,6 +1,6 @@
 // Envolve o conteúdo de uma página de tópico com cabeçalho, grid e sumário.
 // O tópico vem do nome do arquivo: pages/grafos.html -> "grafos".
-class PclPaginaTopico extends HTMLElement {
+class PcuffPaginaTopico extends HTMLElement {
   #montada = false;
 
   connectedCallback() {
@@ -9,7 +9,7 @@ class PclPaginaTopico extends HTMLElement {
 
     const topico = Topicos.atual();
     if (!topico) {
-      console.warn(`pcl-pagina-topico: nenhum tópico de dados/site.js corresponde a ${location.pathname}.`);
+      console.warn(`pcuff-pagina-topico: nenhum tópico de dados/site.js corresponde a ${location.pathname}.`);
       return;
     }
 
@@ -18,7 +18,7 @@ class PclPaginaTopico extends HTMLElement {
     const conteudo = [...this.childNodes];
 
     this.innerHTML = html`
-      <pcl-cabecalho-topico topico="${topico.id}"></pcl-cabecalho-topico>
+      <pcuff-cabecalho-topico topico="${topico.id}"></pcuff-cabecalho-topico>
       <div class="container py-4">
         <div class="row g-4">
           <aside class="col-lg-3 order-lg-2"></aside>
@@ -29,8 +29,8 @@ class PclPaginaTopico extends HTMLElement {
     this.querySelector("article").append(...conteudo);
 
     // O sumário entra por último porque é gerado a partir do conteúdo já posicionado.
-    this.querySelector("aside").innerHTML = html`<pcl-sumario alvo="#conteudo"></pcl-sumario>`;
+    this.querySelector("aside").innerHTML = html`<pcuff-sumario alvo="#conteudo"></pcuff-sumario>`;
   }
 }
 
-customElements.define("pcl-pagina-topico", PclPaginaTopico);
+customElements.define("pcuff-pagina-topico", PcuffPaginaTopico);

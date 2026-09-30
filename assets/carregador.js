@@ -7,7 +7,6 @@ const RAIZ = new URL("..", document.currentScript.src).href;
   const DADOS = ["assets/dados/site.js", "assets/dados/icones.js"];
   const SERVICOS = ["assets/servicos/rotas.js", "assets/servicos/topicos.js"];
   const COMPONENTES = [
-    "pcl-pagina-topico",
     "pcuff-icone",
     "pcuff-logo",
     "pcuff-botao-tema",
@@ -17,6 +16,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcuff-busca-topicos",
     "pcuff-lista-secoes",
     "pcuff-card-topico",
+    "pcuff-pagina-topico",
     "pcuff-cabecalho-topico",
     "pcuff-sumario",
     "pcuff-codigo",
