@@ -34,7 +34,7 @@ assets/
   base/             cores da marca, estilos gerais e o template html`` (escapa o texto)
   dados/            tópicos, trilha de estudo e ícones
   servicos/         rotas, busca e tema claro/escuro
-  componentes/      Web Components (<pcl-menu>, <pcl-codigo>...), cada um com seu .js e .css
+  componentes/      Web Components (<pcuff-menu>, <pcuff-codigo>...), cada um com seu .js e .css
 vendor/bootstrap/
 ```
 
