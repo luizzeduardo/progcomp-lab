@@ -1,4 +1,4 @@
-class PclBotaoTema extends HTMLElement {
+class PcuffBotaoTema extends HTMLElement {
   constructor() {
     super();
     this.addEventListener("click", () => {
@@ -17,9 +17,9 @@ class PclBotaoTema extends HTMLElement {
 
     this.innerHTML = html`
       <button type="button" class="btn btn-outline-secondary" aria-label="${acao}" title="${acao}">
-        <pcl-icone class="fs-5" nome="${escuro ? "sun" : "moon-stars"}"></pcl-icone>
+        <pcuff-icone class="fs-5" nome="${escuro ? "sun" : "moon-stars"}"></pcuff-icone>
       </button>`;
   }
 }
 
-customElements.define("pcl-botao-tema", PclBotaoTema);
+customElements.define("pcuff-botao-tema", PcuffBotaoTema);
