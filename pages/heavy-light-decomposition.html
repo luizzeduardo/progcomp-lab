@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heavy-Light Decomposition · Guia PCUFF</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/estilos.css" />
+    <script src="../assets/servicos/tema.js"></script>
+  </head>
+
+  <body>
+    <pcl-menu></pcl-menu>
+
+    <main>
+      <pcl-pagina-topico>
+        <section id="problema">
+          <h2>O problema</h2>
+          <p>
+            Numa <strong>árvore</strong> em que cada vértice tem um valor, queremos alternar duas operações: mudar o
+            valor de um vértice e perguntar o <strong>maior valor no caminho</strong> entre dois vértices. Andar pelo
+            caminho custa O(n) por pergunta. Num vetor, a <a href="arvore-de-segmentos.html">Segment Tree</a>
+            resolveria em O(log n), mas numa árvore os caminhos não são intervalos de um vetor.
+          </p>
+          <p>
+            A <strong>Heavy-Light Decomposition</strong> (HLD) quebra a árvore em <strong>cadeias</strong> tais que
+            qualquer caminho passa por poucas delas, e guarda cada cadeia em posições seguidas de um vetor. Assim, um
+            caminho vira alguns poucos intervalos, e cada um é consultado na Segment Tree.
+          </p>
+        </section>
+
+        <section id="heavy-light">
+          <h2>Heavy e Light Edges</h2>
+          <p>
+            Para cada vértice, o <strong>filho pesado</strong> é o filho com a maior subárvore. A aresta até ele é
+            <strong>pesada</strong> (<em>heavy</em>); as arestas até os outros filhos são <strong>leves</strong>
+            (<em>light</em>). As arestas pesadas formam cadeias que descem pela árvore:
+          </p>
+
+          <pcl-grafo
+            vertices="1:200,20 2:100,80 3:220,80 4:320,80 5:40,140 6:100,140 9:160,140 7:220,140 8:40,200 10:220,200"
+            arestas="1-2 1-3 1-4 2-5 2-6 2-9 3-7 5-8 7-10"
+            destaque="1-2 2-5 5-8 3-7 7-10"
+            legenda="Arestas pesadas em destaque. Elas formam as cadeias 1-2-5-8 e 3-7-10; os vértices 4, 6 e 9 são cadeias de um só vértice."
+          ></pcl-grafo>
+        </section>
+
+        <section id="log-n">
+          <h2>Por que só O(log n) cadeias</h2>
+          <p>
+            Ao descer por uma aresta <strong>leve</strong>, o tamanho da subárvore cai pelo menos pela metade: se o
+            filho leve tivesse mais da metade dos vértices, ele seria maior que o filho pesado. Como a subárvore só pode
+            cair pela metade log n vezes, qualquer caminho da raiz para baixo usa no máximo log n arestas leves, e
+            portanto passa por no máximo log n + 1 cadeias. Um caminho entre dois vértices quaisquer é a junção de dois
+            caminhos desse tipo.
+          </p>
+        </section>
+
+        <section id="implementacao">
+          <h2>Implementação</h2>
+          <p>
+            A construção tem três passos: uma BFS para descobrir pais e profundidades, o tamanho das subárvores de baixo
+            para cima (escolhendo o filho pesado de cada vértice) e a montagem das cadeias, dando a cada cadeia posições
+            seguidas. Tudo sem recursão, para não estourar a pilha em árvores grandes. Para os intervalos, o código usa
+            uma versão de baixo para cima da Segment Tree, mais curta que a recursiva.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // Máximo no caminho entre dois vértices, com alterações de valor. Vértices de 0 a n - 1; raiz 0.
+              struct HLD {
+                  int n;
+                  vector<int> pai, profundidade, pesado, cabeca, posicao;
+                  vector<int> arvore; // Segment Tree de baixo para cima sobre as posições
+
+                  HLD(const vector<vector<int>>& adj, const vector<int>& valor)
+                      : n(adj.size()), pai(n, -1), profundidade(n, 0), pesado(n, -1),
+                        cabeca(n), posicao(n), arvore(2 * n, INT_MIN) {
+                      // 1. BFS a partir da raiz: na ordem, cada pai aparece antes dos filhos.
+                      vector<int> ordem = {0};
+                      for (int i = 0; i < (int) ordem.size(); i++) {
+                          int v = ordem[i];
+                          for (int u : adj[v]) {
+                              if (u == pai[v]) continue;
+                              pai[u] = v;
+                              profundidade[u] = profundidade[v] + 1;
+                              ordem.push_back(u);
+                          }
+                      }
+
+                      // 2. Tamanho das subárvores, de baixo para cima, e o filho pesado de cada vértice.
+                      vector<int> tamanho(n, 1);
+                      for (int i = n - 1; i > 0; i--) {
+                          int v = ordem[i], p = pai[v];
+                          tamanho[p] += tamanho[v];
+                          if (pesado[p] == -1 || tamanho[v] > tamanho[pesado[p]]) pesado[p] = v;
+                      }
+
+                      // 3. Quem não é filho pesado começa uma cadeia; a cadeia desce pelos filhos pesados.
+                      int proxima = 0;
+                      for (int v : ordem) {
+                          if (pai[v] != -1 && pesado[pai[v]] == v) continue;
+                          for (int u = v; u != -1; u = pesado[u]) {
+                              cabeca[u] = v;
+                              posicao[u] = proxima++;
+                          }
+                      }
+
+                      for (int v = 0; v < n; v++) alterar(v, valor[v]);
+                  }
+
+                  void alterar(int v, int x) {
+                      int i = posicao[v] + n;
+                      arvore[i] = x;
+                      for (i /= 2; i >= 1; i /= 2)
+                          arvore[i] = max(arvore[2 * i], arvore[2 * i + 1]);
+                  }
+
+                  // Máximo entre as posições l e r, inclusive.
+                  int maximoNoIntervalo(int l, int r) {
+                      int resposta = INT_MIN;
+                      for (l += n, r += n + 1; l < r; l /= 2, r /= 2) {
+                          if (l & 1) resposta = max(resposta, arvore[l++]);
+                          if (r & 1) resposta = max(resposta, arvore[--r]);
+                      }
+                      return resposta;
+                  }
+
+                  int maximoNoCaminho(int a, int b) {
+                      int resposta = INT_MIN;
+                      while (cabeca[a] != cabeca[b]) { // sobe pela cadeia cuja cabeça é mais funda
+                          if (profundidade[cabeca[a]] < profundidade[cabeca[b]]) swap(a, b);
+                          resposta = max(resposta, maximoNoIntervalo(posicao[cabeca[a]], posicao[a]));
+                          a = pai[cabeca[a]];
+                      }
+                      if (posicao[a] > posicao[b]) swap(a, b); // agora estão na mesma cadeia
+                      return max(resposta, maximoNoIntervalo(posicao[a], posicao[b]));
+                  }
+              };
+            </script>
+          </pcl-codigo>
+        </section>
+
+        <section id="path-queries">
+          <h2>Path Queries</h2>
+          <p>
+            Em <code>maximoNoCaminho</code>, enquanto <code>a</code> e <code>b</code> estão em cadeias diferentes, o
+            vértice cuja cadeia começa mais fundo sobe: a consulta cobre o trecho da cadeia dele até a cabeça (posições
+            seguidas, um intervalo só) e pula para o pai da cabeça. Quando os dois chegam à mesma cadeia, falta um último
+            intervalo entre eles.
+          </p>
+          <p>
+            <strong>Complexidade:</strong> O(n log n) para montar, O(log n) para alterar e O(log² n) por caminho: são
+            O(log n) cadeias, cada uma com uma consulta O(log n) na Segment Tree. Para somas em vez de máximo, troque
+            <code>max</code> por <code>+</code> e <code>INT_MIN</code> por 0.
+          </p>
+        </section>
+
+        <section id="praticar">
+          <h2>Para praticar</h2>
+          <p>
+            Problemas do <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES Problem Set</a>:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cses.fi/problemset/task/2134" target="_blank" rel="noopener">Path Queries II</a>
+              - o código desta página.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1138" target="_blank" rel="noopener">Path Queries</a>
+              - soma no caminho até a raiz.
+            </li>
+          </ul>
+        </section>
+
+        <section id="referencias">
+          <h2>Referências</h2>
+          <p>
+            Esta página foi escrita com base nos materiais abaixo (em inglês), que valem a leitura para
+            se aprofundar.
+          </p>
+          <ul>
+            <li>
+              <a href="https://cp-algorithms.com/graph/hld.html" target="_blank" rel="noopener">Heavy-light decomposition</a>
+              - cp-algorithms
+            </li>
+            <li>
+              <a href="https://usaco.guide/plat/hld" target="_blank" rel="noopener">Heavy-Light Decomposition</a>
+              (Platinum) - USACO Guide
+            </li>
+          </ul>
+          <p class="small text-body-secondary">
+            O conteúdo do cp-algorithms é distribuído sob a licença
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          </p>
+        </section>
+      </pcl-pagina-topico>
+    </main>
+
+    <script src="../assets/carregador.js"></script>
+  </body>
+</html>
