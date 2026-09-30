@@ -80,6 +80,13 @@ const SITE = {
           icone: "soundwave",
           palavrasChave: ["fast fourier transform", "transformada de fourier", "polinômio", "convolução", "convolution", "ntt"],
         },
+        {
+          id: "geometria",
+          titulo: "Geometria",
+          resumo: "Cross Product, polígonos, Pick's Theorem, Convex Hull e Closest Pair.",
+          icone: "pentagon",
+          palavrasChave: ["produto vetorial", "produto escalar", "dot product", "orientação", "distância", "interseção de segmentos", "cadarço", "shoelace", "área de polígono", "ponto no polígono", "point in polygon", "ray casting", "pontos inteiros", "fecho convexo", "par mais próximo", "linha de varredura", "sweep line", "distância de Manhattan"],
+        },
       ],
     },
     {
@@ -132,6 +139,7 @@ const SITE = {
     { topico: "union-find", motivo: "Grupos que se juntam, e a base do algoritmo de Kruskal." },
     { topico: "arvore-de-fenwick", motivo: "Somas de intervalo com valores que mudam." },
     { topico: "sparse-table", motivo: "Mínimo de intervalo em O(1)." },
+    { topico: "geometria", motivo: "Cross Product, polígonos, Convex Hull e sweep line." },
     { topico: "fft", motivo: "Multiplicar polinômios rápido, e o que dá para contar com isso." },
     { topico: "strings", motivo: "Pattern matching, da trie ao Aho-Corasick." },
   ],
