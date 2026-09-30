@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Greedy · Guia PCUFF</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/estilos.css" />
+    <script src="../assets/servicos/tema.js"></script>
+  </head>
+
+  <body>
+    <pcl-menu></pcl-menu>
+
+    <main>
+      <pcl-pagina-topico>
+        <section id="ideia">
+          <h2>A ideia</h2>
+          <p>
+            Um algoritmo <strong>guloso</strong> (<em>greedy</em>) monta a resposta passo a passo, sempre fazendo a
+            escolha que parece melhor <strong>naquele momento</strong>, sem voltar atrás. Quando funciona, é quase
+            sempre a solução mais simples e rápida: em geral, uma ordenação e uma passada, O(n log n).
+          </p>
+          <p>
+            O difícil é saber <strong>se</strong> funciona. Muitas escolhas "óbvias" estão erradas, então todo
+            guloso precisa de um argumento de por que nunca perde para outra estratégia.
+          </p>
+        </section>
+
+        <section id="activity-selection">
+          <h2>Activity Selection</h2>
+          <p>
+            Num festival, cada filme tem horário de início e de fim. Qual o maior número de filmes que dá para
+            assistir inteiros, um de cada vez? A escolha gulosa certa é: <strong>sempre o filme que termina
+            primeiro</strong> entre os que ainda cabem.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // Maior número de filmes {início, fim} que dá para assistir inteiros, um de cada vez.
+              int maisFilmes(vector<pair<int, int>> filmes) {
+                  sort(filmes.begin(), filmes.end(), [](const auto& a, const auto& b) {
+                      return a.second < b.second; // quem termina primeiro vem antes
+                  });
+                  int quantos = 0, livreAPartirDe = 0;
+                  for (auto [inicio, fim] : filmes) {
+                      if (inicio >= livreAPartirDe) { // cabe depois do último escolhido
+                          quantos++;
+                          livreAPartirDe = fim;
+                      }
+                  }
+                  return quantos;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p>
+            Com os filmes (3, 5), (4, 9) e (5, 8), a resposta é 2: (3, 5) e depois (5, 8). Outras escolhas que
+            parecem boas falham. Escolher <strong>o que começa primeiro</strong> erra em (1, 10), (2, 3), (4, 5):
+            pega só o (1, 10), quando daria para ver dois. <strong>Complexidade:</strong> O(n log n).
+          </p>
+        </section>
+
+        <section id="exchange-argument">
+          <h2>Exchange Argument: por que funciona</h2>
+          <p>
+            A forma mais comum de provar um guloso é o <strong>argumento de troca</strong>. Pegue qualquer solução
+            ótima. Se o primeiro filme dela não é o que termina primeiro, troque-o por esse: ele termina ainda mais
+            cedo, então continua não se sobrepondo a nenhum dos outros. A solução continua válida e com o mesmo
+            tamanho. Repetindo a troca filme a filme, a solução ótima vira exatamente a do guloso, e por isso o
+            guloso também é ótimo.
+          </p>
+        </section>
+
+        <section id="scheduling">
+          <h2>Scheduling: tarefas e prazos</h2>
+          <p>
+            Há tarefas com <strong>duração</strong> e <strong>prazo</strong>, feitas uma de cada vez. Terminar uma
+            tarefa no instante <code>f</code> vale <code>prazo - f</code> pontos, que podem ser negativos. Qual a
+            maior pontuação total?
+          </p>
+          <p>
+            A soma dos prazos não depende da ordem, então a pergunta é como deixar a <strong>soma dos instantes de
+            término</strong> a menor possível. Pelo argumento de troca: se uma tarefa longa vem logo antes de uma
+            curta, trocar as duas faz a curta terminar bem mais cedo e a longa só um pouco mais tarde. Então a
+            ordem ótima é das <strong>mais curtas para as mais longas</strong>.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // Tarefas {duração, prazo}: terminar no instante f vale (prazo - f) pontos.
+              long long melhorPontuacao(vector<pair<long long, long long>> tarefas) {
+                  sort(tarefas.begin(), tarefas.end()); // as mais curtas primeiro
+                  long long tempo = 0, pontos = 0;
+                  for (auto [duracao, prazo] : tarefas) {
+                      tempo += duracao;
+                      pontos += prazo - tempo;
+                  }
+                  return pontos;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p>
+            Com as tarefas (6, 10), (8, 15) e (5, 12), a ordem é 5, 6, 8; elas terminam em 5, 11 e 19, e a pontuação
+            é (12 - 5) + (10 - 11) + (15 - 19) = 2.
+          </p>
+        </section>
+
+        <section id="mediana">
+          <h2>Mediana: igualar com custo mínimo</h2>
+          <p>
+            Queremos deixar todos os números iguais a um mesmo valor <code>x</code>, pagando
+            <code>|a[i] - x|</code> por número. O melhor <code>x</code> é a <strong>mediana</strong>: se houvesse mais
+            números acima de <code>x</code> do que abaixo, subir <code>x</code> em 1 diminuiria o custo total, e vice-versa.
+            O custo só para de melhorar no meio. Com 2, 3, 1, 5, 2, a mediana é 2, e o custo é 1 + 0 + 1 + 3 + 0 = 5.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // Menor custo para deixar todos iguais, pagando |a[i] - x| por número: x é a mediana.
+              long long custoParaIgualar(vector<long long> a) {
+                  sort(a.begin(), a.end());
+                  long long mediana = a[a.size() / 2], custo = 0;
+                  for (long long v : a) custo += llabs(v - mediana);
+                  return custo;
+              }
+            </script>
+          </pcl-codigo>
+        </section>
+
+        <section id="quando-falha">
+          <h2>Quando o greedy falha</h2>
+          <p>
+            O exemplo clássico é o troco com o menor número de moedas. Com moedas de 1, 5 e 7, pegar sempre a maior
+            moeda que cabe paga 11 com 7 + 1 + 1 + 1 + 1, ou seja, 5 moedas, mas 5 + 5 + 1 usa só 3. Esse problema
+            precisa de <a href="programacao-dinamica.html#receita">Dynamic Programming</a>. (Com as moedas reais, de
+            1, 5, 10, 25, 50 e 100 centavos, o guloso por acaso funciona.)
+          </p>
+
+          <div class="alert alert-info" role="note">
+            <strong>Dica de prova:</strong> antes de enviar um guloso, compare com uma força bruta em casos pequenos
+            e aleatórios. Se os dois discordarem em algum caso, a escolha gulosa está errada. Foi assim que todos
+            os códigos deste site foram conferidos.
+          </div>
+        </section>
+
+        <section id="praticar">
+          <h2>Para praticar</h2>
+          <p>
+            Problemas do <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES Problem Set</a>:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cses.fi/problemset/task/1629" target="_blank" rel="noopener">Movie Festival</a>
+              - activity selection.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1630" target="_blank" rel="noopener">Tasks and Deadlines</a>
+              - as mais curtas primeiro.
+            </li>
+            <li>
+              <a href="https://cses.fi/problemset/task/1074" target="_blank" rel="noopener">Stick Lengths</a>
+              - mediana.
+            </li>
+          </ul>
+        </section>
+
+        <section id="referencias">
+          <h2>Referências</h2>
+          <p>
+            Esta página foi escrita com base no material abaixo (em inglês), que vale a leitura para se
+            aprofundar.
+          </p>
+          <ul>
+            <li>
+              <a href="https://usaco.guide/silver/greedy-sorting" target="_blank" rel="noopener">Greedy Algorithms with Sorting</a>
+              (Silver) - USACO Guide
+            </li>
+          </ul>
+        </section>
+      </pcl-pagina-topico>
+    </main>
+
+    <script src="../assets/carregador.js"></script>
+  </body>
+</html>

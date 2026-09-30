@@ -25,6 +25,13 @@ const SITE = {
           palavrasChave: ["dois ponteiros", "janela deslizante", "mínimo da janela", "deque"],
         },
         {
+          id: "algoritmos-gulosos",
+          titulo: "Greedy",
+          resumo: "Escolhas locais que dão a resposta ótima, e como provar que funcionam.",
+          icone: "coin",
+          palavrasChave: ["guloso", "algoritmos gulosos", "exchange argument", "activity selection", "scheduling", "mediana"],
+        },
+        {
           id: "grafos",
           titulo: "Grafos",
           resumo: "BFS, DFS, Dijkstra e Floyd-Warshall.",
@@ -103,6 +110,7 @@ const SITE = {
     { topico: "estruturas-basicas", motivo: "As ferramentas do dia a dia: stack, queue, set e map." },
     { topico: "busca-binaria", motivo: "Dividir pela metade: em vetores ordenados e na resposta." },
     { topico: "dois-ponteiros", motivo: "Trocar laços O(n²) por uma passada só." },
+    { topico: "algoritmos-gulosos", motivo: "A escolha óbvia, e como provar que ela está certa." },
     { topico: "grafos", motivo: "BFS e DFS aparecem em quase toda prova." },
     { topico: "programacao-dinamica", motivo: "A técnica mais cobrada nos problemas médios." },
     { topico: "teoria-dos-numeros", motivo: "Contas com módulo, inverso e Chinese Remainder Theorem." },
