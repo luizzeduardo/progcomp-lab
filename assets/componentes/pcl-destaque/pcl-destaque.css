@@ -5,6 +5,5 @@ pcl-destaque {
 }
 
 pcl-destaque pcl-logo {
-  width: 100%;
-  max-width: 300px;
+  font-size: clamp(2.75rem, 9vw, 4.75rem);
 }

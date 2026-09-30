@@ -1,9 +1,18 @@
-// <pcl-logo></pcl-logo> - o símbolo do PCUFF: círculo com "{>" dentro.
-// As coordenadas vêm do desenho original do logo (imagem de 640 x 640 px).
-// Decorativo: onde ele aparece, o nome do site já está escrito ao lado.
+// <pcl-logo></pcl-logo> mostra o símbolo e o nome; <pcl-logo variante="simbolo"></pcl-logo>, só o símbolo.
+// O tamanho segue o font-size de onde o logo é usado.
 class PclLogo extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = html`
+    this.innerHTML = this.getAttribute("variante") === "simbolo" ? PclLogo.#simbolo() : PclLogo.#completo();
+  }
+
+  static #completo() {
+    return html`${PclLogo.#simbolo()}<span class="nome">PCUFF</span>`;
+  }
+
+  // Círculo com "{>" dentro. As coordenadas vêm do desenho original do logo (imagem de 640 x 640 px).
+  // Decorativo: o nome do site sempre aparece em texto ao lado.
+  static #simbolo() {
+    return html`
       <svg viewBox="60 206 216 216" aria-hidden="true">
         <circle class="circulo" cx="168" cy="314" r="105" />
         <path class="simbolo" d="M157 251.5 C140 251.5 133.5 256 133.5 268 V296 C133.5 306 128 314 118.5 314

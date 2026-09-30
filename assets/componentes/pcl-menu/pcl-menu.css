@@ -10,7 +10,3 @@ pcl-menu .navbar-brand {
   align-items: center;
   gap: 0.5rem;
 }
-
-pcl-menu .navbar-brand pcl-logo {
-  width: 2rem;
-}
