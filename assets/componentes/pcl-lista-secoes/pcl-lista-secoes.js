@@ -23,7 +23,7 @@ class PclListaSecoes extends HTMLElement {
         <div class="row g-3">
           ${topicos.map(
             (topico) => html`
-              <div class="col-12 col-sm-6 col-lg-4">
+              <div class="col-12 col-sm-6 col-lg-3">
                 <pcl-card-topico topico="${topico.id}"></pcl-card-topico>
               </div>`
           )}
