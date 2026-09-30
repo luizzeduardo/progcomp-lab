@@ -156,6 +156,42 @@
           </pcl-codigo>
         </section>
 
+        <section id="equacoes-diofantinas">
+          <h2>Linear Diophantine Equations</h2>
+          <p>
+            Uma <strong>equação diofantina linear</strong> é uma equação <code>a · x + b · y = c</code> em que
+            só interessam soluções <strong>inteiras</strong>. Por exemplo: com moedas de 6 e de 4, dá para pagar
+            exatamente 10? Isso é perguntar se <code>6x + 4y = 10</code> tem solução.
+          </p>
+          <p>
+            Todo número da forma <code>a · x + b · y</code> é múltiplo de <code>g = mdc(a, b)</code>. Por isso,
+            a equação <strong>só tem solução quando g divide c</strong>. Quando divide, o Euclides estendido dá
+            <code>a · x0 + b · y0 = g</code>, e basta multiplicar os dois lados por <code>c / g</code>. No
+            exemplo, g = 2 divide 10, o Euclides estendido dá 6 · 1 + 4 · (-1) = 2, e multiplicando por 5 sai
+            a solução x = 5, y = -5.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // Encontra x e y inteiros com a·x + b·y = c, ou devolve false se não houver.
+              // a e b não podem ser os dois zero. Usa o mdcEstendido da seção anterior.
+              bool diofantina(long long a, long long b, long long c, long long& x, long long& y) {
+                  long long g = mdcEstendido(a, b, x, y); // a·x + b·y = g
+                  if (c % g != 0) return false;
+                  x *= c / g;
+                  y *= c / g;
+                  return true;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p>
+            A partir de uma solução, saem <strong>todas</strong> as outras: <code>x + k · (b / g)</code> e
+            <code>y - k · (a / g)</code>, para qualquer inteiro <code>k</code>, porque o que um termo ganha o
+            outro perde. No exemplo, x = 5 + 2k e y = -5 - 3k. Com k = -2, sai x = 1 e y = 1: uma moeda de cada.
+          </p>
+        </section>
+
         <section id="inverso-modular">
           <h2>Inverso modular</h2>
           <p>
@@ -166,7 +202,8 @@
           </p>
           <p>
             Com Euclides estendido: se <code>a · x + m · y = 1</code>, então, olhando o resto por
-            <code>m</code>, <code>a · x ≡ 1</code>. Ou seja, o <code>x</code> já é o inverso.
+            <code>m</code>, <code>a · x ≡ 1</code>. Ou seja, o <code>x</code> já é o inverso. É o caso
+            <code>c = 1</code> da <a href="#equacoes-diofantinas">equação diofantina</a>.
           </p>
 
           <pcl-codigo linguagem="C++">
@@ -287,6 +324,7 @@
             <li><a href="https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html" target="_blank" rel="noopener">Sieve of Eratosthenes</a></li>
             <li><a href="https://cp-algorithms.com/algebra/euclid-algorithm.html" target="_blank" rel="noopener">Euclidean algorithm for computing the greatest common divisor</a></li>
             <li><a href="https://cp-algorithms.com/algebra/extended-euclid-algorithm.html" target="_blank" rel="noopener">Extended Euclidean Algorithm</a></li>
+            <li><a href="https://cp-algorithms.com/algebra/linear-diophantine-equation.html" target="_blank" rel="noopener">Linear Diophantine Equations</a></li>
             <li><a href="https://cp-algorithms.com/algebra/module-inverse.html" target="_blank" rel="noopener">Modular Multiplicative Inverse</a></li>
             <li><a href="https://cp-algorithms.com/algebra/chinese-remainder-theorem.html" target="_blank" rel="noopener">Chinese Remainder Theorem</a></li>
           </ul>
