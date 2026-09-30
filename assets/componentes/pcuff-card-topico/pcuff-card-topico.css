@@ -1,13 +1,13 @@
-pcl-card-topico {
+pcuff-card-topico {
   display: block;
   height: 100%;
 }
 
-pcl-card-topico .em-breve {
+pcuff-card-topico .em-breve {
   opacity: 0.6;
 }
 
-pcl-card-topico .icone {
+pcuff-card-topico .icone {
   display: block;
   font-size: 1.75rem;
   color: var(--bs-primary);

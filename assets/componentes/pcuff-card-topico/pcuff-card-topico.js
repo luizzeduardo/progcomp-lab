@@ -1,10 +1,10 @@
-// <pcl-card-topico topico="grafos"></pcl-card-topico>
-class PclCardTopico extends HTMLElement {
+// <pcuff-card-topico topico="grafos"></pcuff-card-topico>
+class PcuffCardTopico extends HTMLElement {
   connectedCallback() {
     const topico = Topicos.buscar(this.getAttribute("topico"));
 
     if (!topico) {
-      console.warn(`pcl-card-topico: tópico "${this.getAttribute("topico")}" não existe em dados/site.js.`);
+      console.warn(`pcuff-card-topico: tópico "${this.getAttribute("topico")}" não existe em dados/site.js.`);
       return;
     }
 
@@ -13,7 +13,7 @@ class PclCardTopico extends HTMLElement {
     this.innerHTML = html`
       <div class="card h-100 ${disponivel ? "card-clicavel" : "em-breve"}">
         <div class="card-body">
-          <pcl-icone class="icone" nome="${topico.icone}"></pcl-icone>
+          <pcuff-icone class="icone" nome="${topico.icone}"></pcuff-icone>
           <h4 class="h5 card-title">${disponivel ? this.#link(topico) : this.#emBreve(topico)}</h4>
           <p class="card-text text-body-secondary mb-0">${topico.resumo}</p>
         </div>
@@ -31,4 +31,4 @@ class PclCardTopico extends HTMLElement {
   }
 }
 
-customElements.define("pcl-card-topico", PclCardTopico);
+customElements.define("pcuff-card-topico", PcuffCardTopico);
