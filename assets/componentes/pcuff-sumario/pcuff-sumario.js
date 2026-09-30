@@ -1,5 +1,5 @@
-// <pcl-sumario alvo="#conteudo"> - um link para cada <section id> do alvo, com o texto do <h2> dela.
-class PclSumario extends HTMLElement {
+// <pcuff-sumario alvo="#conteudo"> - um link para cada <section id> do alvo, com o texto do <h2> dela.
+class PcuffSumario extends HTMLElement {
   connectedCallback() {
     const secoes = [...document.querySelectorAll(`${this.getAttribute("alvo")} section[id]`)];
     if (secoes.length === 0) return;
@@ -27,4 +27,4 @@ class PclSumario extends HTMLElement {
   }
 }
 
-customElements.define("pcl-sumario", PclSumario);
+customElements.define("pcuff-sumario", PcuffSumario);

@@ -13,7 +13,6 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcl-busca-topicos",
     "pcl-lista-secoes",
     "pcl-pagina-topico",
-    "pcl-sumario",
     "pcl-codigo",
     "pcl-grafo",
     "pcuff-icone",
@@ -21,6 +20,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcuff-botao-tema",
     "pcuff-card-topico",
     "pcuff-cabecalho-topico",
+    "pcuff-sumario",
   ];
 
   const carregar = (caminho) => {

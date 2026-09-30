@@ -1,15 +1,15 @@
-pcl-sumario {
+pcuff-sumario {
   display: block;
 }
 
 @media (min-width: 992px) {
-  pcl-sumario {
+  pcuff-sumario {
     position: sticky;
     top: 5rem;
   }
 }
 
-pcl-sumario .titulo {
+pcuff-sumario .titulo {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -18,7 +18,7 @@ pcl-sumario .titulo {
   margin-bottom: 0.75rem;
 }
 
-pcl-sumario li {
+pcuff-sumario li {
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
