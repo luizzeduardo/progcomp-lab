@@ -49,7 +49,7 @@ const SITE = {
           id: "strings",
           titulo: "Strings",
           resumo: "Trie, KMP e Aho-Corasick.",
-          icone: "fonts",
+          icone: "alphabet",
           palavrasChave: ["função prefixo", "prefix function", "busca de padrão", "pattern matching", "texto"],
         },
       ],
@@ -98,7 +98,7 @@ const SITE = {
           id: "estruturas-basicas",
           titulo: "Estruturas básicas",
           resumo: "Stack, Queue, Priority Queue, Set, Map e Prefix Sums.",
-          icone: "stack",
+          icone: "layers",
           palavrasChave: ["pilha", "fila", "deque", "fila de prioridade", "heap", "multiset", "pilha monotônica", "monotonic stack", "somas de prefixo"],
         },
         {
@@ -133,7 +133,7 @@ const SITE = {
           id: "union-find",
           titulo: "Union-Find",
           resumo: "Unir grupos e saber quem está junto, quase em O(1).",
-          icone: "union",
+          icone: "link-45deg",
           palavrasChave: ["dsu", "disjoint set union", "kruskal", "árvore geradora mínima"],
         },
         {
