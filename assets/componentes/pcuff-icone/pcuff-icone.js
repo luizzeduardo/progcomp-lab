@@ -1,11 +1,11 @@
-// <pcl-icone nome="sun"></pcl-icone> - nomes disponíveis em dados/icones.js.
-class PclIcone extends HTMLElement {
+// <pcuff-icone nome="sun"></pcuff-icone> - nomes disponíveis em dados/icones.js.
+class PcuffIcone extends HTMLElement {
   connectedCallback() {
     const nome = this.getAttribute("nome");
     const desenho = ICONES[nome];
 
     if (!desenho) {
-      console.warn(`pcl-icone: ícone "${nome}" não existe em dados/icones.js.`);
+      console.warn(`pcuff-icone: ícone "${nome}" não existe em dados/icones.js.`);
       return;
     }
 
@@ -14,4 +14,4 @@ class PclIcone extends HTMLElement {
   }
 }
 
-customElements.define("pcl-icone", PclIcone);
+customElements.define("pcuff-icone", PcuffIcone);
