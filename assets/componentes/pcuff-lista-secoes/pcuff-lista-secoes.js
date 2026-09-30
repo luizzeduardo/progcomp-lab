@@ -1,4 +1,4 @@
-class PclListaSecoes extends HTMLElement {
+class PcuffListaSecoes extends HTMLElement {
   connectedCallback() {
     this.filtrar("");
   }
@@ -24,7 +24,7 @@ class PclListaSecoes extends HTMLElement {
           ${topicos.map(
             (topico) => html`
               <div class="col-12 col-sm-6 col-lg-3">
-                <pcl-card-topico topico="${topico.id}"></pcl-card-topico>
+                <pcuff-card-topico topico="${topico.id}"></pcuff-card-topico>
               </div>`
           )}
         </div>
@@ -32,4 +32,4 @@ class PclListaSecoes extends HTMLElement {
   }
 }
 
-customElements.define("pcl-lista-secoes", PclListaSecoes);
+customElements.define("pcuff-lista-secoes", PcuffListaSecoes);
