@@ -1,4 +1,5 @@
 @import url("../vendor/bootstrap/css/bootstrap.min.css");
+@import url("base/cores.css");
 @import url("base/base.css");
 
 @import url("componentes/pcl-icone/pcl-icone.css");

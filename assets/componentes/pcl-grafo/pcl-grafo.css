@@ -39,7 +39,7 @@ pcl-grafo .vertice.visitado {
 }
 
 pcl-grafo .rotulo.visitado {
-  fill: #fff;
+  fill: var(--marca-contraste);
 }
 
 pcl-grafo .aresta.arvore {

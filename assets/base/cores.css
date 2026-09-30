@@ -1,0 +1,54 @@
+/* Cores da marca (logo PCUFF). Viram também a cor principal do Bootstrap. */
+:root,
+[data-bs-theme="light"] {
+  --marca-principal: #082e45;
+  --marca-principal-rgb: 8, 46, 69;
+  --marca-hover: #0c4466;
+  --marca-hover-rgb: 12, 68, 102;
+  --marca-contraste: #ffffff; /* texto por cima da cor principal */
+}
+
+/* No tema escuro, um azul claro do mesmo tom, com texto azul-escuro por cima. */
+[data-bs-theme="dark"] {
+  --marca-principal: #8ec5ea;
+  --marca-principal-rgb: 142, 197, 234;
+  --marca-hover: #b5d9f1;
+  --marca-hover-rgb: 181, 217, 241;
+  --marca-contraste: #082e45;
+}
+
+:root,
+[data-bs-theme] {
+  --bs-primary: var(--marca-principal);
+  --bs-primary-rgb: var(--marca-principal-rgb);
+  --bs-link-color: var(--marca-principal);
+  --bs-link-color-rgb: var(--marca-principal-rgb);
+  --bs-link-hover-color: var(--marca-hover);
+  --bs-link-hover-color-rgb: var(--marca-hover-rgb);
+  --bs-focus-ring-color: rgba(var(--marca-principal-rgb), 0.25);
+  --bs-code-color: var(--marca-principal);
+}
+
+/* Componentes do Bootstrap que trazem o azul padrão escrito direto no CSS. */
+.btn-primary {
+  --bs-btn-color: var(--marca-contraste);
+  --bs-btn-bg: var(--marca-principal);
+  --bs-btn-border-color: var(--marca-principal);
+  --bs-btn-hover-color: var(--marca-contraste);
+  --bs-btn-hover-bg: var(--marca-hover);
+  --bs-btn-hover-border-color: var(--marca-hover);
+  --bs-btn-active-color: var(--marca-contraste);
+  --bs-btn-active-bg: var(--marca-hover);
+  --bs-btn-active-border-color: var(--marca-hover);
+  --bs-btn-focus-shadow-rgb: var(--marca-principal-rgb);
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-active-color: var(--marca-contraste);
+  --bs-dropdown-link-active-bg: var(--marca-principal);
+}
+
+.form-control:focus {
+  border-color: rgba(var(--marca-principal-rgb), 0.5);
+  box-shadow: 0 0 0 0.25rem rgba(var(--marca-principal-rgb), 0.25);
+}
