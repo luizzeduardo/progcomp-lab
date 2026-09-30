@@ -2,20 +2,6 @@ pcl-trilha {
   display: block;
 }
 
-pcl-trilha .etapa {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-pcl-trilha .etapa:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--bs-box-shadow);
-}
-
-pcl-trilha .etapa:focus-visible {
-  outline: 2px solid var(--bs-primary);
-  outline-offset: 2px;
-}
-
 pcl-trilha .numero {
   display: inline-flex;
   align-items: center;
@@ -27,14 +13,4 @@ pcl-trilha .numero {
   background-color: var(--bs-primary);
   color: var(--marca-contraste);
   font-weight: 700;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  pcl-trilha .etapa {
-    transition: none;
-  }
-
-  pcl-trilha .etapa:hover {
-    transform: none;
-  }
 }

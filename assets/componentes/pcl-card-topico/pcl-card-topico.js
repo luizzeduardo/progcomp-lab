@@ -11,7 +11,7 @@ class PclCardTopico extends HTMLElement {
     const disponivel = Topicos.disponivel(topico);
 
     this.innerHTML = html`
-      <div class="card h-100 ${disponivel ? "" : "em-breve"}">
+      <div class="card h-100 ${disponivel ? "card-clicavel" : "em-breve"}">
         <div class="card-body">
           <pcl-icone class="icone" nome="${topico.icone}"></pcl-icone>
           <h4 class="h5 card-title">${disponivel ? this.#link(topico) : this.#emBreve(topico)}</h4>

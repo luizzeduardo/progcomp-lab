@@ -16,7 +16,7 @@ class PclTrilha extends HTMLElement {
 
     return html`
       <li class="col-12 col-sm-6 col-lg-3">
-        <a class="etapa card h-100 text-reset text-decoration-none" href="${Rotas.topico(topico)}">
+        <a class="card card-clicavel h-100 text-reset text-decoration-none" href="${Rotas.topico(topico)}">
           <div class="card-body">
             <span class="numero" aria-hidden="true">${numero}</span>
             <h3 class="h6 mb-1">${topico.titulo}</h3>
