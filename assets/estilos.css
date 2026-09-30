@@ -2,7 +2,6 @@
 @import url("base/cores.css");
 @import url("base/base.css");
 
-@import url("componentes/pcl-logo/pcl-logo.css");
 @import url("componentes/pcl-menu/pcl-menu.css");
 @import url("componentes/pcl-destaque/pcl-destaque.css");
 @import url("componentes/pcl-trilha/pcl-trilha.css");
@@ -15,3 +14,4 @@
 @import url("componentes/pcl-codigo/pcl-codigo.css");
 @import url("componentes/pcl-grafo/pcl-grafo.css");
 @import url("componentes/pcuff-icone/pcuff-icone.css");
+@import url("componentes/pcuff-logo/pcuff-logo.css");

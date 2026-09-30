@@ -1,28 +1,28 @@
-pcl-logo {
+pcuff-logo {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
   line-height: 1;
 }
 
-pcl-logo svg {
+pcuff-logo svg {
   width: 1.6em;
   height: 1.6em;
   flex-shrink: 0;
 }
 
-pcl-logo .circulo {
+pcuff-logo .circulo {
   fill: var(--marca-principal);
 }
 
-pcl-logo .simbolo {
+pcuff-logo .simbolo {
   fill: none;
   stroke: var(--marca-contraste);
   stroke-width: 16;
   stroke-linejoin: miter;
 }
 
-pcl-logo .nome {
+pcuff-logo .nome {
   color: var(--marca-principal);
   font-weight: 700;
 }

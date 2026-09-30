@@ -1,12 +1,12 @@
-// <pcl-logo></pcl-logo> mostra o símbolo e o nome; <pcl-logo variante="simbolo"></pcl-logo>, só o símbolo.
+// <pcuff-logo></pcuff-logo> mostra o símbolo e o nome; <pcuff-logo variante="simbolo"></pcuff-logo>, só o símbolo.
 // O tamanho segue o font-size de onde o logo é usado.
-class PclLogo extends HTMLElement {
+class PcuffLogo extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = this.getAttribute("variante") === "simbolo" ? PclLogo.#simbolo() : PclLogo.#completo();
+    this.innerHTML = this.getAttribute("variante") === "simbolo" ? PcuffLogo.#simbolo() : PcuffLogo.#completo();
   }
 
   static #completo() {
-    return html`${PclLogo.#simbolo()}<span class="nome">PCUFF</span>`;
+    return html`${PcuffLogo.#simbolo()}<span class="nome">PCUFF</span>`;
   }
 
   // Círculo com "{>" dentro. As coordenadas vêm do desenho original do logo (imagem de 640 x 640 px).
@@ -22,4 +22,4 @@ class PclLogo extends HTMLElement {
   }
 }
 
-customElements.define("pcl-logo", PclLogo);
+customElements.define("pcuff-logo", PcuffLogo);

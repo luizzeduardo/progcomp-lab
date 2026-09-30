@@ -7,7 +7,6 @@ const RAIZ = new URL("..", document.currentScript.src).href;
   const DADOS = ["assets/dados/site.js", "assets/dados/icones.js"];
   const SERVICOS = ["assets/servicos/rotas.js", "assets/servicos/topicos.js"];
   const COMPONENTES = [
-    "pcl-logo",
     "pcl-botao-tema",
     "pcl-menu",
     "pcl-destaque",
@@ -21,6 +20,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcl-codigo",
     "pcl-grafo",
     "pcuff-icone",
+    "pcuff-logo",
   ];
 
   const carregar = (caminho) => {
