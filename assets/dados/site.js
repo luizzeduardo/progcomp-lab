@@ -73,6 +73,13 @@ const SITE = {
           icone: "key",
           palavrasChave: ["pequeno teorema de fermat", "teste de fermat", "carmichael", "miller-rabin", "pollard rho", "floyd", "lebre e tartaruga", "detecção de ciclo", "fatorar", "primo"],
         },
+        {
+          id: "fft",
+          titulo: "FFT",
+          resumo: "Multiplicação de polinômios em O(n log n).",
+          icone: "soundwave",
+          palavrasChave: ["fast fourier transform", "transformada de fourier", "polinômio", "convolução", "convolution", "ntt"],
+        },
       ],
     },
     {
@@ -125,6 +132,7 @@ const SITE = {
     { topico: "union-find", motivo: "Grupos que se juntam, e a base do algoritmo de Kruskal." },
     { topico: "arvore-de-fenwick", motivo: "Somas de intervalo com valores que mudam." },
     { topico: "sparse-table", motivo: "Mínimo de intervalo em O(1)." },
+    { topico: "fft", motivo: "Multiplicar polinômios rápido, e o que dá para contar com isso." },
     { topico: "strings", motivo: "Pattern matching, da trie ao Aho-Corasick." },
   ],
 };
