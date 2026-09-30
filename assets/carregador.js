@@ -21,6 +21,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcuff-sumario",
     "pcuff-codigo",
     "pcuff-grafo",
+    "pcuff-referencias",
   ];
 
   const carregar = (caminho) => {
