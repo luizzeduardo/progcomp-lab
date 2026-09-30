@@ -1,5 +1,5 @@
 // Etapas numeradas da trilha de estudo (SITE.trilha), cada uma levando à página do tópico.
-class PclTrilha extends HTMLElement {
+class PcuffTrilha extends HTMLElement {
   connectedCallback() {
     this.innerHTML = html`
       <ol class="row g-3 list-unstyled mb-0">
@@ -10,7 +10,7 @@ class PclTrilha extends HTMLElement {
   #etapa({ topico: id, motivo }, numero) {
     const topico = Topicos.buscar(id);
     if (!topico) {
-      console.warn(`pcl-trilha: o tópico "${id}" da trilha não existe em dados/site.js.`);
+      console.warn(`pcuff-trilha: o tópico "${id}" da trilha não existe em dados/site.js.`);
       return "";
     }
 
@@ -27,4 +27,4 @@ class PclTrilha extends HTMLElement {
   }
 }
 
-customElements.define("pcl-trilha", PclTrilha);
+customElements.define("pcuff-trilha", PcuffTrilha);

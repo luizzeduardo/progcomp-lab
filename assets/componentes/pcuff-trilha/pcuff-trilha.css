@@ -1,8 +1,8 @@
-pcl-trilha {
+pcuff-trilha {
   display: block;
 }
 
-pcl-trilha .numero {
+pcuff-trilha .numero {
   display: inline-flex;
   align-items: center;
   justify-content: center;
