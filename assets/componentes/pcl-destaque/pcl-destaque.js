@@ -3,16 +3,15 @@ class PclDestaque extends HTMLElement {
   connectedCallback() {
     this.innerHTML = html`
       <div class="container py-5">
-        <div class="row align-items-center g-5 py-lg-4">
+        <div class="row align-items-center g-4 g-lg-5 py-lg-4">
           <div class="col-lg-6">
             <h1 class="display-4 fw-bold">${SITE.nome}</h1>
             <p class="lead">${SITE.slogan}</p>
-            <p class="text-body-secondary">${SITE.descricao}</p>
             <div class="d-flex flex-wrap gap-2 mt-4">
-              <a class="btn btn-primary btn-lg" href="#trilha">
-                Começar a trilha <pcl-icone nome="arrow-right"></pcl-icone>
+              <a class="btn btn-primary btn-lg" href="#topicos">
+                Ver todos os tópicos <pcl-icone nome="arrow-right"></pcl-icone>
               </a>
-              <a class="btn btn-outline-secondary btn-lg" href="#topicos">Ver todos os tópicos</a>
+              <a class="btn btn-outline-secondary btn-lg" href="#trilha">Começar a trilha</a>
             </div>
           </div>
           <div class="col-lg-6 text-center">
