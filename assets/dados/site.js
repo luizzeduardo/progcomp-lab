@@ -11,6 +11,13 @@ const SITE = {
       descricao: "As técnicas que mais aparecem em maratonas de programação.",
       topicos: [
         {
+          id: "busca-binaria",
+          titulo: "Binary Search",
+          resumo: "Buscas em O(log n) em vetores ordenados e na resposta.",
+          icone: "arrows-collapse",
+          palavrasChave: ["busca binária", "lower_bound", "upper_bound", "busca na resposta", "bissecção"],
+        },
+        {
           id: "grafos",
           titulo: "Grafos",
           resumo: "BFS, DFS, Dijkstra e Floyd-Warshall.",
@@ -87,6 +94,7 @@ const SITE = {
   // Ordem sugerida de estudo: cada etapa usa ideias das anteriores.
   trilha: [
     { topico: "estruturas-basicas", motivo: "As ferramentas do dia a dia: stack, queue, set e map." },
+    { topico: "busca-binaria", motivo: "Dividir pela metade: em vetores ordenados e na resposta." },
     { topico: "grafos", motivo: "BFS e DFS aparecem em quase toda prova." },
     { topico: "programacao-dinamica", motivo: "A técnica mais cobrada nos problemas médios." },
     { topico: "teoria-dos-numeros", motivo: "Contas com módulo, inverso e Chinese Remainder Theorem." },
