@@ -1,5 +1,5 @@
-// <pcl-cabecalho-topico topico="grafos"></pcl-cabecalho-topico>
-class PclCabecalhoTopico extends HTMLElement {
+// <pcuff-cabecalho-topico topico="grafos"></pcuff-cabecalho-topico>
+class PcuffCabecalhoTopico extends HTMLElement {
   connectedCallback() {
     const topico = Topicos.buscar(this.getAttribute("topico"));
     const secao = Topicos.secaoDe(topico);
@@ -15,7 +15,7 @@ class PclCabecalhoTopico extends HTMLElement {
             </ol>
           </nav>
           <h1 class="display-5 fw-bold mb-2">
-            <pcl-icone class="icone" nome="${topico.icone}"></pcl-icone>
+            <pcuff-icone class="icone" nome="${topico.icone}"></pcuff-icone>
             ${topico.titulo}
           </h1>
           <p class="lead text-body-secondary mb-0">${topico.resumo}</p>
@@ -24,4 +24,4 @@ class PclCabecalhoTopico extends HTMLElement {
   }
 }
 
-customElements.define("pcl-cabecalho-topico", PclCabecalhoTopico);
+customElements.define("pcuff-cabecalho-topico", PcuffCabecalhoTopico);
