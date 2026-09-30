@@ -1,11 +1,10 @@
 // <pcuff-grafo vertices="1:40,100 2:130,40" arestas="1-2" legenda="..."></pcuff-grafo>
 // Cada vértice é "nome:x,y"; cada aresta é "origem-destino".
-// Com bfs="1", anima uma busca em largura a partir do vértice 1, pintando os vértices em ondas.
+// Com bfs="1", anima uma busca em largura a partir do vértice 1 (ver animacao-bfs.js).
 // Com destaque="1-2 2-4", essas arestas aparecem destacadas.
 class PcuffGrafo extends HTMLElement {
   static RAIO = 18;
   static MARGEM = PcuffGrafo.RAIO + 4;
-  static PASSO_MS = 800;
 
   #animacao = null;
 
@@ -33,13 +32,28 @@ class PcuffGrafo extends HTMLElement {
 
     for (const item of this.#itens("destaque")) {
       const [de, para] = item.split("-");
-      this.#aresta(de, para)?.classList.add("destaque");
+      this.aresta(de, para)?.classList.add("destaque");
     }
-    if (this.hasAttribute("bfs")) this.#animarBfs(this.getAttribute("bfs"), arestas);
+
+    this.#animacao?.parar();
+    if (this.hasAttribute("bfs")) {
+      this.#animacao = new AnimacaoBfs(this, this.getAttribute("bfs"), arestas);
+      this.#animacao.iniciar();
+    }
   }
 
   disconnectedCallback() {
-    clearInterval(this.#animacao);
+    this.#animacao?.parar();
+  }
+
+  // Elementos do desenho, usados para destacar e pela animação.
+  elementosDoVertice(nome) {
+    return this.querySelectorAll(`[data-vertice="${CSS.escape(nome)}"]`);
+  }
+
+  aresta(a, b) {
+    const [x, y] = [CSS.escape(a), CSS.escape(b)];
+    return this.querySelector(`[data-de="${x}"][data-para="${y}"], [data-de="${y}"][data-para="${x}"]`);
   }
 
   #linha(de, para, vertices) {
@@ -47,70 +61,6 @@ class PcuffGrafo extends HTMLElement {
     const b = vertices.get(para);
     return html`
       <line class="aresta" data-de="${de}" data-para="${para}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`;
-  }
-
-  // Pinta uma onda por passo, espera dois passos com tudo pintado e recomeça.
-  #animarBfs(origem, arestas) {
-    const ondas = PcuffGrafo.#ondasBfs(origem, arestas);
-
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ondas.forEach((onda) => this.#pintar(onda));
-      return;
-    }
-
-    let passo = 0;
-    clearInterval(this.#animacao);
-    this.#animacao = setInterval(() => {
-      if (passo < ondas.length) {
-        this.#pintar(ondas[passo]);
-      } else if (passo === ondas.length + 2) {
-        this.#limpar();
-        passo = -1;
-      }
-      passo++;
-    }, PcuffGrafo.PASSO_MS);
-  }
-
-  #pintar(onda) {
-    for (const { vertice, pai } of onda) {
-      this.querySelectorAll(`[data-vertice="${CSS.escape(vertice)}"]`).forEach((el) => el.classList.add("visitado"));
-      if (pai !== null) this.#aresta(pai, vertice)?.classList.add("destaque");
-    }
-  }
-
-  #limpar() {
-    this.querySelectorAll(".visitado, .destaque").forEach((el) => el.classList.remove("visitado", "destaque"));
-  }
-
-  #aresta(a, b) {
-    const [x, y] = [CSS.escape(a), CSS.escape(b)];
-    return this.querySelector(`[data-de="${x}"][data-para="${y}"], [data-de="${y}"][data-para="${x}"]`);
-  }
-
-  // [[{ vertice: origem, pai: null }], [vizinhos da origem...], ...]: uma lista por distância.
-  static #ondasBfs(origem, arestas) {
-    const vizinhos = new Map();
-    for (const { de, para } of arestas) {
-      if (!vizinhos.has(de)) vizinhos.set(de, []);
-      if (!vizinhos.has(para)) vizinhos.set(para, []);
-      vizinhos.get(de).push(para);
-      vizinhos.get(para).push(de);
-    }
-
-    const visitados = new Set([origem]);
-    const ondas = [[{ vertice: origem, pai: null }]];
-    for (;;) {
-      const proxima = [];
-      for (const { vertice } of ondas.at(-1)) {
-        for (const vizinho of vizinhos.get(vertice) ?? []) {
-          if (visitados.has(vizinho)) continue;
-          visitados.add(vizinho);
-          proxima.push({ vertice: vizinho, pai: vertice });
-        }
-      }
-      if (proxima.length === 0) return ondas;
-      ondas.push(proxima);
-    }
   }
 
   #lerVertices() {
