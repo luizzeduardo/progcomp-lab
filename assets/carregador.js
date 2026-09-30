@@ -8,13 +8,13 @@ const RAIZ = new URL("..", document.currentScript.src).href;
   const SERVICOS = ["assets/servicos/rotas.js", "assets/servicos/topicos.js"];
   const COMPONENTES = [
     "pcl-menu",
-    "pcl-destaque",
     "pcl-busca-topicos",
     "pcl-lista-secoes",
     "pcl-pagina-topico",
     "pcuff-icone",
     "pcuff-logo",
     "pcuff-botao-tema",
+    "pcuff-destaque",
     "pcuff-trilha",
     "pcuff-card-topico",
     "pcuff-cabecalho-topico",

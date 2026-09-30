@@ -1,5 +1,5 @@
 // Topo da página inicial: apresentação do site ao lado do logo.
-class PclDestaque extends HTMLElement {
+class PcuffDestaque extends HTMLElement {
   connectedCallback() {
     this.innerHTML = html`
       <div class="container py-5">
@@ -9,17 +9,17 @@ class PclDestaque extends HTMLElement {
             <p class="lead">${SITE.slogan}</p>
             <div class="d-flex flex-wrap gap-2 mt-4">
               <a class="btn btn-primary btn-lg" href="#topicos">
-                Ver todos os tópicos <pcl-icone nome="arrow-right"></pcl-icone>
+                Ver todos os tópicos <pcuff-icone nome="arrow-right"></pcuff-icone>
               </a>
               <a class="btn btn-outline-secondary btn-lg" href="#trilha">Começar a trilha</a>
             </div>
           </div>
           <div class="col-lg-6 text-center">
-            <pcl-logo></pcl-logo>
+            <pcuff-logo></pcuff-logo>
           </div>
         </div>
       </div>`;
   }
 }
 
-customElements.define("pcl-destaque", PclDestaque);
+customElements.define("pcuff-destaque", PcuffDestaque);
