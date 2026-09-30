@@ -27,7 +27,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     const script = document.createElement("script");
     script.src = RAIZ + caminho;
     script.async = false; // executa na ordem da lista
-    script.onerror = () => console.error(`site.js: falha ao carregar ${caminho}`);
+    script.onerror = () => console.error(`carregador.js: falha ao carregar ${caminho}`);
     document.body.append(script);
   };
 
