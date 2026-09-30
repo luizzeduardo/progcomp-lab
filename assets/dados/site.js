@@ -123,6 +123,13 @@ const SITE = {
           palavrasChave: ["rmq", "range minimum query", "mínimo de intervalo"],
         },
         {
+          id: "decomposicao-sqrt",
+          titulo: "Sqrt Decomposition",
+          resumo: "Blocos de tamanho √n para consultas de intervalo em O(√n).",
+          icone: "bricks",
+          palavrasChave: ["decomposição em raiz", "raiz quadrada", "blocos", "algoritmo de mo", "mo's algorithm"],
+        },
+        {
           id: "union-find",
           titulo: "Union-Find",
           resumo: "Unir grupos e saber quem está junto, quase em O(1).",
@@ -147,6 +154,7 @@ const SITE = {
     { topico: "arvore-de-fenwick", motivo: "Somas de intervalo com valores que mudam." },
     { topico: "arvore-de-segmentos", motivo: "Consultas de intervalo com alterações, para qualquer operação." },
     { topico: "sparse-table", motivo: "Mínimo de intervalo em O(1)." },
+    { topico: "decomposicao-sqrt", motivo: "Uma alternativa simples, em O(√n), para consultas de intervalo." },
     { topico: "geometria", motivo: "Cross Product, polígonos, Convex Hull e sweep line." },
     { topico: "fft", motivo: "Multiplicar polinômios rápido, e o que dá para contar com isso." },
     { topico: "strings", motivo: "Pattern matching, da trie ao Aho-Corasick." },
