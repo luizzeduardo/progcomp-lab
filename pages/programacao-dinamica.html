@@ -167,6 +167,46 @@
           <p><strong>Complexidade:</strong> O(x · k), com k moedas.</p>
         </section>
 
+        <section id="kadane">
+          <h2>Kadane: maior soma de subarray</h2>
+          <p>
+            Dado um vetor com números positivos e negativos, qual trecho contínuo (e não vazio) tem a
+            <strong>maior soma</strong>? Em -1, 3, -2, 5, 3, -5, 2, 2, a resposta é 9, com o trecho 3, -2, 5, 3.
+            Testar todos os trechos custa O(n²).
+          </p>
+          <p>
+            Seguindo a receita, o estado é <code>dp[i]</code> = maior soma de um trecho que
+            <strong>termina</strong> em <code>i</code>. Esse trecho ou é só <code>a[i]</code>, ou é o melhor
+            trecho que terminava em <code>i - 1</code> estendido com <code>a[i]</code>:
+            <code>dp[i] = max(a[i], dp[i - 1] + a[i])</code>. A resposta é o maior <code>dp[i]</code>. Como cada
+            estado só usa o anterior, basta uma variável no lugar do vetor: esse é o
+            <strong>algoritmo de Kadane</strong>.
+          </p>
+
+          <pcl-codigo linguagem="C++">
+            <script type="text/plain">
+              // Maior soma de um trecho contínuo e não vazio do vetor.
+              long long kadane(const vector<int>& a) {
+                  long long terminaAqui = a[0]; // dp[i]: melhor soma que termina na posição atual
+                  long long melhor = a[0];
+                  for (int i = 1; i < (int) a.size(); i++) {
+                      terminaAqui = max((long long) a[i], terminaAqui + a[i]); // recomeça ou estende
+                      melhor = max(melhor, terminaAqui);
+                  }
+                  return melhor;
+              }
+            </script>
+          </pcl-codigo>
+
+          <p><strong>Complexidade:</strong> O(n) de tempo e O(1) de memória.</p>
+
+          <div class="alert alert-info" role="note">
+            <strong>Intuição:</strong> se a soma do trecho atual ficar negativa, vale mais recomeçar no próximo
+            elemento, porque um começo negativo só diminui qualquer soma. E se todos os números forem negativos,
+            a resposta é o maior deles, já que o trecho precisa ter pelo menos um elemento.
+          </div>
+        </section>
+
         <section id="contando">
           <h2>Contando maneiras</h2>
           <p>
@@ -446,6 +486,11 @@
                   <td>O(x · k)</td>
                 </tr>
                 <tr>
+                  <td>Maior soma de subarray (Kadane)</td>
+                  <td><code>dp[i]</code> = maior soma de um trecho que termina em <code>i</code></td>
+                  <td>O(n)</td>
+                </tr>
+                <tr>
                   <td>Contar formas</td>
                   <td><code>dp[s]</code> = número de formas de somar <code>s</code></td>
                   <td>O(x · k)</td>
@@ -483,10 +528,14 @@
         <section id="praticar">
           <h2>Para praticar</h2>
           <p>
-            Problemas da seção de PD do
+            Problemas do
             <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES Problem Set</a>:
           </p>
           <ul>
+            <li>
+              <a href="https://cses.fi/problemset/task/1643" target="_blank" rel="noopener">Maximum Subarray Sum</a>
+              - Kadane.
+            </li>
             <li>
               <a href="https://cses.fi/problemset/task/1633" target="_blank" rel="noopener">Dice Combinations</a>
               - contar formas, com ordem.
@@ -539,6 +588,7 @@
           <h3 class="h6">cp-algorithms</h3>
           <ul>
             <li><a href="https://cp-algorithms.com/dynamic_programming/intro-to-dp.html" target="_blank" rel="noopener">Introduction to Dynamic Programming</a></li>
+            <li><a href="https://cp-algorithms.com/others/maximum_average_segment.html" target="_blank" rel="noopener">Search the subsegment with the maximum/minimum sum</a></li>
             <li><a href="https://cp-algorithms.com/dynamic_programming/knapsack.html" target="_blank" rel="noopener">Knapsack Problem</a></li>
             <li><a href="https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html" target="_blank" rel="noopener">Longest increasing subsequence</a></li>
           </ul>
