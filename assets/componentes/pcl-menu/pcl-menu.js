@@ -6,7 +6,7 @@ class PclMenu extends HTMLElement {
       <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
         <div class="container-fluid px-lg-4">
           <a class="navbar-brand fw-bold" href="${Rotas.inicio()}">
-            <pcl-logo variante="simbolo"></pcl-logo> ${SITE.nome}
+            <pcl-logo></pcl-logo> ${SITE.nome}
           </a>
 
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"

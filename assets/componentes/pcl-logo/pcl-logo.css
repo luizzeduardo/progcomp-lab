@@ -26,11 +26,3 @@ pcl-logo .simbolo {
   stroke-width: 16;
   stroke-linejoin: miter;
 }
-
-pcl-logo .nome {
-  fill: var(--pcl-logo-principal);
-  font-family: "Bahnschrift", "Oswald", "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
-  font-size: 151px;
-  font-stretch: condensed;
-  font-weight: 700;
-}
