@@ -3,7 +3,7 @@ class PclMenu extends HTMLElement {
     const atual = Topicos.atual();
 
     this.innerHTML = html`
-      <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom" aria-label="Menu principal">
         <div class="container-fluid px-lg-4">
           <a class="navbar-brand fw-bold" href="${Rotas.inicio()}">
             <pcl-logo variante="simbolo"></pcl-logo> ${SITE.nome}
