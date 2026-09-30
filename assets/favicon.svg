@@ -1,0 +1,16 @@
+<!-- Ícone da aba: o mesmo símbolo do pcl-logo, com as cores de base/cores.css. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 206 216 216">
+  <style>
+    .circulo { fill: #082e45; }
+    .simbolo { fill: none; stroke: #ffffff; stroke-width: 16; }
+
+    @media (prefers-color-scheme: dark) {
+      .circulo { fill: #8ec5ea; }
+      .simbolo { stroke: #082e45; }
+    }
+  </style>
+  <circle class="circulo" cx="168" cy="314" r="105" />
+  <path class="simbolo" d="M157 251.5 C140 251.5 133.5 256 133.5 268 V296 C133.5 306 128 314 118.5 314
+    C128 314 133.5 322 133.5 332 V360 C133.5 372 140 376.5 157 376.5" />
+  <polyline class="simbolo" points="187.8,269.8 226.5,314 187.8,358.2" />
+</svg>
