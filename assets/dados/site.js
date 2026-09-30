@@ -18,6 +18,13 @@ const SITE = {
           palavrasChave: ["busca binária", "lower_bound", "upper_bound", "busca na resposta", "bissecção"],
         },
         {
+          id: "dois-ponteiros",
+          titulo: "Two Pointers e Sliding Window",
+          resumo: "Duas posições percorrendo o vetor: O(n) no lugar de O(n²).",
+          icone: "arrow-left-right",
+          palavrasChave: ["dois ponteiros", "janela deslizante", "mínimo da janela", "deque"],
+        },
+        {
           id: "grafos",
           titulo: "Grafos",
           resumo: "BFS, DFS, Dijkstra e Floyd-Warshall.",
@@ -95,6 +102,7 @@ const SITE = {
   trilha: [
     { topico: "estruturas-basicas", motivo: "As ferramentas do dia a dia: stack, queue, set e map." },
     { topico: "busca-binaria", motivo: "Dividir pela metade: em vetores ordenados e na resposta." },
+    { topico: "dois-ponteiros", motivo: "Trocar laços O(n²) por uma passada só." },
     { topico: "grafos", motivo: "BFS e DFS aparecem em quase toda prova." },
     { topico: "programacao-dinamica", motivo: "A técnica mais cobrada nos problemas médios." },
     { topico: "teoria-dos-numeros", motivo: "Contas com módulo, inverso e Chinese Remainder Theorem." },
