@@ -66,6 +66,13 @@ const SITE = {
           icone: "calculator",
           palavrasChave: ["aritmética modular", "exponenciação rápida", "crivo", "eratóstenes", "primos", "mdc", "mmc", "gcd", "euclides", "inverso modular", "diofantina", "diophantine", "teorema chinês do resto", "tcr", "crt"],
         },
+        {
+          id: "primalidade-e-fatoracao",
+          titulo: "Primalidade e Fatoração",
+          resumo: "Fermat's Little Theorem, Miller-Rabin, Floyd's Cycle-Finding e Pollard's Rho.",
+          icone: "key",
+          palavrasChave: ["pequeno teorema de fermat", "teste de fermat", "carmichael", "miller-rabin", "pollard rho", "floyd", "lebre e tartaruga", "detecção de ciclo", "fatorar", "primo"],
+        },
       ],
     },
     {
@@ -114,6 +121,7 @@ const SITE = {
     { topico: "grafos", motivo: "BFS e DFS aparecem em quase toda prova." },
     { topico: "programacao-dinamica", motivo: "A técnica mais cobrada nos problemas médios." },
     { topico: "teoria-dos-numeros", motivo: "Contas com módulo, inverso e Chinese Remainder Theorem." },
+    { topico: "primalidade-e-fatoracao", motivo: "Primos e fatores de números de até 10¹⁸." },
     { topico: "union-find", motivo: "Grupos que se juntam, e a base do algoritmo de Kruskal." },
     { topico: "arvore-de-fenwick", motivo: "Somas de intervalo com valores que mudam." },
     { topico: "sparse-table", motivo: "Mínimo de intervalo em O(1)." },
