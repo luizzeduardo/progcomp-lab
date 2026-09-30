@@ -15,7 +15,7 @@
     <main>
       <pcl-pagina-topico>
         <section id="aritmetica-modular">
-          <h2>Aritmética modular</h2>
+          <h2>Modular Arithmetic</h2>
           <p>
             Quando a resposta de um problema é enorme, o enunciado pede o <strong>resto</strong> dela por
             um número, quase sempre 10⁹ + 7. A boa notícia é que dá para tirar o resto
@@ -48,7 +48,7 @@
         </section>
 
         <section id="exponenciacao">
-          <h2>Exponenciação rápida</h2>
+          <h2>Binary Exponentiation</h2>
           <p>
             Calcular a<sup>e</sup> multiplicando <code>a</code> por ele mesmo <code>e</code> vezes custa
             O(e), o que é impossível para e = 10¹⁸. A ideia é olhar o expoente em
@@ -75,7 +75,7 @@
         </section>
 
         <section id="primos">
-          <h2>Números primos: o crivo de Eratóstenes</h2>
+          <h2>Sieve of Eratosthenes</h2>
           <p>
             Para descobrir todos os primos até n, comece supondo que todos são primos. Para cada primo
             <code>i</code>, risque os múltiplos dele. O que sobrar sem risco é primo. Dá para começar a
@@ -102,7 +102,7 @@
         </section>
 
         <section id="mdc">
-          <h2>MDC e MMC</h2>
+          <h2>GCD e LCM (MDC e MMC)</h2>
           <p>
             O algoritmo de <strong>Euclides</strong> se apoia num fato simples:
             <code>mdc(a, b) = mdc(b, a % b)</code>, e <code>mdc(a, 0) = a</code>. Os números encolhem
@@ -128,7 +128,7 @@
         </section>
 
         <section id="euclides-estendido">
-          <h2>Euclides estendido</h2>
+          <h2>Extended Euclidean Algorithm</h2>
           <p>
             Além do MDC, dá para achar inteiros <code>x</code> e <code>y</code> tais que
             <strong><code>a · x + b · y = mdc(a, b)</code></strong>. A recursão é a mesma de Euclides: se já
@@ -193,7 +193,7 @@
         </section>
 
         <section id="inverso-modular">
-          <h2>Inverso modular</h2>
+          <h2>Modular Inverse</h2>
           <p>
             O <strong>inverso</strong> de <code>a</code> módulo <code>m</code> é o número <code>x</code> com
             <code>a · x ≡ 1 (mod m)</code>. Ele faz o papel de "1/a": dividir por <code>a</code> vira
@@ -224,7 +224,7 @@
         </section>
 
         <section id="teorema-chines-do-resto">
-          <h2>Teorema Chinês do Resto</h2>
+          <h2>Chinese Remainder Theorem</h2>
           <p>
             Um problema de um livro chinês do século III: <em>qual número deixa resto 2 na divisão por 3,
             resto 3 na divisão por 5 e resto 2 na divisão por 7?</em> Em notação modular:

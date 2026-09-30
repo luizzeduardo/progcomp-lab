@@ -1,5 +1,5 @@
 // Cada tópico tem uma página em pages/<id>.html. Sem página ainda? Use status: "em-breve".
-// palavrasChave: termos extras que a busca da página inicial reconhece.
+// Nomes de técnicas em inglês; palavrasChave guarda os nomes em português, que a busca também reconhece.
 const SITE = {
   nome: "Guia PCUFF",
   slogan: "Guia de Estudos da Equipe de Programação Competitiva da UFF",
@@ -13,30 +13,30 @@ const SITE = {
         {
           id: "grafos",
           titulo: "Grafos",
-          resumo: "Representação, BFS, DFS e caminhos mínimos.",
+          resumo: "BFS, DFS, Dijkstra e Floyd-Warshall.",
           icone: "diagram-3",
-          palavrasChave: ["busca em largura", "busca em profundidade", "dijkstra", "floyd-warshall", "bipartido", "caminho mínimo", "componentes conexas"],
+          palavrasChave: ["busca em largura", "busca em profundidade", "bipartido", "caminho mínimo", "componentes conexas"],
         },
         {
           id: "programacao-dinamica",
-          titulo: "Programação Dinâmica",
-          resumo: "Subproblemas, memoização e problemas clássicos.",
+          titulo: "Dynamic Programming",
+          resumo: "Memoization, Knapsack, LIS, Kadane e outros clássicos.",
           icone: "grid-3x3-gap",
-          palavrasChave: ["dp", "pd", "mochila", "knapsack", "lis", "lcs", "moedas", "fibonacci", "caminhos em grade"],
+          palavrasChave: ["programação dinâmica", "dp", "pd", "memoização", "mochila", "soma máxima", "subarray", "lcs", "moedas", "fibonacci", "caminhos em grade"],
         },
         {
           id: "teoria-dos-numeros",
           titulo: "Teoria dos Números",
-          resumo: "Aritmética modular, MDC, inverso e o Teorema Chinês do Resto.",
+          resumo: "Binary Exponentiation, Sieve of Eratosthenes, Extended Euclid e Chinese Remainder Theorem.",
           icone: "calculator",
-          palavrasChave: ["mmc", "euclides", "exponenciação rápida", "crivo", "primos", "tcr", "crt"],
+          palavrasChave: ["aritmética modular", "exponenciação rápida", "crivo", "eratóstenes", "primos", "mdc", "mmc", "gcd", "euclides", "inverso modular", "diofantina", "diophantine", "teorema chinês do resto", "tcr", "crt"],
         },
         {
           id: "strings",
           titulo: "Strings",
-          resumo: "Trie, KMP e o algoritmo de Aho-Corasick.",
+          resumo: "Trie, KMP e Aho-Corasick.",
           icone: "fonts",
-          palavrasChave: ["função prefixo", "busca de padrão", "texto"],
+          palavrasChave: ["função prefixo", "prefix function", "busca de padrão", "pattern matching", "texto"],
         },
       ],
     },
@@ -48,16 +48,16 @@ const SITE = {
         {
           id: "estruturas-basicas",
           titulo: "Estruturas básicas",
-          resumo: "Pilhas, filas, heaps, set e map e somas de prefixo.",
+          resumo: "Stack, Queue, Priority Queue, Set, Map e Prefix Sums.",
           icone: "stack",
-          palavrasChave: ["stack", "queue", "deque", "priority_queue", "multiset", "pilha monotônica"],
+          palavrasChave: ["pilha", "fila", "deque", "fila de prioridade", "heap", "multiset", "pilha monotônica", "monotonic stack", "somas de prefixo"],
         },
         {
           id: "arvore-de-fenwick",
-          titulo: "Árvore de Fenwick",
+          titulo: "Fenwick Tree",
           resumo: "Alterar valores e somar intervalos em O(log n).",
           icone: "bar-chart-steps",
-          palavrasChave: ["bit", "binary indexed tree", "soma de intervalo", "inversões"],
+          palavrasChave: ["árvore de fenwick", "bit", "binary indexed tree", "soma de intervalo", "inversões"],
         },
         {
           id: "union-find",
@@ -79,13 +79,13 @@ const SITE = {
 
   // Ordem sugerida de estudo: cada etapa usa ideias das anteriores.
   trilha: [
-    { topico: "estruturas-basicas", motivo: "As ferramentas do dia a dia: pilha, fila, set e map." },
+    { topico: "estruturas-basicas", motivo: "As ferramentas do dia a dia: stack, queue, set e map." },
     { topico: "grafos", motivo: "BFS e DFS aparecem em quase toda prova." },
     { topico: "programacao-dinamica", motivo: "A técnica mais cobrada nos problemas médios." },
-    { topico: "teoria-dos-numeros", motivo: "Contas com módulo, inverso e Teorema Chinês do Resto." },
+    { topico: "teoria-dos-numeros", motivo: "Contas com módulo, inverso e Chinese Remainder Theorem." },
     { topico: "union-find", motivo: "Grupos que se juntam, e a base do algoritmo de Kruskal." },
     { topico: "arvore-de-fenwick", motivo: "Somas de intervalo com valores que mudam." },
     { topico: "sparse-table", motivo: "Mínimo de intervalo em O(1)." },
-    { topico: "strings", motivo: "Busca de padrões, da trie ao Aho-Corasick." },
+    { topico: "strings", motivo: "Pattern matching, da trie ao Aho-Corasick." },
   ],
 };

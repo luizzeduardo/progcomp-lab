@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Programação Dinâmica · Guia PCUFF</title>
+    <title>Dynamic Programming · Guia PCUFF</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/estilos.css" />
     <script src="../assets/servicos/tema.js"></script>
@@ -15,7 +15,7 @@
     <main>
       <pcl-pagina-topico>
         <section id="o-que-e">
-          <h2>O que é programação dinâmica</h2>
+          <h2>O que é Dynamic Programming</h2>
           <p>
             <strong>Programação dinâmica</strong> (PD, ou <em>DP</em> em inglês) é uma técnica para
             resolver um problema quebrando-o em <strong>subproblemas menores</strong> e
@@ -54,10 +54,10 @@
         </section>
 
         <section id="memoizacao">
-          <h2>Memoização e tabulação</h2>
+          <h2>Memoization e Tabulation</h2>
           <p>Existem duas formas de guardar as respostas.</p>
 
-          <h3 class="h5 mt-4">De cima para baixo: memoização</h3>
+          <h3 class="h5 mt-4">Top-down: memoization</h3>
           <p>
             Mantém a recursão, mas anota cada resposta numa tabela. Antes de calcular, consulta a tabela:
             se já tiver a resposta, devolve na hora. Com isso, <code>fib(29)</code> cai de 1,6 milhão para
@@ -77,7 +77,7 @@
             </script>
           </pcl-codigo>
 
-          <h3 class="h5 mt-4">De baixo para cima: tabulação</h3>
+          <h3 class="h5 mt-4">Bottom-up: tabulation</h3>
           <p>
             Troca a recursão por um laço que preenche a tabela a partir dos casos pequenos. Costuma ser
             um pouco mais rápida e não corre o risco de estourar a pilha de recursão.
@@ -104,7 +104,7 @@
         </section>
 
         <section id="receita">
-          <h2>Como montar uma PD</h2>
+          <h2>Como montar uma DP</h2>
           <p>Quase toda PD sai respondendo a cinco perguntas:</p>
           <ol>
             <li><strong>Estado:</strong> o que <code>dp[...]</code> significa, em uma frase.</li>
@@ -114,7 +114,7 @@
             <li><strong>Resposta:</strong> qual posição da tabela responde ao problema.</li>
           </ol>
 
-          <h3 class="h5 mt-4">Exemplo: menor número de moedas</h3>
+          <h3 class="h5 mt-4">Exemplo: Coin Change</h3>
           <p>
             Com moedas de valores 1, 5 e 7, qual é o menor número de moedas que soma 11? A ideia "gulosa"
             de pegar sempre a maior moeda falha: 7 + 1 + 1 + 1 + 1 usa <strong>5</strong> moedas, mas
@@ -255,14 +255,14 @@
         </section>
 
         <section id="mochila">
-          <h2>Problema da mochila (knapsack)</h2>
+          <h2>Knapsack</h2>
           <p>
             Temos itens com <strong>peso</strong> e <strong>valor</strong> e uma mochila de capacidade
             <code>W</code>. Qual o maior valor total que cabe na mochila? É um dos problemas mais
             clássicos de PD, e aparece em três versões principais.
           </p>
 
-          <h3 class="h5 mt-4">Mochila 0/1</h3>
+          <h3 class="h5 mt-4">0/1 Knapsack</h3>
           <p>
             Cada item pode ser levado <strong>no máximo uma vez</strong>: ou entra (1), ou não entra (0).
           </p>
@@ -299,7 +299,7 @@
             próxima versão.
           </div>
 
-          <h3 class="h5 mt-4">Mochila ilimitada</h3>
+          <h3 class="h5 mt-4">Unbounded Knapsack</h3>
           <p>
             Agora cada item pode ser levado <strong>quantas vezes quisermos</strong>. O código é o mesmo,
             com uma única mudança: a capacidade é percorrida <strong>para a frente</strong>. Assim,
@@ -324,7 +324,7 @@
             maior valor".
           </p>
 
-          <h3 class="h5 mt-4">Soma de subconjuntos</h3>
+          <h3 class="h5 mt-4">Subset Sum</h3>
           <p>
             É uma mochila 0/1 sem valores: dá para escolher alguns números que somem
             <strong>exatamente</strong> <code>s</code>? O estado vira um sim ou não:
@@ -351,7 +351,7 @@
         </section>
 
         <section id="grade">
-          <h2>Caminhos em grade</h2>
+          <h2>Grid Paths</h2>
           <p>
             Numa grade em que só se anda <strong>para a direita ou para baixo</strong>, de quantas formas
             dá para ir do canto superior esquerdo ao inferior direito, desviando das armadilhas
@@ -380,7 +380,7 @@
             </script>
           </pcl-codigo>
 
-          <h3 class="h5 mt-4">Maior subsequência comum (LCS)</h3>
+          <h3 class="h5 mt-4">LCS (maior subsequência comum)</h3>
           <p>
             A mesma ideia de grade resolve problemas com <strong>duas sequências</strong>. Na LCS,
             <code>dp[i][j]</code> é a maior subsequência comum entre os <code>i</code> primeiros
@@ -412,7 +412,7 @@
         </section>
 
         <section id="lis">
-          <h2>Maior subsequência crescente (LIS)</h2>
+          <h2>LIS (maior subsequência crescente)</h2>
           <p>
             Dada uma sequência, qual o tamanho da maior subsequência <strong>estritamente
             crescente</strong>? Em 7, 3, 5, 3, 6, 2, 9, 8, uma resposta é 3, 5, 6, 9, de tamanho 4.

@@ -12,7 +12,7 @@ class PclBuscaTopicos extends HTMLElement {
       html`
         <div class="input-group input-group-lg mb-4">
           <span class="input-group-text"><pcl-icone nome="search"></pcl-icone></span>
-          <input class="form-control" type="search" placeholder="Buscar um assunto: dijkstra, mochila, trie..."
+          <input class="form-control" type="search" placeholder="Buscar um assunto: dijkstra, segment tree, fft..."
             aria-label="Buscar tópicos" />
         </div>`
     );
