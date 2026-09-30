@@ -43,7 +43,7 @@
             <code>cas</code>?" custam só O(tamanho da pergunta).
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Palavras com letras de 'a' a 'z'.
               struct Trie {
@@ -97,7 +97,7 @@
                   }
               };
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Com "casa", "caso" e "cor" inseridas: <code>comPrefixo("cas")</code> dá 2,
@@ -120,7 +120,7 @@
             ser estendido.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               vector<int> funcaoPrefixo(const string& s) {
                   int n = s.size();
@@ -136,7 +136,7 @@
                   return pi;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Para <strong>buscar</strong> um padrão, esse é o algoritmo de Knuth-Morris-Pratt (KMP): calcule
@@ -145,7 +145,7 @@
             posição com <code>pi[i] == m</code> é o fim de uma ocorrência.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Posições (contando de 0) em que o padrão, não vazio, começa no texto.
               vector<int> buscar(const string& padrao, const string& texto) {
@@ -159,7 +159,7 @@
                   return posicoes;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Buscando "aba" em "abababa", as ocorrências começam em 0, 2 e 4, incluindo as que se
@@ -192,7 +192,7 @@
             pelos links de falha, dos nós mais fundos para os mais rasos.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Padrões e texto com letras de 'a' a 'z'.
               struct AhoCorasick {
@@ -269,7 +269,7 @@
                   }
               };
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             O exemplo clássico: com os padrões "he", "she", "his" e "hers" e o texto "ahishers", cada padrão

@@ -37,7 +37,7 @@
             com ninguém: recue a direita.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Duas posições de a (ordenado) cujos valores somam x, ou {-1, -1} se não existirem.
               pair<int, int> somaDeDois(const vector<int>& a, long long x) {
@@ -51,7 +51,7 @@
                   return {-1, -1};
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(n), ou O(n log n) se for preciso ordenar antes. Quando o problema
@@ -68,7 +68,7 @@
             1, 3, 2, 7, 4, com 5 elementos.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Tamanho do maior trecho contínuo sem valores repetidos.
               int maiorTrechoSemRepetir(const vector<int>& a) {
@@ -83,7 +83,7 @@
                   return melhor;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(n log n) por causa do <code>map</code>. O <code>ini</code> e o
@@ -99,7 +99,7 @@
             Em 3, 0, 1, 8, 2, 4, 7, 6, com <code>k = 5</code>, as somas são 14, 15, 22 e 27.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Soma de cada janela de k elementos seguidos.
               vector<long long> somasDasJanelas(const vector<int>& a, int k) {
@@ -113,7 +113,7 @@
                   return somas;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="minimo-da-janela">
@@ -126,7 +126,7 @@
             e fica mais tempo na janela. O mínimo da janela atual é sempre o da frente.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Mínimo de cada janela de k elementos seguidos, em O(n).
               vector<int> minimosDasJanelas(const vector<int>& a, int k) {
@@ -143,7 +143,7 @@
                   return minimos;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             No mesmo exemplo, os mínimos das janelas são 0, 0, 1 e 2. <strong>Complexidade:</strong> O(n), porque

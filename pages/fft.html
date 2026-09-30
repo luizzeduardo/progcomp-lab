@@ -68,7 +68,7 @@
         <section id="implementacao">
           <h2>Implementação</h2>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               using cd = complex<double>;
               const double PI = acos(-1);
@@ -116,7 +116,7 @@
                   return resultado;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(n log n). Esta é a versão iterativa: em vez de recursão, ela reordena os
@@ -134,7 +134,7 @@
             <code>x<sup>i</sup> · x<sup>j</sup> = x<sup>i+j</sup></code>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Posição s da resposta = quantos pares (maçã, banana) pesam s juntos. Pesos de 1 a k.
               vector<long long> paresPorPeso(const vector<int>& macas, const vector<int>& bananas, int k) {
@@ -144,7 +144,7 @@
                   return multiplicar(a, b);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Com k = 5, maçãs de pesos 5, 2, 5 e bananas de pesos 4, 3, 2, 3, as contagens para os pesos de 2 a 10 são

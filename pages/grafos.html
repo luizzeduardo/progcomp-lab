@@ -112,7 +112,7 @@
           </div>
 
           <p>Lendo um grafo não direcionado da entrada com lista de adjacência:</p>
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               #include <bits/stdc++.h>
               using namespace std;
@@ -130,7 +130,7 @@
                   }
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="dfs">
@@ -143,7 +143,7 @@
             pelo mesmo vértice.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               vector<vector<int>> adj;
               vector<bool> visitado;
@@ -167,7 +167,7 @@
                   return componentes;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(V + E). Cada vértice é visitado uma vez e cada aresta é
@@ -222,7 +222,7 @@
             componentes, repita a partir de todo vértice que ainda estiver sem cor.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // cor[v]: -1 = sem cor; 0 ou 1 = uma das duas cores
               bool ehBipartido(const vector<vector<int>>& adj) {
@@ -251,7 +251,7 @@
                   return true;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(V + E).</p>
         </section>
@@ -271,7 +271,7 @@
             destino até chegar na origem e inverter a sequência.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // dist[v] = menor número de arestas até v (-1 se v não for alcançável)
               // pai[v]  = vértice a partir do qual v foi descoberto
@@ -305,7 +305,7 @@
                   return resultado;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             No grafo de exemplo, partindo do vértice 1, as distâncias ficam 1 -> 0, 2 e 3 -> 1, 4 e 5 -> 2,
@@ -362,7 +362,7 @@
             <strong>cópia antiga</strong> e a descartamos.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // adj[u] = lista de {vizinho, peso}
               vector<long long> dijkstra(int origem, const vector<vector<pair<int, int>>>& adj) {
@@ -388,7 +388,7 @@
                   return dist;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O((V + E) log V).</p>
 
@@ -419,7 +419,7 @@
             <code>j</code>?".
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               const long long INF = 1e18;
 
@@ -432,7 +432,7 @@
                                   dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(V³). Funciona também com pesos negativos, desde que não haja

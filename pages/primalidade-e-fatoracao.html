@@ -74,7 +74,7 @@
             primos) dá uma resposta <strong>certa</strong>, e não só provável.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               using u64 = unsigned long long;
               using u128 = __uint128_t; // para multiplicar números de 64 bits sem estourar
@@ -117,7 +117,7 @@
                   return true;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(k log n), com k = 12 bases.</p>
         </section>
@@ -142,7 +142,7 @@
             rodada, então as duas acabam se encontrando. Depois disso dá para achar onde o ciclo começa e o tamanho dele.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Na sequência x0, f(x0), f(f(x0)), ...: devolve {passos até o ciclo, tamanho do ciclo}.
               pair<long long, long long> floyd(long long x0, function<long long(long long)> f) {
@@ -169,7 +169,7 @@
                   return {inicio, tamanho};
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(μ + λ) passos, em que μ é o tamanho do "cabo" e λ o do ciclo. (Este é o
@@ -193,7 +193,7 @@
             um divisor. Se esse mdc der o próprio <code>n</code>, é só tentar de novo com outro <code>c</code>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Um divisor de n diferente de 1 e de n. n precisa ser composto. Usa u64, u128 e ehPrimo de cima.
               u64 pollardRho(u64 n) {
@@ -222,7 +222,7 @@
                   fatorar(n / d, fatores);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> em média O(n<sup>1/4</sup>) passos para achar um divisor, o suficiente para

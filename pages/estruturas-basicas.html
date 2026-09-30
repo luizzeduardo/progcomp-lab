@@ -54,7 +54,7 @@
             combinar com o que está no topo.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // "([]{})" -> true; "([)]" -> false. A string só tem ( ) [ ] { }.
               bool balanceado(const string& s) {
@@ -73,7 +73,7 @@
                   return pilha.empty(); // sobrou algo aberto?
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="pilha-monotonica">
@@ -90,7 +90,7 @@
             valores ficam sempre crescentes, e por isso a pilha é chamada de monotônica.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // resposta[i] = posição (contando de 1) do menor valor mais próximo à esquerda de i, ou 0
               vector<int> menorAEsquerda(const vector<int>& a) {
@@ -105,7 +105,7 @@
                   return resposta;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Para 2, 5, 1, 4, 8, 3, 2, 5, as respostas são 0, 1, 0, 3, 4, 3, 3, 7.
@@ -130,7 +130,7 @@
             em O(log n). Com montes 4, 3, 2 e 6: 2 + 3 = 5, depois 4 + 5 = 9, depois 6 + 9 = 15, total 29.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               long long custoMinimoParaJuntar(const vector<int>& montes) {
                   priority_queue<long long, vector<long long>, greater<>> fila(montes.begin(), montes.end());
@@ -144,7 +144,7 @@
                   return custo;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(n log n).</p>
         </section>
@@ -172,7 +172,7 @@
             primeiro preço acima do limite, e o anterior a ele é o ingresso procurado.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Para cada limite, vende o ingresso mais caro que não passe dele (ou -1 se não houver).
               vector<int> venderIngressos(const vector<int>& precos, const vector<int>& limites) {
@@ -191,7 +191,7 @@
                   return vendidos;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Com preços 5, 3, 7, 8, 5 e limites 4, 8, 3, os clientes compram 3, 8 e nada (-1).
@@ -214,7 +214,7 @@
             intervalo vira uma subtração: <code>prefixo[r + 1] - prefixo[l]</code>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // prefixo[i] = a[0] + ... + a[i - 1], com prefixo[0] = 0
               vector<long long> somasDePrefixo(const vector<int>& a) {
@@ -229,7 +229,7 @@
                   return prefixo[r + 1] - prefixo[l];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(n) para montar e O(1) por pergunta.</p>
           <p>

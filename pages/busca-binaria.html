@@ -37,7 +37,7 @@
             cada passo, olhamos o meio e jogamos fora a metade em que ela não pode estar.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Primeira posição i com a[i] >= x, ou a.size() se não existir. O vetor precisa estar ordenado.
               int primeiraMaiorOuIgual(const vector<int>& a, int x) {
@@ -50,7 +50,7 @@
                   return ini;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Em 1, 3, 3, 3, 5, 8, a busca por 3 dá a posição 1, a busca por 4 dá a posição 4 (onde está o 5) e a
@@ -66,7 +66,7 @@
             <strong>maior</strong>. A distância entre os dois é quantas vezes o valor aparece.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               vector<int> a = {1, 3, 3, 3, 5, 8}; // precisa estar ordenado
 
@@ -75,7 +75,7 @@
               int quantosTres = depoisDoTres - primeiroTres;          // 3
               bool temCinco = binary_search(a.begin(), a.end(), 5);   // true
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Para saber a <strong>posição</strong>, subtraia o começo: <code>primeiroTres - a.begin()</code> dá 1.
@@ -99,7 +99,7 @@
             segundos só 2 + 3 + 1 = 6. A resposta é 8.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Menor tempo para as máquinas, juntas, fabricarem t produtos (tempo[i] = segundos por produto).
               long long menorTempo(const vector<long long>& tempo, long long t) {
@@ -122,7 +122,7 @@
                   return ini;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(n log R), em que R é o tamanho do intervalo de respostas possíveis.
@@ -137,7 +137,7 @@
             metade, então 100 passos dão precisão mais que suficiente.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Raiz quadrada de x >= 0, só com busca binária.
               double raiz(double x) {
@@ -150,7 +150,7 @@
                   return fim;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="cuidados">

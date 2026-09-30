@@ -1,5 +1,5 @@
-// <pcl-codigo linguagem="C++"><script type="text/plain"> código aqui, sem escapar < e & </script></pcl-codigo>
-class PclCodigo extends HTMLElement {
+// <pcuff-codigo linguagem="C++"><script type="text/plain"> código aqui, sem escapar < e & </script></pcuff-codigo>
+class PcuffCodigo extends HTMLElement {
   #codigo = null;
 
   constructor() {
@@ -12,7 +12,7 @@ class PclCodigo extends HTMLElement {
 
   connectedCallback() {
     // O código-fonte é lido uma vez só: depois de renderizar, o <script> original não existe mais.
-    this.#codigo ??= PclCodigo.#removerRecuo(this.querySelector('script[type="text/plain"]').textContent);
+    this.#codigo ??= PcuffCodigo.#removerRecuo(this.querySelector('script[type="text/plain"]').textContent);
 
     this.innerHTML = html`
       <div class="barra">
@@ -39,4 +39,4 @@ class PclCodigo extends HTMLElement {
   }
 }
 
-customElements.define("pcl-codigo", PclCodigo);
+customElements.define("pcuff-codigo", PcuffCodigo);

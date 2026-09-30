@@ -26,14 +26,14 @@
             Escrita como recursão pura, ela é muito lenta:
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               long long fib(int n) {
                   if (n <= 1) return n;
                   return fib(n - 1) + fib(n - 2);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             O problema é que <code>fib(n - 1)</code> e <code>fib(n - 2)</code> chamam de novo os mesmos
@@ -64,7 +64,7 @@
             <strong>57</strong> chamadas.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               const int MAXN = 100;
               vector<long long> memo(MAXN, -1); // -1 = ainda não calculado
@@ -75,7 +75,7 @@
                   return memo[n] = fib(n - 1) + fib(n - 2);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <h3 class="h5 mt-4">Bottom-up: tabulation</h3>
           <p>
@@ -83,7 +83,7 @@
             um pouco mais rápida e não corre o risco de estourar a pilha de recursão.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               long long fib(int n) {
                   if (n <= 1) return n;
@@ -95,7 +95,7 @@
                   return f[n];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Nas duas formas, o tempo é <strong>(número de estados) × (trabalho por estado)</strong>. Aqui são
@@ -148,7 +148,7 @@
             </table>
           </div>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Devolve o menor número de moedas que somam x, ou -1 se for impossível.
               int menorNumeroDeMoedas(int x, const vector<int>& moedas) {
@@ -162,7 +162,7 @@
                   return dp[x] == INF ? -1 : dp[x];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(x · k), com k moedas.</p>
         </section>
@@ -183,7 +183,7 @@
             <strong>algoritmo de Kadane</strong>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Maior soma de um trecho contínuo e não vazio do vetor.
               long long kadane(const vector<int>& a) {
@@ -196,7 +196,7 @@
                   return melhor;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(n) de tempo e O(1) de memória.</p>
 
@@ -221,7 +221,7 @@
             <strong>qual laço fica por fora</strong>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               const int MOD = 1e9 + 7;
 
@@ -246,7 +246,7 @@
                   return dp[x];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <div class="alert alert-warning" role="note">
             <strong>Cuidado:</strong> aplique o módulo a cada soma, e não só no final. Esperar até o fim
@@ -277,7 +277,7 @@
             capacidade <strong>de trás para frente</strong>:
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // dp[j] = maior valor com capacidade j
               int mochila(int W, const vector<int>& peso, const vector<int>& valor) {
@@ -288,7 +288,7 @@
                   return dp[W];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(n · W) de tempo e O(W) de memória.</p>
 
@@ -306,7 +306,7 @@
             <code>dp[j - peso[i]]</code> já pode conter o próprio item <code>i</code>, e ele se repete.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               int mochilaIlimitada(int W, const vector<int>& peso, const vector<int>& valor) {
                   vector<int> dp(W + 1, 0);
@@ -316,7 +316,7 @@
                   return dp[W];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Repare que é a mesma estrutura do <code>formasSemOrdem</code>, de "Contando maneiras": lá as
@@ -332,7 +332,7 @@
             4, 2, 5 e 2, por exemplo, as somas possíveis são 2, 4, 5, 6, 7, 8, 9, 11 e 13.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // possivel[s] = true se algum subconjunto dos números soma exatamente s
               vector<bool> somasPossiveis(const vector<int>& numeros) {
@@ -345,7 +345,7 @@
                   return possivel;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(n · S), em que S é a soma de todos os números.</p>
         </section>
@@ -359,7 +359,7 @@
             <code>dp[i][j] = dp[i - 1][j] + dp[i][j - 1]</code>, e as armadilhas ficam com 0.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // dp[i][j] = número de caminhos do canto (0, 0) até a célula (i, j)
               int caminhosNaGrade(const vector<string>& grade) {
@@ -378,7 +378,7 @@
                   return dp[n - 1][m - 1];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <h3 class="h5 mt-4">LCS (maior subsequência comum)</h3>
           <p>
@@ -390,7 +390,7 @@
             "BDCABA" tem tamanho 4.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               int lcs(const string& a, const string& b) {
                   int n = a.size(), m = b.size();
@@ -402,7 +402,7 @@
                   return dp[n][m];
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(n · m) nos dois casos. A distância de edição (menor número
@@ -425,7 +425,7 @@
             subsequência que termina num <code>a[j]</code> anterior e menor.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               int lisQuadratica(const vector<int>& a) {
                   int n = a.size();
@@ -437,7 +437,7 @@
                   return n == 0 ? 0 : *max_element(d.begin(), d.end());
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <h3 class="h5 mt-4">Solução O(n log n)</h3>
           <p>
@@ -447,7 +447,7 @@
             subsequência; se não, substitui o primeiro valor maior ou igual a ele.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               int lis(const vector<int>& a) {
                   vector<int> menor;
@@ -459,7 +459,7 @@
                   return menor.size();
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <div class="alert alert-info" role="note">
             <strong>Crescente ou não decrescente?</strong> Para permitir valores repetidos (subsequência

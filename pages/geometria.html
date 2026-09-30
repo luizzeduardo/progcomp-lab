@@ -23,7 +23,7 @@
             <code>b</code>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               struct Ponto {
                   long long x, y;
@@ -33,7 +33,7 @@
                   bool operator==(const Ponto& o) const { return x == o.x && y == o.y; }
               };
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <div class="alert alert-info" role="note">
             <strong>Prefira inteiros:</strong> quando as coordenadas da entrada são inteiras, use
@@ -60,7 +60,7 @@
             de <code>a</code> para <code>b</code> está o ponto <code>c</code>?
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Produto vetorial: > 0 se b está à esquerda de a, < 0 se está à direita, 0 se alinhados.
               long long cruz(Ponto a, Ponto b) {
@@ -73,7 +73,7 @@
                   return (v > 0) - (v < 0);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Por exemplo, na reta de (1, 1) para (5, 3), o ponto (2, 3) está à esquerda, o ponto (4, 1) está à
@@ -101,7 +101,7 @@
             pela base.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               long long escalar(Ponto a, Ponto b) {
                   return a.x * b.x + a.y * b.y;
@@ -118,7 +118,7 @@
                   return llabs(cruz(b - a, c - a)) / comprimento(b - a);    // altura do triângulo
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             No segmento de (0, 0) a (4, 0), por exemplo, o ponto (2, 3) está a distância 3 (a altura) e o
@@ -137,7 +137,7 @@
             ponta de um cair <strong>dentro</strong> do outro.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // c está no retângulo formado por a e b? Usado quando os três estão alinhados.
               bool noRetangulo(Ponto a, Ponto b, Ponto c) {
@@ -160,7 +160,7 @@
                   return false;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="area">
@@ -172,7 +172,7 @@
             sinal negativo.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // O dobro da área de um polígono simples, com os vértices em ordem (horária ou anti-horária).
               long long areaDupla(const vector<Ponto>& p) {
@@ -183,7 +183,7 @@
                   return llabs(soma);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             O código devolve o <strong>dobro</strong> da área de propósito: assim o resultado é sempre inteiro. O
@@ -216,7 +216,7 @@
             <a href="#intersecao">Segment Intersection</a>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Onde p está em relação ao polígono simples: 1 = dentro, 0 = na borda, -1 = fora.
               int pontoNoPoligono(const vector<Ponto>& poligono, Ponto p) {
@@ -233,7 +233,7 @@
                   return dentro ? 1 : -1;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             No quadrilátero (1, 1), (4, 2), (3, 5), (1, 4) da seção anterior, o ponto (2, 3) está dentro, o
@@ -262,7 +262,7 @@
           </p>
           <p class="text-center">i = (2A - b + 2) / 2</p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Quantos pontos inteiros ficam estritamente dentro do polígono e quantos na borda: {dentro, borda}.
               pair<long long, long long> pontosInteiros(const vector<Ponto>& p) {
@@ -276,7 +276,7 @@
                   return {dentro, borda};
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             O polígono (1, 1), (5, 3), (3, 5), (1, 4), por exemplo, tem dobro da área 18 e 8 pontos na borda
@@ -305,7 +305,7 @@
             o último ponto do fecho é descartado, até a curva voltar a ser para a esquerda.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Vértices do fecho convexo em sentido anti-horário, sem pontos alinhados no meio das arestas.
               vector<Ponto> fechoConvexo(vector<Ponto> p) {
@@ -327,7 +327,7 @@
                   return fecho;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(n log n), por causa da ordenação.</p>
         </section>
@@ -361,7 +361,7 @@
             sai do <code>set</code> uma vez só, o total é O(n log n).
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // O quadrado da menor distância entre dois pontos distintos (n >= 2).
               long long parMaisProximo(vector<Ponto> p) {
@@ -385,7 +385,7 @@
                   return melhor;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             O código trabalha com o <strong>quadrado</strong> da distância, que é inteiro, e usa
@@ -418,7 +418,7 @@
             <code>u</code> ou entre os <code>v</code>: O(n).
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // A maior distância de Manhattan entre dois pontos do conjunto.
               long long maiorManhattan(const vector<Ponto>& p) {
@@ -431,7 +431,7 @@
                   return max(maxU - minU, maxV - minV);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Com os pontos (1, 1), (3, 2), (2, 4), (2, 1) e (4, 5), os valores de <code>u</code> vão de 2 a 9 e os

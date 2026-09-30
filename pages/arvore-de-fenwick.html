@@ -107,7 +107,7 @@
         <section id="implementacao">
           <h2>Implementação</h2>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Posições de 1 a n.
               struct Fenwick {
@@ -135,7 +135,7 @@
                   }
               };
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(log n) por operação e O(n) de memória. Para montar a árvore a
@@ -163,7 +163,7 @@
             atual de <code>a[i]</code> é o valor inicial mais o prefixo até <code>i</code>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               void somarNoIntervalo(Fenwick& diferencas, int l, int r, long long x) {
                   diferencas.somar(l, x);
@@ -175,7 +175,7 @@
                   return inicial[i] + diferencas.prefixo(i);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="inversoes">
@@ -191,7 +191,7 @@
             <strong>maiores</strong> que ele. Cada um desses forma uma inversão com o elemento atual.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Valores entre 1 e maxValor.
               long long contarInversoes(const vector<int>& a, int maxValor) {
@@ -204,7 +204,7 @@
                   return inversoes;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(n log V), em que V é o maior valor. Se os valores forem muito

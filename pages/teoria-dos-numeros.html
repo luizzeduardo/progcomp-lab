@@ -26,7 +26,7 @@
             <li><code>(a · b) % m = ((a % m) · (b % m)) % m</code></li>
           </ul>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               const long long MOD = 1e9 + 7;
 
@@ -37,7 +37,7 @@
               // Em C++, o resto de um número negativo é negativo: somar MOD corrige isso.
               long long subtrairMod(long long a, long long b) { return ((a - b) % MOD + MOD) % MOD; }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <div class="alert alert-warning" role="note">
             <strong>Cuidado:</strong> use <code>long long</code>. Dois valores menores que 10⁹ + 7
@@ -57,7 +57,7 @@
             multiplicações.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // base^expoente % mod, em O(log expoente)
               long long potencia(long long base, long long expoente, long long mod) {
@@ -71,7 +71,7 @@
                   return resultado;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="primos">
@@ -82,7 +82,7 @@
             riscar em <code>i · i</code>, porque os múltiplos menores já foram riscados por primos menores.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // primo[i] = true se i é primo, para i de 0 a n
               vector<bool> crivo(int n) {
@@ -96,7 +96,7 @@
                   return primo;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(n log log n), quase linear.</p>
           <p>
@@ -113,7 +113,7 @@
             rápido: mdc(48, 18) = mdc(18, 12) = mdc(12, 6) = mdc(6, 0) = 6. O MMC sai do MDC.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               long long mdc(long long a, long long b) {
                   return b == 0 ? a : mdc(b, a % b);
@@ -123,7 +123,7 @@
                   return a / mdc(a, b) * b; // dividir antes evita estouro
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(log min(a, b)). A partir do C++17, <code>gcd</code> e
@@ -141,7 +141,7 @@
             240 · (-9) + 46 · 47 = 2 = mdc(240, 46).
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Devolve mdc(a, b) e preenche x e y tais que a·x + b·y = mdc(a, b).
               long long mdcEstendido(long long a, long long b, long long& x, long long& y) {
@@ -157,7 +157,7 @@
                   return d;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
         </section>
 
         <section id="equacoes-diofantinas">
@@ -175,7 +175,7 @@
             a solução x = 5, y = -5.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Encontra x e y inteiros com a·x + b·y = c, ou devolve false se não houver.
               // a e b não podem ser os dois zero. Usa o mdcEstendido da seção anterior.
@@ -187,7 +187,7 @@
                   return true;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             A partir de uma solução, saem <strong>todas</strong> as outras: <code>x + k · (b / g)</code> e
@@ -210,7 +210,7 @@
             <code>c = 1</code> da <a href="#equacoes-diofantinas">equação diofantina</a>.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Inverso de a módulo m, ou -1 se não existir (quando mdc(a, m) != 1).
               long long inverso(long long a, long long m) {
@@ -219,7 +219,7 @@
                   return (x % m + m) % m; // x pode sair negativo
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <div class="alert alert-info" role="note">
             <strong>Atalho para módulo primo:</strong> quando <code>m</code> é primo, como 10⁹ + 7, o
@@ -257,7 +257,7 @@
           </ul>
           <p>A soma é 140 + 63 + 30 = 233, e 233 % 105 = <strong>23</strong>.</p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Resolve x ≡ restos[i] (mod modulos[i]), com módulos coprimos dois a dois
               // e produto que caiba em long long. Usa a função inverso da seção anterior.
@@ -274,7 +274,7 @@
                   return (long long) (x % M);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(k log M) para k congruências. O <code>__int128</code> é um

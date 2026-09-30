@@ -51,7 +51,7 @@
         <section id="versao-simples">
           <h2>A versão simples</h2>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               vector<int> pai; // pai[v] == v quando v é raiz
 
@@ -65,7 +65,7 @@
                   pai[raiz(a)] = raiz(b);
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Funciona, mas pode ficar lenta: unindo 1 com 2, depois 2 com 3, depois 3 com 4..., as árvores
@@ -86,7 +86,7 @@
             </li>
           </ul>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               struct DSU {
                   vector<int> pai, tamanho;
@@ -116,7 +116,7 @@
                   }
               };
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             <strong>Complexidade:</strong> O(α(n)) por operação, em média. α é a inversa da função de
@@ -132,7 +132,7 @@
             <code>unir</code> junta dois grupos diferentes, o número de grupos cai em 1.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // Depois de cada estrada: {número de grupos, tamanho do maior grupo}. Cidades de 1 a n.
               vector<pair<int, int>> construirEstradas(int n, const vector<pair<int, int>>& estradas) {
@@ -149,7 +149,7 @@
                   return resposta;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p>
             Com 5 cidades e as estradas 1-2, 1-3 e 4-5, as respostas são (4, 2), (3, 3) e (2, 3).
@@ -166,7 +166,7 @@
             lados da aresta já estão conectados.
           </p>
 
-          <pcl-codigo linguagem="C++">
+          <pcuff-codigo linguagem="C++">
             <script type="text/plain">
               // arestas = {peso, u, v}, vértices de 1 a n. Devolve o peso total, ou -1 se o grafo for desconexo.
               long long kruskal(int n, vector<array<int, 3>> arestas) {
@@ -183,7 +183,7 @@
                   return usadas == n - 1 ? total : -1;
               }
             </script>
-          </pcl-codigo>
+          </pcuff-codigo>
 
           <p><strong>Complexidade:</strong> O(E log E), por causa da ordenação das arestas.</p>
         </section>
