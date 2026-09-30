@@ -42,7 +42,7 @@ pcl-grafo .rotulo.visitado {
   fill: var(--marca-contraste);
 }
 
-pcl-grafo .aresta.arvore {
+pcl-grafo .aresta.destaque {
   stroke: var(--bs-primary);
   stroke-width: 4;
 }

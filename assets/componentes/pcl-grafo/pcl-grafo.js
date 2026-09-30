@@ -1,6 +1,7 @@
 // <pcl-grafo vertices="1:40,100 2:130,40" arestas="1-2" legenda="..."></pcl-grafo>
 // Cada vértice é "nome:x,y"; cada aresta é "origem-destino".
 // Com bfs="1", anima uma busca em largura a partir do vértice 1, pintando os vértices em ondas.
+// Com destaque="1-2 2-4", essas arestas aparecem destacadas.
 class PclGrafo extends HTMLElement {
   static RAIO = 18;
   static MARGEM = PclGrafo.RAIO + 4;
@@ -30,6 +31,10 @@ class PclGrafo extends HTMLElement {
         ${legenda && html`<figcaption class="figure-caption mt-2">${legenda}</figcaption>`}
       </figure>`;
 
+    for (const item of this.#itens("destaque")) {
+      const [de, para] = item.split("-");
+      this.#aresta(de, para)?.classList.add("destaque");
+    }
     if (this.hasAttribute("bfs")) this.#animarBfs(this.getAttribute("bfs"), arestas);
   }
 
@@ -69,12 +74,12 @@ class PclGrafo extends HTMLElement {
   #pintar(onda) {
     for (const { vertice, pai } of onda) {
       this.querySelectorAll(`[data-vertice="${CSS.escape(vertice)}"]`).forEach((el) => el.classList.add("visitado"));
-      if (pai !== null) this.#aresta(pai, vertice)?.classList.add("arvore");
+      if (pai !== null) this.#aresta(pai, vertice)?.classList.add("destaque");
     }
   }
 
   #limpar() {
-    this.querySelectorAll(".visitado, .arvore").forEach((el) => el.classList.remove("visitado", "arvore"));
+    this.querySelectorAll(".visitado, .destaque").forEach((el) => el.classList.remove("visitado", "destaque"));
   }
 
   #aresta(a, b) {
