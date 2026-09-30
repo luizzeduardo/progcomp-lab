@@ -109,6 +109,13 @@ const SITE = {
           palavrasChave: ["árvore de fenwick", "bit", "binary indexed tree", "soma de intervalo", "inversões"],
         },
         {
+          id: "arvore-de-segmentos",
+          titulo: "Segment Tree",
+          resumo: "Consultas e alterações em intervalos, para soma, mínimo e mais.",
+          icone: "diagram-2",
+          palavrasChave: ["árvore de segmentos", "seg tree", "segtree", "rmq", "mínimo de intervalo", "lazy propagation"],
+        },
+        {
           id: "sparse-table",
           titulo: "Sparse Table",
           resumo: "Mínimo de um intervalo em O(1), sem alterações.",
@@ -138,6 +145,7 @@ const SITE = {
     { topico: "primalidade-e-fatoracao", motivo: "Primos e fatores de números de até 10¹⁸." },
     { topico: "union-find", motivo: "Grupos que se juntam, e a base do algoritmo de Kruskal." },
     { topico: "arvore-de-fenwick", motivo: "Somas de intervalo com valores que mudam." },
+    { topico: "arvore-de-segmentos", motivo: "Consultas de intervalo com alterações, para qualquer operação." },
     { topico: "sparse-table", motivo: "Mínimo de intervalo em O(1)." },
     { topico: "geometria", motivo: "Cross Product, polígonos, Convex Hull e sweep line." },
     { topico: "fft", motivo: "Multiplicar polinômios rápido, e o que dá para contar com isso." },
