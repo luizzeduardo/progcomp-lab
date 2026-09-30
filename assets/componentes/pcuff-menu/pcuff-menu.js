@@ -1,4 +1,4 @@
-class PclMenu extends HTMLElement {
+class PcuffMenu extends HTMLElement {
   connectedCallback() {
     const atual = Topicos.atual();
 
@@ -6,7 +6,7 @@ class PclMenu extends HTMLElement {
       <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom" aria-label="Menu principal">
         <div class="container-fluid px-lg-4">
           <a class="navbar-brand fw-bold" href="${Rotas.inicio()}">
-            <pcl-logo variante="simbolo"></pcl-logo> ${SITE.nome}
+            <pcuff-logo variante="simbolo"></pcuff-logo> ${SITE.nome}
           </a>
 
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
@@ -22,7 +22,7 @@ class PclMenu extends HTMLElement {
               </li>
               ${Topicos.secoes().map((secao) => this.#dropdown(secao, atual))}
             </ul>
-            <pcl-botao-tema></pcl-botao-tema>
+            <pcuff-botao-tema></pcuff-botao-tema>
           </div>
         </div>
       </nav>`;
@@ -42,7 +42,7 @@ class PclMenu extends HTMLElement {
   }
 
   #item(topico, atual) {
-    const icone = html`<pcl-icone nome="${topico.icone}"></pcl-icone>`;
+    const icone = html`<pcuff-icone nome="${topico.icone}"></pcuff-icone>`;
 
     if (!Topicos.disponivel(topico)) {
       return html`
@@ -62,4 +62,4 @@ class PclMenu extends HTMLElement {
   }
 }
 
-customElements.define("pcl-menu", PclMenu);
+customElements.define("pcuff-menu", PcuffMenu);

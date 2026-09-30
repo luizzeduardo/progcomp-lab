@@ -1,11 +1,11 @@
-pcl-menu {
+pcuff-menu {
   display: block;
   position: sticky;
   top: 0;
   z-index: 1020;
 }
 
-pcl-menu .navbar-brand {
+pcuff-menu .navbar-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

@@ -2,10 +2,10 @@
 @import url("base/cores.css");
 @import url("base/base.css");
 
-@import url("componentes/pcl-menu/pcl-menu.css");
 @import url("componentes/pcl-pagina-topico/pcl-pagina-topico.css");
 @import url("componentes/pcuff-icone/pcuff-icone.css");
 @import url("componentes/pcuff-logo/pcuff-logo.css");
+@import url("componentes/pcuff-menu/pcuff-menu.css");
 @import url("componentes/pcuff-destaque/pcuff-destaque.css");
 @import url("componentes/pcuff-trilha/pcuff-trilha.css");
 @import url("componentes/pcuff-busca-topicos/pcuff-busca-topicos.css");
