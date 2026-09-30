@@ -13,11 +13,11 @@ class PclBotaoTema extends HTMLElement {
 
   renderizar() {
     const escuro = Tema.atual() === "escuro";
+    const acao = escuro ? "Mudar para o tema claro" : "Mudar para o tema escuro"; // o botão só tem o ícone
 
     this.innerHTML = html`
-      <button type="button" class="btn btn-outline-secondary btn-sm">
-        <pcl-icone nome="${escuro ? "sun" : "moon-stars"}"></pcl-icone>
-        ${escuro ? "Tema claro" : "Tema escuro"}
+      <button type="button" class="btn btn-outline-secondary" aria-label="${acao}" title="${acao}">
+        <pcl-icone class="fs-5" nome="${escuro ? "sun" : "moon-stars"}"></pcl-icone>
       </button>`;
   }
 }
