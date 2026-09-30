@@ -201,12 +201,12 @@
             dentro.
           </p>
 
-          <pcl-grafo
+          <pcuff-grafo
             vertices="A:20,20 B:140,20 C:140,160 D:280,160 E:280,20 F:400,20 G:400,260 H:20,260 P:80,120 Q:210,70 P':460,120 Q':460,70"
             arestas="A-B B-C C-D D-E E-F F-G G-H H-A P-P' Q-Q'"
             destaque="P-P' Q-Q'"
             legenda="A semirreta de P cruza 3 arestas (ímpar): P está dentro. A de Q cruza 2 (par): Q está fora."
-          ></pcl-grafo>
+          ></pcuff-grafo>
 
           <p>
             O cuidado está nos vértices: se a semirreta passa exatamente por um vértice, ele não pode ser
@@ -291,11 +291,11 @@
             eles, como um elástico esticado em volta de pregos. Os pontos de dentro não fazem parte dele.
           </p>
 
-          <pcl-grafo
+          <pcuff-grafo
             vertices="A:20,120 B:80,30 C:170,20 D:250,70 E:240,160 F:130,190 G:110,100 H:170,110"
             arestas="A-B B-C C-D D-E E-F F-A"
             legenda="Fecho convexo de 8 pontos: G e H ficam dentro e não fazem parte dele."
-          ></pcl-grafo>
+          ></pcuff-grafo>
 
           <p>
             O algoritmo da <strong>cadeia monótona</strong> (de Andrew) ordena os pontos da esquerda para a

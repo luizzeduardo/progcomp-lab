@@ -1,24 +1,24 @@
-pcl-grafo {
+pcuff-grafo {
   display: block;
 }
 
-pcl-grafo svg {
+pcuff-grafo svg {
   max-width: 100%;
   height: auto;
 }
 
-pcl-grafo .aresta {
+pcuff-grafo .aresta {
   stroke: var(--bs-secondary-color);
   stroke-width: 2;
 }
 
-pcl-grafo .vertice {
+pcuff-grafo .vertice {
   fill: var(--bs-body-bg);
   stroke: var(--bs-primary);
   stroke-width: 2;
 }
 
-pcl-grafo .rotulo {
+pcuff-grafo .rotulo {
   fill: var(--bs-body-color);
   font-family: var(--bs-font-sans-serif);
   font-size: 14px;
@@ -28,29 +28,29 @@ pcl-grafo .rotulo {
 }
 
 /* Animação da BFS (atributo bfs). */
-pcl-grafo .vertice,
-pcl-grafo .rotulo,
-pcl-grafo .aresta {
+pcuff-grafo .vertice,
+pcuff-grafo .rotulo,
+pcuff-grafo .aresta {
   transition: fill 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease;
 }
 
-pcl-grafo .vertice.visitado {
+pcuff-grafo .vertice.visitado {
   fill: var(--bs-primary);
 }
 
-pcl-grafo .rotulo.visitado {
+pcuff-grafo .rotulo.visitado {
   fill: var(--marca-contraste);
 }
 
-pcl-grafo .aresta.destaque {
+pcuff-grafo .aresta.destaque {
   stroke: var(--bs-primary);
   stroke-width: 4;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  pcl-grafo .vertice,
-  pcl-grafo .rotulo,
-  pcl-grafo .aresta {
+  pcuff-grafo .vertice,
+  pcuff-grafo .rotulo,
+  pcuff-grafo .aresta {
     transition: none;
   }
 }

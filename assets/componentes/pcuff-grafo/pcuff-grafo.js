@@ -1,10 +1,10 @@
-// <pcl-grafo vertices="1:40,100 2:130,40" arestas="1-2" legenda="..."></pcl-grafo>
+// <pcuff-grafo vertices="1:40,100 2:130,40" arestas="1-2" legenda="..."></pcuff-grafo>
 // Cada vértice é "nome:x,y"; cada aresta é "origem-destino".
 // Com bfs="1", anima uma busca em largura a partir do vértice 1, pintando os vértices em ondas.
 // Com destaque="1-2 2-4", essas arestas aparecem destacadas.
-class PclGrafo extends HTMLElement {
+class PcuffGrafo extends HTMLElement {
   static RAIO = 18;
-  static MARGEM = PclGrafo.RAIO + 4;
+  static MARGEM = PcuffGrafo.RAIO + 4;
   static PASSO_MS = 800;
 
   #animacao = null;
@@ -12,12 +12,12 @@ class PclGrafo extends HTMLElement {
   connectedCallback() {
     const vertices = this.#lerVertices();
     if (vertices.size === 0) {
-      console.warn("pcl-grafo: o atributo vertices está vazio.");
+      console.warn("pcuff-grafo: o atributo vertices está vazio.");
       return;
     }
     const arestas = this.#lerArestas(vertices);
     const legenda = this.getAttribute("legenda") ?? "";
-    const area = PclGrafo.#area([...vertices.values()]);
+    const area = PcuffGrafo.#area([...vertices.values()]);
 
     this.innerHTML = html`
       <figure class="text-center my-4">
@@ -25,7 +25,7 @@ class PclGrafo extends HTMLElement {
           height="${area.altura}" role="img" aria-label="${legenda || "Grafo"}">
           ${arestas.map(({ de, para }) => this.#linha(de, para, vertices))}
           ${[...vertices].map(([nome, { x, y }]) => html`
-            <circle class="vertice" data-vertice="${nome}" cx="${x}" cy="${y}" r="${PclGrafo.RAIO}" />
+            <circle class="vertice" data-vertice="${nome}" cx="${x}" cy="${y}" r="${PcuffGrafo.RAIO}" />
             <text class="rotulo" data-vertice="${nome}" x="${x}" y="${y}">${nome}</text>`)}
         </svg>
         ${legenda && html`<figcaption class="figure-caption mt-2">${legenda}</figcaption>`}
@@ -51,7 +51,7 @@ class PclGrafo extends HTMLElement {
 
   // Pinta uma onda por passo, espera dois passos com tudo pintado e recomeça.
   #animarBfs(origem, arestas) {
-    const ondas = PclGrafo.#ondasBfs(origem, arestas);
+    const ondas = PcuffGrafo.#ondasBfs(origem, arestas);
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       ondas.forEach((onda) => this.#pintar(onda));
@@ -68,7 +68,7 @@ class PclGrafo extends HTMLElement {
         passo = -1;
       }
       passo++;
-    }, PclGrafo.PASSO_MS);
+    }, PcuffGrafo.PASSO_MS);
   }
 
   #pintar(onda) {
@@ -128,7 +128,7 @@ class PclGrafo extends HTMLElement {
     for (const item of this.#itens("arestas")) {
       const [de, para] = item.split("-");
       if (vertices.has(de) && vertices.has(para)) arestas.push({ de, para });
-      else console.warn(`pcl-grafo: a aresta "${item}" usa um vértice que não existe.`);
+      else console.warn(`pcuff-grafo: a aresta "${item}" usa um vértice que não existe.`);
     }
     return arestas;
   }
@@ -140,15 +140,15 @@ class PclGrafo extends HTMLElement {
   static #area(pontos) {
     const xs = pontos.map((p) => p.x);
     const ys = pontos.map((p) => p.y);
-    const x = Math.min(...xs) - PclGrafo.MARGEM;
-    const y = Math.min(...ys) - PclGrafo.MARGEM;
+    const x = Math.min(...xs) - PcuffGrafo.MARGEM;
+    const y = Math.min(...ys) - PcuffGrafo.MARGEM;
     return {
       x,
       y,
-      largura: Math.max(...xs) + PclGrafo.MARGEM - x,
-      altura: Math.max(...ys) + PclGrafo.MARGEM - y,
+      largura: Math.max(...xs) + PcuffGrafo.MARGEM - x,
+      altura: Math.max(...ys) + PcuffGrafo.MARGEM - y,
     };
   }
 }
 
-customElements.define("pcl-grafo", PclGrafo);
+customElements.define("pcuff-grafo", PcuffGrafo);

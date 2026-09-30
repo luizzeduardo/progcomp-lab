@@ -23,11 +23,11 @@
             um labirinto e os passos entre elas, configurações de um jogo e as jogadas possíveis.
           </p>
 
-          <pcl-grafo
+          <pcuff-grafo
             vertices="1:40,100 2:130,40 3:130,160 4:230,40 5:230,160 6:320,100"
             arestas="1-2 1-3 2-3 2-4 3-5 4-5 4-6 5-6"
             legenda="Um grafo com 6 vértices e 8 arestas. Vamos usá-lo nos exemplos abaixo."
-          ></pcl-grafo>
+          ></pcuff-grafo>
 
           <p>
             Vamos chamar de <strong>V</strong> o número de vértices e de <strong>E</strong> o número de
@@ -312,12 +312,12 @@
             6 -> 3, e o caminho reconstruído até o 6 é 1 -> 2 -> 4 -> 6.
           </p>
 
-          <pcl-grafo
+          <pcuff-grafo
             vertices="1:40,100 2:130,40 3:130,160 4:230,40 5:230,160 6:320,100"
             arestas="1-2 1-3 2-3 2-4 3-5 4-5 4-6 5-6"
             bfs="1"
             legenda="A BFS a partir do vértice 1, uma onda por vez. As arestas destacadas ligam cada vértice ao seu pai."
-          ></pcl-grafo>
+          ></pcuff-grafo>
           <p><strong>Complexidade:</strong> O(V + E).</p>
 
           <div class="alert alert-info" role="note">
