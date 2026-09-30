@@ -16,14 +16,13 @@ class PcuffSumario extends HTMLElement {
           </ul>
         </div>
       </nav>`;
+
+    // ScrollSpy do Bootstrap: acompanha a rolagem e marca com .active o link da seção que está na tela.
+    bootstrap.ScrollSpy.getOrCreateInstance(document.body, { target: this.querySelector("nav") });
   }
 
   #item(secao) {
-    return html`
-      <li>
-        <a class="link-body-emphasis link-underline-opacity-0 link-underline-opacity-75-hover"
-          href="#${secao.id}">${secao.querySelector("h2").textContent}</a>
-      </li>`;
+    return html`<li><a href="#${secao.id}">${secao.querySelector("h2").textContent}</a></li>`;
   }
 }
 

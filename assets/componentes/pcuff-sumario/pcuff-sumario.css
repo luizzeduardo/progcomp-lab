@@ -18,7 +18,22 @@ pcuff-sumario .titulo {
   margin-bottom: 0.75rem;
 }
 
-pcuff-sumario li {
+/* Links sobre uma linha vertical; o da seção que está na tela ganha a cor da marca. */
+pcuff-sumario a {
+  display: block;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  border-left: 2px solid var(--bs-border-color);
   font-size: 0.9rem;
-  margin-bottom: 0.5rem;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+}
+
+pcuff-sumario a:hover {
+  color: var(--bs-emphasis-color);
+}
+
+pcuff-sumario a.active {
+  border-left-color: var(--bs-primary);
+  color: var(--bs-primary);
+  font-weight: 600;
 }
