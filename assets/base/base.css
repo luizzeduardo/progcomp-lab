@@ -13,6 +13,11 @@ body > main {
   scroll-margin-top: 5rem;
 }
 
+/* Subtítulos (.lead) com as linhas equilibradas, sem uma palavra sozinha na última. */
+.lead {
+  text-wrap: balance;
+}
+
 /* <code> no meio do texto: fundo leve na cor da marca, para se destacar da prosa. */
 :not(pre) > code {
   padding: 0.1em 0.3em;

@@ -7,8 +7,3 @@ pcuff-destaque {
 pcuff-destaque pcuff-logo {
   font-size: clamp(2.75rem, 9vw, 4.75rem);
 }
-
-/* Equilibra as linhas do subtítulo, sem deixar uma palavra sozinha na última. */
-pcuff-destaque .lead {
-  text-wrap: balance;
-}
