@@ -26,7 +26,15 @@ class PcuffPaginaTopico extends HTMLElement {
         </div>
       </div>`;
 
-    this.querySelector("article").append(...conteudo);
+    const artigo = this.querySelector("article");
+    artigo.append(...conteudo);
+
+    // A última seção e a navegação da trilha ficam juntas num bloco com altura mínima.
+    const fim = document.createElement("div");
+    fim.className = "fim-do-topico";
+    fim.append(...artigo.querySelectorAll(":scope > section:last-of-type"));
+    fim.insertAdjacentHTML("beforeend", html`<pcuff-navegacao-trilha topico="${topico.id}"></pcuff-navegacao-trilha>`);
+    artigo.append(fim);
 
     // O sumário entra por último porque é gerado a partir do conteúdo já posicionado.
     this.querySelector("aside").innerHTML = html`<pcuff-sumario alvo="#conteudo"></pcuff-sumario>`;

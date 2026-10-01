@@ -1,0 +1,8 @@
+pcuff-navegacao-trilha {
+  display: block;
+  margin-top: 3rem;
+}
+
+pcuff-navegacao-trilha pcuff-icone {
+  color: var(--bs-primary);
+}

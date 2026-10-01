@@ -13,7 +13,7 @@ pcuff-pagina-topico article > section:first-child h2 {
 
 
 @media (min-width: 992px) {
-  pcuff-pagina-topico article > section:last-child {
+  pcuff-pagina-topico .fim-do-topico {
     min-height: 70vh;
   }
 }

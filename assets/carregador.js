@@ -21,6 +21,7 @@ const RAIZ = new URL("..", document.currentScript.src).href;
     "pcuff-pagina-topico",
     "pcuff-cabecalho-topico",
     "pcuff-sumario",
+    "pcuff-navegacao-trilha",
     "pcuff-codigo",
     "pcuff-grafo",
     "pcuff-referencias",
