@@ -2,6 +2,11 @@
 class PcuffCabecalhoTopico extends HTMLElement {
   connectedCallback() {
     const topico = Topicos.buscar(this.getAttribute("topico"));
+    if (!topico) {
+      console.warn(`pcuff-cabecalho-topico: tópico "${this.getAttribute("topico")}" não existe em dados/site.js.`);
+      return;
+    }
+
     const secao = Topicos.secaoDe(topico);
 
     this.innerHTML = html`
