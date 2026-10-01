@@ -10,3 +10,10 @@ pcuff-pagina-topico article h2 {
 pcuff-pagina-topico article > section:first-child h2 {
   margin-top: 0;
 }
+
+
+@media (min-width: 992px) {
+  pcuff-pagina-topico article > section:last-child {
+    min-height: 70vh;
+  }
+}
