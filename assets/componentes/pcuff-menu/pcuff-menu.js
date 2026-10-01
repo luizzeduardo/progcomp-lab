@@ -33,8 +33,8 @@ class PcuffMenu extends HTMLElement {
 
     return html`
       <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle ${ativa ? "active" : ""}" href="#" role="button"
-          data-bs-toggle="dropdown" aria-expanded="false">${secao.titulo}</a>
+        <button class="nav-link dropdown-toggle ${ativa ? "active" : ""}" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false">${secao.titulo}</button>
         <ul class="dropdown-menu">
           ${secao.topicos.map((topico) => this.#item(topico, atual))}
         </ul>
