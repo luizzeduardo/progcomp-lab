@@ -17,12 +17,18 @@ class PcuffSumario extends HTMLElement {
         </div>
       </nav>`;
 
-    // ScrollSpy do Bootstrap: marca com .active o link da seção que está no topo da tela
+    this.#acompanharRolagem();
+    addEventListener("resize", () => this.#acompanharRolagem());
+  }
+
+  // ScrollSpy do Bootstrap: marca a seção que está na faixa logo abaixo do menu, da mesma altura que ele.
+  #acompanharRolagem() {
     const raiz = getComputedStyle(document.documentElement);
     const alturaMenu = parseFloat(raiz.getPropertyValue("--altura-menu")) * parseFloat(raiz.fontSize); // rem -> px
+    bootstrap.ScrollSpy.getInstance(document.body)?.dispose();
     bootstrap.ScrollSpy.getOrCreateInstance(document.body, {
       target: this.querySelector("nav"),
-      rootMargin: `-${alturaMenu}px 0px -65%`,
+      rootMargin: `-${alturaMenu}px 0px -${Math.max(0, innerHeight - 2 * alturaMenu)}px`,
       threshold: [0, 0.1, 0.5, 1],
     });
   }
