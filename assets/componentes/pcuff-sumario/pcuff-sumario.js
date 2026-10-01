@@ -18,9 +18,11 @@ class PcuffSumario extends HTMLElement {
       </nav>`;
 
     // ScrollSpy do Bootstrap: marca com .active o link da seção que está no topo da tela
+    const raiz = getComputedStyle(document.documentElement);
+    const alturaMenu = parseFloat(raiz.getPropertyValue("--altura-menu")) * parseFloat(raiz.fontSize); // rem -> px
     bootstrap.ScrollSpy.getOrCreateInstance(document.body, {
       target: this.querySelector("nav"),
-      rootMargin: "-80px 0px -65%",
+      rootMargin: `-${alturaMenu}px 0px -65%`,
       threshold: [0, 0.1, 0.5, 1],
     });
   }

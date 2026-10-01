@@ -5,7 +5,7 @@ pcuff-sumario {
 @media (min-width: 992px) {
   pcuff-sumario {
     position: sticky;
-    top: 5rem;
+    top: var(--altura-menu);
   }
 }
 

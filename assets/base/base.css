@@ -1,3 +1,8 @@
+/* Espaço do menu fixo no topo: usado pelas âncoras, pelo sumário e pelo ScrollSpy. */
+:root {
+  --altura-menu: 5rem;
+}
+
 body {
   min-height: 100vh;
   display: flex;
@@ -10,7 +15,7 @@ body > main {
 
 /* Âncoras não ficam escondidas atrás do menu fixo. */
 [id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: var(--altura-menu);
 }
 
 /* Subtítulos (.lead) com as linhas equilibradas, sem uma palavra sozinha na última. */
