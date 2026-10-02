@@ -20,7 +20,7 @@ Feito só com HTML, CSS, JavaScript e Bootstrap 5.3 (incluído em `vendor/`).
 - Busca de tópicos que ignora acentos e aceita nomes em português ou inglês.
 - Trilha de estudo com uma ordem sugerida para os 17 tópicos.
 - Tema claro e escuro, que segue o sistema e fica salvo.
-- Em cada tópico: sumário das seções, código com botão Copiar e figuras em SVG (a BFS é animada).
+- Em cada tópico: sumário das seções e código com botão Copiar, em vários, figuras em SVG (a BFS é animada).
 - Layout responsivo, do celular ao computador.
 
 ## Estrutura
@@ -33,7 +33,7 @@ assets/
   estilos.css       junta o Bootstrap e o CSS de cada componente
   base/             cores da marca, estilos gerais e o template html`` (escapa o texto)
   dados/            tópicos, trilha de estudo e ícones
-  servicos/         rotas, busca e tema claro/escuro
+  servicos/         rotas, busca, âncoras e tema claro/escuro
   componentes/      Web Components (<pcuff-menu>, <pcuff-codigo>...), cada um com seu .js e .css
 vendor/bootstrap/
 ```
