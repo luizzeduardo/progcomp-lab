@@ -11,8 +11,8 @@ Feito só com HTML, CSS, JavaScript e Bootstrap 5.3 (incluído em `vendor/`).
 ## Conteúdo
 
 - **Algoritmos:** Binary Search, Two Pointers e Sliding Window, Greedy, Grafos, Dynamic Programming, Strings.
-- **Matemática:** Teoria dos Números, Primalidade e Fatoração, FFT, Geometria.
-- **Estruturas de Dados:** Estruturas básicas, Fenwick Tree, Segment Tree, Sparse Table, Sqrt Decomposition, Union-Find, Heavy-Light Decomposition e Persistent Segment Tree (em breve).
+- **Matemática:** Teoria dos Números, Primalidade e Fatoração, FFT, Geometria e Catalan Numbers (em breve).
+- **Estruturas de Dados:** Estruturas básicas, Fenwick Tree, Segment Tree, Sparse Table, Sqrt Decomposition, Union-Find e Heavy-Light Decomposition.
 
 ## Funcionalidades
 
@@ -45,7 +45,7 @@ Os scripts não usam `import` nem `fetch` porque o navegador bloqueia os dois em
 1. Cadastre o tópico em `assets/dados/site.js`.
 2. Crie `pages/<id>.html` copiando outra página e trocando o conteúdo.
 
-Menu, card, busca, cabeçalho e sumário aparecem sozinhos. Enquanto a página não existe, `status: "em-breve"` mostra o tópico desabilitado, com o selo "em breve" (como o Persistent Segment Tree).
+Menu, card, busca, cabeçalho e sumário aparecem sozinhos. Enquanto a página não existe, `status: "em-breve"` mostra o tópico desabilitado, com o selo "em breve" (como o Catalan Numbers).
 
 ## Créditos
 
