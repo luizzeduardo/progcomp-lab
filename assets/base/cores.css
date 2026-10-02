@@ -52,3 +52,8 @@
   border-color: rgba(var(--marca-principal-rgb), 0.5);
   box-shadow: 0 0 0 0.25rem rgba(var(--marca-principal-rgb), 0.25);
 }
+
+/* O cinza padrão do botão fica com pouco contraste no tema escuro. */
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--bs-secondary-color);
+}
