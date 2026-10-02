@@ -5,9 +5,9 @@ const RAIZ = new URL("..", document.currentScript.src).href;
   const BIBLIOTECAS = ["vendor/bootstrap/js/bootstrap.bundle.min.js"];
   const BASE = ["assets/base/html.js"];
   const DADOS = ["assets/dados/site.js", "assets/dados/icones.js"];
-  const SERVICOS = ["assets/servicos/rotas.js", "assets/servicos/topicos.js"];
-  const AUXILIARES = ["assets/componentes/pcuff-grafo/animacao-bfs.js"]; 
-  
+  const SERVICOS = ["assets/servicos/rotas.js", "assets/servicos/topicos.js", "assets/servicos/ancora.js"];
+  const AUXILIARES = ["assets/componentes/pcuff-grafo/animacao-bfs.js"];
+
   const COMPONENTES = [
     "pcuff-icone",
     "pcuff-logo",
