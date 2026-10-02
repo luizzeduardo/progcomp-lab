@@ -4,6 +4,7 @@ class PcuffBotaoTema extends HTMLElement {
     this.addEventListener("click", () => {
       Tema.alternar();
       this.renderizar();
+      this.querySelector("button").focus(); // renderizar() recria o botão
     });
   }
 
