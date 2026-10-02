@@ -2,6 +2,7 @@
 // Cada vértice é "nome:x,y"; cada aresta é "origem-destino".
 // Com bfs="1", anima uma busca em largura a partir do vértice 1 (ver animacao-bfs.js).
 // Com destaque="1-2 2-4", essas arestas aparecem destacadas.
+// Os vértices podem ser arrastados (ver arrastar-vertices.js), menos com o atributo fixo.
 class PcuffGrafo extends HTMLElement {
   static RAIO = 18;
   static MARGEM = PcuffGrafo.RAIO + 4;
@@ -40,13 +41,15 @@ class PcuffGrafo extends HTMLElement {
       this.#animacao = new AnimacaoBfs(this, this.getAttribute("bfs"), arestas);
       this.#animacao.iniciar();
     }
+
+    if (!this.hasAttribute("fixo")) new ArrastarVertices(this, PcuffGrafo.RAIO).ativar();
   }
 
   disconnectedCallback() {
     this.#animacao?.parar();
   }
 
-  // Elementos do desenho, usados para destacar e pela animação.
+  // Elementos do desenho, usados para destacar, pela animação e pelo arraste.
   elementosDoVertice(nome) {
     return this.querySelectorAll(`[data-vertice="${CSS.escape(nome)}"]`);
   }
@@ -54,6 +57,23 @@ class PcuffGrafo extends HTMLElement {
   aresta(a, b) {
     const [x, y] = [CSS.escape(a), CSS.escape(b)];
     return this.querySelector(`[data-de="${x}"][data-para="${y}"], [data-de="${y}"][data-para="${x}"]`);
+  }
+
+  // Leva o vértice para (x, y), junto com o rótulo e as pontas das arestas ligadas a ele.
+  moverVertice(nome, x, y) {
+    const v = CSS.escape(nome);
+    const posicoes = [
+      [`circle[data-vertice="${v}"]`, "cx", "cy"],
+      [`text[data-vertice="${v}"]`, "x", "y"],
+      [`line[data-de="${v}"]`, "x1", "y1"],
+      [`line[data-para="${v}"]`, "x2", "y2"],
+    ];
+    for (const [seletor, atributoX, atributoY] of posicoes) {
+      for (const elemento of this.querySelectorAll(seletor)) {
+        elemento.setAttribute(atributoX, x);
+        elemento.setAttribute(atributoY, y);
+      }
+    }
   }
 
   #linha(de, para, vertices) {

@@ -47,6 +47,19 @@ pcuff-grafo .aresta.destaque {
   stroke-width: 4;
 }
 
+/* Vértices arrastáveis (arrastar-vertices.js). */
+pcuff-grafo:not([fixo]) :is(.vertice, .rotulo) {
+  cursor: grab;
+  touch-action: none; /* no celular, arrastar o vértice não rola a página */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+pcuff-grafo svg.arrastando,
+pcuff-grafo svg.arrastando * {
+  cursor: grabbing;
+}
+
 @media (prefers-reduced-motion: reduce) {
   pcuff-grafo .vertice,
   pcuff-grafo .rotulo,

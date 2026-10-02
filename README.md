@@ -20,7 +20,7 @@ Feito só com HTML, CSS, JavaScript e Bootstrap 5.3 (incluído em `vendor/`).
 - Busca de tópicos que ignora acentos e aceita nomes em português ou inglês.
 - Trilha de estudo com uma ordem sugerida para os 17 tópicos.
 - Tema claro e escuro, que segue o sistema e fica salvo.
-- Em cada tópico: sumário das seções e código com botão Copiar, em vários, figuras em SVG (a BFS é animada).
+- Em cada tópico: sumário das seções e código com botão Copiar, em vários, figuras em SVG (dá para arrastar os vértices, e a BFS é animada).
 - Layout responsivo, do celular ao computador.
 
 ## Estrutura
