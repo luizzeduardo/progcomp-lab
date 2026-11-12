@@ -1,0 +1,96 @@
+{
+  "secoes": [
+    {
+      "slug": "algoritmos",
+      "titulo": "Algoritmos",
+      "descricao": "As técnicas que mais aparecem em maratonas de programação.",
+      "topicos": [
+        {
+          "slug": "busca-binaria",
+          "titulo": "Binary Search",
+          "resumo": "Buscas em O(log n) em vetores ordenados e na resposta.",
+          "icone": "arrows-collapse",
+          "palavras_chave": [
+            "busca binária",
+            "lower_bound",
+            "upper_bound",
+            "busca na resposta",
+            "bissecção"
+          ]
+        },
+        {
+          "slug": "dois-ponteiros",
+          "titulo": "Two Pointers e Sliding Window",
+          "resumo": "Duas posições percorrendo o vetor: O(n) no lugar de O(n²).",
+          "icone": "arrow-left-right",
+          "palavras_chave": [
+            "dois ponteiros",
+            "janela deslizante",
+            "mínimo da janela",
+            "deque"
+          ]
+        },
+        {
+          "slug": "algoritmos-gulosos",
+          "titulo": "Greedy",
+          "resumo": "Escolhas locais que dão a resposta ótima, e como provar que funcionam.",
+          "icone": "coin",
+          "palavras_chave": [
+            "guloso",
+            "algoritmos gulosos",
+            "exchange argument",
+            "activity selection",
+            "scheduling",
+            "mediana"
+          ]
+        },
+        {
+          "slug": "grafos",
+          "titulo": "Grafos",
+          "resumo": "BFS, DFS, Dijkstra e Floyd-Warshall.",
+          "icone": "diagram-3",
+          "palavras_chave": [
+            "busca em largura",
+            "busca em profundidade",
+            "bipartido",
+            "caminho mínimo",
+            "componentes conexas"
+          ]
+        },
+        {
+          "slug": "programacao-dinamica",
+          "titulo": "Dynamic Programming",
+          "resumo": "Memoization, Knapsack, LIS, Kadane e outros clássicos.",
+          "icone": "grid-3x3-gap",
+          "palavras_chave": [
+            "programação dinâmica",
+            "dp",
+            "pd",
+            "memoização",
+            "mochila",
+            "soma máxima",
+            "subarray",
+            "lcs",
+            "moedas",
+            "fibonacci",
+            "caminhos em grade"
+          ]
+        },
+        {
+          "slug": "strings",
+          "titulo": "Strings",
+          "resumo": "Trie, KMP e Aho-Corasick.",
+          "icone": "alphabet",
+          "palavras_chave": [
+            "função prefixo",
+            "prefix function",
+            "busca de padrão",
+            "pattern matching",
+            "texto"
+          ]
+        }
+      ]
+    }
+  ],
+  "trilha": []
+}
