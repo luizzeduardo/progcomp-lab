@@ -195,7 +195,176 @@
           "disponivel": false
         }
       ]
+    },
+    {
+      "slug": "estruturas",
+      "titulo": "Estruturas de Dados",
+      "descricao": "Como organizar os dados para responder consultas rápido.",
+      "topicos": [
+        {
+          "slug": "estruturas-basicas",
+          "titulo": "Estruturas básicas",
+          "resumo": "Stack, Queue, Priority Queue, Set, Map e Prefix Sums.",
+          "icone": "layers",
+          "palavras_chave": [
+            "pilha",
+            "fila",
+            "deque",
+            "fila de prioridade",
+            "heap",
+            "multiset",
+            "pilha monotônica",
+            "monotonic stack",
+            "somas de prefixo"
+          ]
+        },
+        {
+          "slug": "arvore-de-fenwick",
+          "titulo": "Fenwick Tree",
+          "resumo": "Alterar valores e somar intervalos em O(log n).",
+          "icone": "bar-chart-steps",
+          "palavras_chave": [
+            "árvore de fenwick",
+            "bit",
+            "binary indexed tree",
+            "soma de intervalo",
+            "inversões"
+          ]
+        },
+        {
+          "slug": "arvore-de-segmentos",
+          "titulo": "Segment Tree",
+          "resumo": "Consultas e alterações em intervalos, para soma, mínimo e mais.",
+          "icone": "diagram-2",
+          "palavras_chave": [
+            "árvore de segmentos",
+            "seg tree",
+            "segtree",
+            "rmq",
+            "mínimo de intervalo",
+            "lazy propagation"
+          ]
+        },
+        {
+          "slug": "sparse-table",
+          "titulo": "Sparse Table",
+          "resumo": "Mínimo de um intervalo em O(1), sem alterações.",
+          "icone": "table",
+          "palavras_chave": [
+            "rmq",
+            "range minimum query",
+            "mínimo de intervalo"
+          ]
+        },
+        {
+          "slug": "decomposicao-sqrt",
+          "titulo": "Sqrt Decomposition",
+          "resumo": "Blocos de tamanho √n para consultas de intervalo em O(√n).",
+          "icone": "bricks",
+          "palavras_chave": [
+            "decomposição em raiz",
+            "raiz quadrada",
+            "blocos",
+            "algoritmo de mo",
+            "mo's algorithm"
+          ]
+        },
+        {
+          "slug": "union-find",
+          "titulo": "Union-Find",
+          "resumo": "Unir grupos e saber quem está junto, quase em O(1).",
+          "icone": "link-45deg",
+          "palavras_chave": [
+            "dsu",
+            "disjoint set union",
+            "kruskal",
+            "árvore geradora mínima"
+          ]
+        },
+        {
+          "slug": "heavy-light-decomposition",
+          "titulo": "Heavy-Light Decomposition",
+          "resumo": "Consultas em caminhos de árvores em O(log² n).",
+          "icone": "share",
+          "palavras_chave": [
+            "hld",
+            "decomposição pesado-leve",
+            "caminho em árvore",
+            "path queries",
+            "cadeias"
+          ]
+        }
+      ]
     }
   ],
-  "trilha": []
+  "trilha": [
+    {
+      "topico": "estruturas-basicas",
+      "motivo": "As ferramentas do dia a dia: stack, queue, set e map."
+    },
+    {
+      "topico": "busca-binaria",
+      "motivo": "Dividir pela metade: em vetores ordenados e na resposta."
+    },
+    {
+      "topico": "dois-ponteiros",
+      "motivo": "Trocar laços O(n²) por uma passada só."
+    },
+    {
+      "topico": "algoritmos-gulosos",
+      "motivo": "A escolha óbvia, e como provar que ela está certa."
+    },
+    {
+      "topico": "grafos",
+      "motivo": "BFS e DFS aparecem em quase toda prova."
+    },
+    {
+      "topico": "programacao-dinamica",
+      "motivo": "A técnica mais cobrada nos problemas médios."
+    },
+    {
+      "topico": "teoria-dos-numeros",
+      "motivo": "Contas com módulo, inverso e Chinese Remainder Theorem."
+    },
+    {
+      "topico": "primalidade-e-fatoracao",
+      "motivo": "Primos e fatores de números de até 10¹⁸."
+    },
+    {
+      "topico": "union-find",
+      "motivo": "Grupos que se juntam, e a base do algoritmo de Kruskal."
+    },
+    {
+      "topico": "arvore-de-fenwick",
+      "motivo": "Somas de intervalo com valores que mudam."
+    },
+    {
+      "topico": "arvore-de-segmentos",
+      "motivo": "Consultas de intervalo com alterações, para qualquer operação."
+    },
+    {
+      "topico": "heavy-light-decomposition",
+      "motivo": "A Segment Tree levada para caminhos em árvores."
+    },
+    {
+      "topico": "sparse-table",
+      "motivo": "Mínimo de intervalo em O(1)."
+    },
+    {
+      "topico": "decomposicao-sqrt",
+      "motivo": "Uma alternativa simples, em O(√n), para consultas de intervalo."
+    },
+    {
+      "topico": "geometria",
+      "motivo": "Cross Product, polígonos, Convex Hull e sweep line."
+    },
+    {
+      "topico": "fft",
+      "motivo": "Multiplicar polinômios rápido, e o que dá para contar com isso."
+    },
+    {
+      "topico": "strings",
+      "motivo": "Pattern matching, da trie ao Aho-Corasick."
+    }
+  ]
 }
