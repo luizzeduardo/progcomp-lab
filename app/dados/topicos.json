@@ -90,6 +90,111 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "matematica",
+      "titulo": "Matemática",
+      "descricao": "Números, primos, polinômios e geometria.",
+      "topicos": [
+        {
+          "slug": "teoria-dos-numeros",
+          "titulo": "Teoria dos Números",
+          "resumo": "Binary Exponentiation, Sieve of Eratosthenes, Extended Euclid e Chinese Remainder Theorem.",
+          "icone": "calculator",
+          "palavras_chave": [
+            "aritmética modular",
+            "exponenciação rápida",
+            "crivo",
+            "eratóstenes",
+            "primos",
+            "mdc",
+            "mmc",
+            "gcd",
+            "euclides",
+            "inverso modular",
+            "diofantina",
+            "diophantine",
+            "teorema chinês do resto",
+            "tcr",
+            "crt"
+          ]
+        },
+        {
+          "slug": "primalidade-e-fatoracao",
+          "titulo": "Primalidade e Fatoração",
+          "resumo": "Fermat's Little Theorem, Miller-Rabin, Floyd's Cycle-Finding e Pollard's Rho.",
+          "icone": "key",
+          "palavras_chave": [
+            "pequeno teorema de fermat",
+            "teste de fermat",
+            "carmichael",
+            "miller-rabin",
+            "pollard rho",
+            "floyd",
+            "lebre e tartaruga",
+            "detecção de ciclo",
+            "fatorar",
+            "primo"
+          ]
+        },
+        {
+          "slug": "fft",
+          "titulo": "FFT",
+          "resumo": "Multiplicação de polinômios em O(n log n).",
+          "icone": "soundwave",
+          "palavras_chave": [
+            "fast fourier transform",
+            "transformada de fourier",
+            "polinômio",
+            "convolução",
+            "convolution",
+            "ntt"
+          ]
+        },
+        {
+          "slug": "geometria",
+          "titulo": "Geometria",
+          "resumo": "Cross Product, polígonos, Pick's Theorem, Convex Hull e Closest Pair.",
+          "icone": "pentagon",
+          "palavras_chave": [
+            "produto vetorial",
+            "produto escalar",
+            "dot product",
+            "orientação",
+            "distância",
+            "interseção de segmentos",
+            "cadarço",
+            "shoelace",
+            "área de polígono",
+            "ponto no polígono",
+            "point in polygon",
+            "ray casting",
+            "pontos inteiros",
+            "fecho convexo",
+            "par mais próximo",
+            "linha de varredura",
+            "sweep line",
+            "distância de Manhattan"
+          ]
+        },
+        {
+          "slug": "numeros-de-catalan",
+          "titulo": "Catalan Numbers",
+          "resumo": "A sequência 1, 1, 2, 5, 14... que conta parênteses balanceados, árvores e caminhos.",
+          "icone": "braces",
+          "palavras_chave": [
+            "números de catalan",
+            "combinatória",
+            "contagem",
+            "parênteses balanceados",
+            "árvores binárias",
+            "triangulações",
+            "caminhos de dyck",
+            "coeficiente binomial"
+          ],
+          "disponivel": false
+        }
+      ]
     }
   ],
   "trilha": []
