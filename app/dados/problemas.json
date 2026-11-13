@@ -1,0 +1,189 @@
+{
+  "algoritmos-gulosos": [
+    {
+      "nome": "Movie Festival",
+      "url": "https://cses.fi/problemset/task/1629",
+      "observacao": "activity selection."
+    },
+    {
+      "nome": "Tasks and Deadlines",
+      "url": "https://cses.fi/problemset/task/1630",
+      "observacao": "as mais curtas primeiro."
+    },
+    {
+      "nome": "Stick Lengths",
+      "url": "https://cses.fi/problemset/task/1074",
+      "observacao": "mediana."
+    }
+  ],
+  "busca-binaria": [
+    {
+      "nome": "Factory Machines",
+      "url": "https://cses.fi/problemset/task/1620",
+      "observacao": "o exemplo desta página."
+    },
+    {
+      "nome": "Array Division",
+      "url": "https://cses.fi/problemset/task/1085",
+      "observacao": "busca binária no maior valor permitido para a soma de cada parte."
+    }
+  ],
+  "dois-ponteiros": [
+    {
+      "nome": "Sum of Two Values",
+      "url": "https://cses.fi/problemset/task/1640",
+      "observacao": "ponteiros nas pontas."
+    },
+    {
+      "nome": "Apartments",
+      "url": "https://cses.fi/problemset/task/1084",
+      "observacao": "dois vetores ordenados, um ponteiro em cada."
+    },
+    {
+      "nome": "Subarray Sums I",
+      "url": "https://cses.fi/problemset/task/1660",
+      "observacao": "janela variável com soma igual a x."
+    },
+    {
+      "nome": "Playlist",
+      "url": "https://cses.fi/problemset/task/1141",
+      "observacao": "o maior trecho sem repetir."
+    },
+    {
+      "nome": "Sliding Window Sum",
+      "url": "https://cses.fi/problemset/task/3220",
+      "observacao": "o exemplo da janela fixa."
+    },
+    {
+      "nome": "Sliding Window Minimum",
+      "url": "https://cses.fi/problemset/task/3221",
+      "observacao": "o exemplo do mínimo da janela."
+    }
+  ],
+  "grafos": [
+    {
+      "nome": "Counting Rooms",
+      "url": "https://cses.fi/problemset/task/1192",
+      "observacao": "componentes conexas numa grade."
+    },
+    {
+      "nome": "Building Roads",
+      "url": "https://cses.fi/problemset/task/1666",
+      "observacao": "com C componentes, bastam C - 1 estradas."
+    },
+    {
+      "nome": "Message Route",
+      "url": "https://cses.fi/problemset/task/1667",
+      "observacao": "BFS com reconstrução do caminho."
+    },
+    {
+      "nome": "Building Teams",
+      "url": "https://cses.fi/problemset/task/1668",
+      "observacao": "grafo bipartido."
+    },
+    {
+      "nome": "Shortest Routes I",
+      "url": "https://cses.fi/problemset/task/1671",
+      "observacao": "Dijkstra."
+    },
+    {
+      "nome": "Shortest Routes II",
+      "url": "https://cses.fi/problemset/task/1672",
+      "observacao": "Floyd-Warshall."
+    },
+    {
+      "nome": "Flight Discount",
+      "url": "https://cses.fi/problemset/task/1195",
+      "observacao": "desafio: Dijkstra com um estado a mais."
+    }
+  ],
+  "programacao-dinamica": [
+    {
+      "nome": "Maximum Subarray Sum",
+      "url": "https://cses.fi/problemset/task/1643",
+      "observacao": "Kadane."
+    },
+    {
+      "nome": "Dice Combinations",
+      "url": "https://cses.fi/problemset/task/1633",
+      "observacao": "contar formas, com ordem."
+    },
+    {
+      "nome": "Minimizing Coins",
+      "url": "https://cses.fi/problemset/task/1634",
+      "observacao": "menor número de moedas."
+    },
+    {
+      "nome": "Coin Combinations I",
+      "url": "https://cses.fi/problemset/task/1635",
+      "observacao": "com ordem."
+    },
+    {
+      "nome": "Coin Combinations II",
+      "url": "https://cses.fi/problemset/task/1636",
+      "observacao": "sem ordem."
+    },
+    {
+      "nome": "Grid Paths I",
+      "url": "https://cses.fi/problemset/task/1638",
+      "observacao": "caminhos em grade com armadilhas."
+    },
+    {
+      "nome": "Book Shop",
+      "url": "https://cses.fi/problemset/task/1158",
+      "observacao": "mochila 0/1."
+    },
+    {
+      "nome": "Money Sums",
+      "url": "https://cses.fi/problemset/task/1745",
+      "observacao": "soma de subconjuntos."
+    },
+    {
+      "nome": "Edit Distance",
+      "url": "https://cses.fi/problemset/task/1639",
+      "observacao": "distância de edição."
+    },
+    {
+      "nome": "Increasing Subsequence",
+      "url": "https://cses.fi/problemset/task/1145",
+      "observacao": "LIS em O(n log n)."
+    },
+    {
+      "nome": "Educational DP Contest",
+      "url": "https://atcoder.jp/contests/dp",
+      "observacao": "para ir além: 26 problemas clássicos de PD, do mais fácil ao mais difícil."
+    }
+  ],
+  "strings": [
+    {
+      "nome": "String Matching",
+      "url": "https://cses.fi/problemset/task/1753",
+      "observacao": "busca de um padrão com KMP."
+    },
+    {
+      "nome": "Finding Borders",
+      "url": "https://cses.fi/problemset/task/1732",
+      "observacao": "função prefixo."
+    },
+    {
+      "nome": "Word Combinations",
+      "url": "https://cses.fi/problemset/task/1731",
+      "observacao": "trie junto com programação dinâmica."
+    },
+    {
+      "nome": "Finding Patterns",
+      "url": "https://cses.fi/problemset/task/2102",
+      "observacao": "Aho-Corasick."
+    },
+    {
+      "nome": "Counting Patterns",
+      "url": "https://cses.fi/problemset/task/2103",
+      "observacao": "Aho-Corasick."
+    },
+    {
+      "nome": "Pattern Positions",
+      "url": "https://cses.fi/problemset/task/2104",
+      "observacao": "Aho-Corasick."
+    }
+  ]
+}
