@@ -60,6 +60,75 @@
       "observacao": "o exemplo do mínimo da janela."
     }
   ],
+  "fft": [
+    {
+      "nome": "Apples and Bananas",
+      "url": "https://cses.fi/problemset/task/2111",
+      "observacao": "o exemplo desta página."
+    },
+    {
+      "nome": "One Bit Positions",
+      "url": "https://cses.fi/problemset/task/2112",
+      "observacao": "dica: multiplique a string pela string ao contrário."
+    },
+    {
+      "nome": "Signal Processing",
+      "url": "https://cses.fi/problemset/task/2113",
+      "observacao": "dica: inverta a máscara antes de multiplicar."
+    }
+  ],
+  "geometria": [
+    {
+      "nome": "Point Location Test",
+      "url": "https://cses.fi/problemset/task/2189",
+      "observacao": "orientação de três pontos."
+    },
+    {
+      "nome": "Line Segment Intersection",
+      "url": "https://cses.fi/problemset/task/2190",
+      "observacao": "interseção de segmentos."
+    },
+    {
+      "nome": "Polygon Area",
+      "url": "https://cses.fi/problemset/task/2191",
+      "observacao": "fórmula do cadarço."
+    },
+    {
+      "nome": "Point in Polygon",
+      "url": "https://cses.fi/problemset/task/2192",
+      "observacao": "ray casting."
+    },
+    {
+      "nome": "Polygon Lattice Points",
+      "url": "https://cses.fi/problemset/task/2193",
+      "observacao": "Teorema de Pick."
+    },
+    {
+      "nome": "Minimum Euclidean Distance",
+      "url": "https://cses.fi/problemset/task/2194",
+      "observacao": "par mais próximo com sweep line."
+    },
+    {
+      "nome": "Convex Hull",
+      "url": "https://cses.fi/problemset/task/2195",
+      "observacao": "fecho convexo (aqui, os pontos alinhados nas arestas também contam)."
+    },
+    {
+      "nome": "Maximum Manhattan Distances",
+      "url": "https://cses.fi/problemset/task/3410",
+      "observacao": "a rotação de 45°, atualizando os mínimos e máximos a cada ponto."
+    },
+    {
+      "nome": "All Manhattan Distances",
+      "url": "https://cses.fi/problemset/task/3411",
+      "observacao": "dica: x e y se somam separadamente; ordene cada um e use Prefix Sums."
+    },
+    {
+      "nome": "Intersection Points",
+      "url": "https://cses.fi/problemset/task/1740",
+      "observacao": "dica: sweep line com uma Fenwick Tree contando os segmentos horizontais ativos em cada altura."
+    }
+  ],
   "grafos": [
     {
       "nome": "Counting Rooms",
@@ -95,6 +164,23 @@
       "nome": "Flight Discount",
       "url": "https://cses.fi/problemset/task/1195",
       "observacao": "desafio: Dijkstra com um estado a mais."
+    }
+  ],
+  "primalidade-e-fatoracao": [
+    {
+      "nome": "Exponentiation II",
+      "url": "https://cses.fi/problemset/task/1712",
+      "observacao": "Fermat para reduzir o expoente."
+    },
+    {
+      "nome": "Primality Test",
+      "url": "https://judge.yosupo.jp/problem/primality_test",
+      "observacao": "Miller-Rabin para números até 10¹⁸."
+    },
+    {
+      "nome": "Factorize",
+      "url": "https://judge.yosupo.jp/problem/factorize",
+      "observacao": "Pollard Rho."
     }
   ],
   "programacao-dinamica": [
@@ -184,6 +270,33 @@
       "nome": "Pattern Positions",
       "url": "https://cses.fi/problemset/task/2104",
       "observacao": "Aho-Corasick."
+    }
+  ],
+  "teoria-dos-numeros": [
+    {
+      "nome": "Exponentiation",
+      "url": "https://cses.fi/problemset/task/1095",
+      "observacao": "exponenciação rápida."
+    },
+    {
+      "nome": "Exponentiation II",
+      "url": "https://cses.fi/problemset/task/1712",
+      "observacao": "dica: pelo teorema de Fermat, o expoente pode ser reduzido módulo 10⁹ + 6."
+    },
+    {
+      "nome": "Counting Divisors",
+      "url": "https://cses.fi/problemset/task/1713",
+      "observacao": "divisores com uma ideia parecida com a do crivo."
+    },
+    {
+      "nome": "Common Divisors",
+      "url": "https://cses.fi/problemset/task/1081",
+      "observacao": "maior MDC entre pares."
+    },
+    {
+      "nome": "Chinese Remainder",
+      "url": "https://open.kattis.com/problems/chineseremainder",
+      "observacao": "Teorema Chinês do Resto com dois módulos."
     }
   ]
 }
