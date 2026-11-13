@@ -16,6 +16,45 @@
       "observacao": "mediana."
     }
   ],
+  "arvore-de-fenwick": [
+    {
+      "nome": "Dynamic Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1648",
+      "observacao": "alterar um valor e somar intervalos."
+    },
+    {
+      "nome": "Range Update Queries",
+      "url": "https://cses.fi/problemset/task/1651",
+      "observacao": "somar num intervalo e consultar um ponto."
+    },
+    {
+      "nome": "Shift and Inversions",
+      "url": "https://atcoder.jp/contests/abc190/tasks/abc190_f",
+      "observacao": "contar inversões e ver como mudam quando o vetor gira."
+    }
+  ],
+  "arvore-de-segmentos": [
+    {
+      "nome": "Dynamic Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1649",
+      "observacao": "o código desta página."
+    },
+    {
+      "nome": "Dynamic Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1648",
+      "observacao": "a mesma árvore, com soma."
+    },
+    {
+      "nome": "Hotel Queries",
+      "url": "https://cses.fi/problemset/task/1143",
+      "observacao": "máximo, descendo pela árvore até a primeira posição que serve."
+    },
+    {
+      "nome": "List Removals",
+      "url": "https://cses.fi/problemset/task/1749",
+      "observacao": "soma de quantos elementos ainda existem, descendo pela árvore."
+    }
+  ],
   "busca-binaria": [
     {
       "nome": "Factory Machines",
@@ -26,6 +65,18 @@
       "nome": "Array Division",
       "url": "https://cses.fi/problemset/task/1085",
       "observacao": "busca binária no maior valor permitido para a soma de cada parte."
+    }
+  ],
+  "decomposicao-sqrt": [
+    {
+      "nome": "Dynamic Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1648",
+      "observacao": "o código desta página."
+    },
+    {
+      "nome": "Dynamic Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1649",
+      "observacao": "cada bloco guarda o mínimo; ao alterar, recalcule o mínimo do bloco em O(√n)."
     }
   ],
   "dois-ponteiros": [
@@ -58,6 +109,33 @@
       "nome": "Sliding Window Minimum",
       "url": "https://cses.fi/problemset/task/3221",
       "observacao": "o exemplo do mínimo da janela."
+    }
+  ],
+  "estruturas-basicas": [
+    {
+      "nome": "Distinct Numbers",
+      "url": "https://cses.fi/problemset/task/1621",
+      "observacao": "`set`."
+    },
+    {
+      "nome": "Concert Tickets",
+      "url": "https://cses.fi/problemset/task/1091",
+      "observacao": "`multiset` com `upper_bound`."
+    },
+    {
+      "nome": "Room Allocation",
+      "url": "https://cses.fi/problemset/task/1164",
+      "observacao": "fila de prioridade."
+    },
+    {
+      "nome": "Nearest Smaller Values",
+      "url": "https://cses.fi/problemset/task/1645",
+      "observacao": "pilha monotônica."
+    },
+    {
+      "nome": "Static Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1646",
+      "observacao": "somas de prefixo."
     }
   ],
   "fft": [
@@ -166,6 +244,18 @@
       "observacao": "desafio: Dijkstra com um estado a mais."
     }
   ],
+  "heavy-light-decomposition": [
+    {
+      "nome": "Path Queries II",
+      "url": "https://cses.fi/problemset/task/2134",
+      "observacao": "o código desta página."
+    },
+    {
+      "nome": "Path Queries",
+      "url": "https://cses.fi/problemset/task/1138",
+      "observacao": "soma no caminho até a raiz."
+    }
+  ],
   "primalidade-e-fatoracao": [
     {
       "nome": "Exponentiation II",
@@ -240,6 +330,13 @@
       "observacao": "para ir além: 26 problemas clássicos de PD, do mais fácil ao mais difícil."
     }
   ],
+  "sparse-table": [
+    {
+      "nome": "Static Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1647",
+      "observacao": "o problema desta página."
+    }
+  ],
   "strings": [
     {
       "nome": "String Matching",
@@ -297,6 +394,23 @@
       "nome": "Chinese Remainder",
       "url": "https://open.kattis.com/problems/chineseremainder",
       "observacao": "Teorema Chinês do Resto com dois módulos."
+    }
+  ],
+  "union-find": [
+    {
+      "nome": "Road Construction",
+      "url": "https://cses.fi/problemset/task/1676",
+      "observacao": "grupos que crescem."
+    },
+    {
+      "nome": "Road Reparation",
+      "url": "https://cses.fi/problemset/task/1675",
+      "observacao": "árvore geradora mínima."
+    },
+    {
+      "nome": "Closing the Farm",
+      "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=646",
+      "observacao": "dica: processe as remoções de trás para frente, como se fossem uniões (divisão Gold)."
     }
   ]
 }
