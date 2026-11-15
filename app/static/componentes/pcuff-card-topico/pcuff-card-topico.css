@@ -1,9 +1,4 @@
-pcuff-card-topico {
-  display: block;
-  height: 100%;
-}
-
-pcuff-card-topico .icone {
+.pcuff-card-topico .icone {
   display: block;
   font-size: 1.75rem;
   color: var(--bs-primary);
@@ -11,11 +6,11 @@ pcuff-card-topico .icone {
 }
 
 /* Tópico sem página: borda tracejada e ícone cinza, com o texto ainda legível. */
-pcuff-card-topico .em-breve {
+.pcuff-card-topico.em-breve {
   border-style: dashed;
   background-color: var(--bs-tertiary-bg);
 }
 
-pcuff-card-topico .em-breve .icone {
+.pcuff-card-topico.em-breve .icone {
   color: var(--bs-secondary-color);
 }

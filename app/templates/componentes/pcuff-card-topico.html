@@ -1,0 +1,19 @@
+{% from "componentes/pcuff-selo-status.html" import selo_status %}
+
+{% macro card_topico(topico, selo=none) %}
+  <div class="pcuff-card-topico card h-100 {{ 'card-clicavel' if topico.disponivel else 'em-breve' }}">
+    <div class="card-body">
+      <pcuff-icone class="icone" nome="{{ topico.icone }}"></pcuff-icone>
+      {% if selo %}{{ selo_status(selo.valor, selo.rotulo, canto=true) }}{% endif %}
+      <h4 class="h5 card-title">
+        {% if topico.disponivel %}
+          {# stretched-link faz o card inteiro ser clicável. #}
+          <a class="stretched-link text-reset text-decoration-none" href="{{ url_for('principal.topico', slug=topico.slug) }}">{{ topico.titulo }}</a>
+        {% else %}
+          {{ topico.titulo }} <span class="badge text-bg-secondary align-middle">em breve</span>
+        {% endif %}
+      </h4>
+      <p class="card-text text-body-secondary mb-0">{{ topico.resumo }}</p>
+    </div>
+  </div>
+{% endmacro %}
