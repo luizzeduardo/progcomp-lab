@@ -1,0 +1,20 @@
+{% from "componentes/pcuff-selo-status.html" import selo_status %}
+
+{# No celular, duas colunas só com número e título; o motivo aparece a partir de 576px. #}
+<div class="pcuff-trilha">
+  <ol class="row g-3 list-unstyled mb-0">
+    {% for etapa in trilha %}
+      {% set selo = selos.get(etapa.id) %}
+      <li class="col-6 col-lg-3">
+        <a class="card card-clicavel h-100 text-reset text-decoration-none" href="{{ url_for('principal.topico', slug=etapa.slug) }}">
+          <div class="card-body">
+            <span class="numero" aria-hidden="true">{{ loop.index }}</span>
+            {% if selo %}{{ selo_status(selo.valor, selo.rotulo, canto=true) }}{% endif %}
+            <h3 class="h6 mb-1">{{ etapa.titulo }}</h3>
+            <p class="small text-body-secondary mb-0 d-none d-sm-block">{{ etapa.motivo_trilha }}</p>
+          </div>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+</div>
