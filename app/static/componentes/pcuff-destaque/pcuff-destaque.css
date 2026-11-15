@@ -1,9 +1,8 @@
-pcuff-destaque {
-  display: block;
+.pcuff-destaque {
   background: linear-gradient(135deg, rgba(var(--bs-primary-rgb), 0.12), rgba(var(--bs-primary-rgb), 0) 65%);
   border-bottom: 1px solid var(--bs-border-color);
 }
 
-pcuff-destaque pcuff-logo {
+.pcuff-destaque pcuff-logo {
   font-size: clamp(2.75rem, 9vw, 4.75rem);
 }
