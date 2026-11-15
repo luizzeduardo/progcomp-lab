@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block titulo %}{{ config.SITE_NOME }}{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}" />
+    <script src="{{ url_for('static', filename='servicos/tema.js') }}"></script>
+    {% for script in [
+      "vendor/bootstrap/js/bootstrap.bundle.min.js",
+      "base/html.js",
+      "dados/icones.js",
+      "servicos/ancora.js",
+      "componentes/pcuff-grafo/animacao-bfs.js",
+      "componentes/pcuff-grafo/arrastar-vertices.js",
+      "componentes/pcuff-icone/pcuff-icone.js",
+      "componentes/pcuff-logo/pcuff-logo.js",
+      "componentes/pcuff-botao-tema/pcuff-botao-tema.js",
+      "componentes/pcuff-busca-topicos/pcuff-busca-topicos.js",
+      "componentes/pcuff-sumario/pcuff-sumario.js",
+      "componentes/pcuff-codigo/pcuff-codigo.js",
+      "componentes/pcuff-grafo/pcuff-grafo.js",
+      "componentes/pcuff-referencias/pcuff-referencias.js",
+      "componentes/pcuff-status/pcuff-status.js",
+      "componentes/pcuff-atividade/pcuff-atividade.js",
+    ] %}
+    <script defer src="{{ url_for('static', filename=script) }}"></script>
+    {% endfor %}
+  </head>
+
+  <body>
+    <noscript>
+      <div class="alert alert-warning m-3">
+        Sem JavaScript, os códigos, as figuras, a busca e o tema escuro não funcionam. Ative o JavaScript no
+        navegador e recarregue a página.
+      </div>
+    </noscript>
+    {% include "componentes/pcuff-menu.html" %}
+
+    <main>
+      {% include "componentes/mensagens.html" %}
+      {% block conteudo %}{% endblock %}
+    </main>
+  </body>
+</html>
