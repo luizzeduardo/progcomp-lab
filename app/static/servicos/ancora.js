@@ -1,4 +1,4 @@
-// Rola até a âncora da URL (index.html#matematica), que pode ser uma seção criada pelos componentes.
+// Rola de novo até a âncora da URL (/topicos/grafos#praticar) depois que códigos e grafos mudam a altura da página.
 const Ancora = {
   alvo: () => (location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null),
 
