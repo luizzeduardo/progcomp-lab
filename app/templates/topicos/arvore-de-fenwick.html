@@ -1,0 +1,225 @@
+{% extends "topico.html" %}
+
+{% block explicacao %}
+  <section id="problema">
+    <h2>O problema</h2>
+    <p>
+      Temos um vetor e uma sequência de operações misturadas: <strong>alterar</strong> um valor e
+      perguntar a <strong>soma</strong> de um intervalo. As duas soluções óbvias deixam uma das
+      operações lenta:
+    </p>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Solução</th>
+            <th scope="col">Alterar um valor</th>
+            <th scope="col">Somar um intervalo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vetor simples</td>
+            <td>O(1)</td>
+            <td>O(n)</td>
+          </tr>
+          <tr>
+            <td><a href="{{ url_for('principal.topico', slug='estruturas-basicas', _anchor='prefixos') }}">Somas de prefixo</a></td>
+            <td>O(n), porque é preciso refazer os prefixos</td>
+            <td>O(1)</td>
+          </tr>
+          <tr>
+            <td><strong>Árvore de Fenwick</strong></td>
+            <td><strong>O(log n)</strong></td>
+            <td><strong>O(log n)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Com 10⁵ operações, O(n) em cada uma dá 10¹⁰ passos, muito além do tempo. A
+      <strong>árvore de Fenwick</strong> (também chamada de <em>Binary Indexed Tree</em>, ou BIT)
+      equilibra as duas operações em O(log n).
+    </p>
+  </section>
+
+  <section id="ideia">
+    <h2>A ideia</h2>
+    <p>
+      Em vez de guardar os prefixos inteiros, cada posição <code>i</code> da árvore guarda a soma de
+      um <strong>bloco</strong> que termina em <code>i</code>. O tamanho do bloco é
+      <code>i &amp; -i</code>, o valor do bit 1 mais baixo de <code>i</code>. Para n = 8:
+    </p>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm text-center align-middle">
+        <thead>
+          <tr>
+            <th scope="col">i</th>
+            <th scope="col">em binário</th>
+            <th scope="col">i &amp; -i</th>
+            <th scope="col">arvore[i] guarda</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0001</td><td>1</td><td>a[1]</td></tr>
+          <tr><td>2</td><td>0010</td><td>2</td><td>a[1] + a[2]</td></tr>
+          <tr><td>3</td><td>0011</td><td>1</td><td>a[3]</td></tr>
+          <tr><td>4</td><td>0100</td><td>4</td><td>a[1] + ... + a[4]</td></tr>
+          <tr><td>5</td><td>0101</td><td>1</td><td>a[5]</td></tr>
+          <tr><td>6</td><td>0110</td><td>2</td><td>a[5] + a[6]</td></tr>
+          <tr><td>7</td><td>0111</td><td>1</td><td>a[7]</td></tr>
+          <tr><td>8</td><td>1000</td><td>8</td><td>a[1] + ... + a[8]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul>
+      <li>
+        <strong>Somar o prefixo até <code>i</code>:</strong> junte o bloco de <code>i</code> e
+        <strong>tire</strong> o bit mais baixo, até chegar em 0. Para 7: 7 -> 6 -> 4, ou seja,
+        <code>a[7] + (a[5] + a[6]) + (a[1] + ... + a[4])</code>.
+      </li>
+      <li>
+        <strong>Alterar <code>a[i]</code>:</strong> atualize o bloco de <code>i</code> e
+        <strong>some</strong> o bit mais baixo, até passar de n, porque são esses os blocos que
+        contêm <code>a[i]</code>. Para 3: 3 -> 4 -> 8.
+      </li>
+    </ul>
+    <p>Nos dois casos, cada passo mexe num bit, então são no máximo log n passos.</p>
+  </section>
+
+  <section id="implementacao">
+    <h2>Implementação</h2>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Posições de 1 a n.
+        struct Fenwick {
+            vector<long long> arvore;
+
+            Fenwick(int n) : arvore(n + 1, 0) {}
+
+            // a[i] += delta
+            void somar(int i, long long delta) {
+                for (; i < (int) arvore.size(); i += i & -i)
+                    arvore[i] += delta;
+            }
+
+            // a[1] + ... + a[i]
+            long long prefixo(int i) {
+                long long total = 0;
+                for (; i > 0; i -= i & -i)
+                    total += arvore[i];
+                return total;
+            }
+
+            // a[l] + ... + a[r]
+            long long intervalo(int l, int r) {
+                return prefixo(r) - prefixo(l - 1);
+            }
+        };
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O(log n) por operação e O(n) de memória. Para montar a árvore a
+      partir de um vetor, basta chamar <code>somar(i, a[i])</code> para cada posição, em O(n log n).
+    </p>
+
+    <div class="alert alert-info" role="note">
+      <strong>Dica:</strong> para <em>trocar</em> o valor de <code>a[i]</code> por <code>x</code>, e
+      não somar, chame <code>somar(i, x - a[i])</code> e guarde o novo valor num vetor à parte.
+    </div>
+
+    <div class="alert alert-warning" role="note">
+      <strong>Cuidado:</strong> as posições começam em <strong>1</strong>. Com
+      <code>i = 0</code>, <code>i &amp; -i</code> vale 0 e o laço de <code>somar</code> nunca termina.
+    </div>
+  </section>
+
+  <section id="intervalo-ponto">
+    <h2>Range Update, Point Query</h2>
+    <p>
+      E se as operações forem ao contrário: <strong>somar <code>x</code> a todo um intervalo</strong>
+      e perguntar o valor de <strong>uma posição</strong>? Guarde na árvore as
+      <strong>diferenças</strong>: somar <code>x</code> em <code>a[l..r]</code> vira somar
+      <code>x</code> na posição <code>l</code> e <code>-x</code> na posição <code>r + 1</code>. O valor
+      atual de <code>a[i]</code> é o valor inicial mais o prefixo até <code>i</code>.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        void somarNoIntervalo(Fenwick& diferencas, int l, int r, long long x) {
+            diferencas.somar(l, x);
+            diferencas.somar(r + 1, -x); // se r + 1 passar de n, nada acontece
+        }
+
+        // inicial[i] = valor original de a[i], com posições de 1 a n
+        long long valorEm(Fenwick& diferencas, const vector<long long>& inicial, int i) {
+            return inicial[i] + diferencas.prefixo(i);
+        }
+      </script>
+    </pcuff-codigo>
+  </section>
+
+  <section id="inversoes">
+    <h2>Aplicação: contar inversões</h2>
+    <p>
+      Uma <strong>inversão</strong> é um par de posições <code>i &lt; j</code> com
+      <code>a[i] &gt; a[j]</code>, ou seja, um par "fora de ordem". Em 2, 4, 1, 3, 5 há 3 inversões:
+      (2, 1), (4, 1) e (4, 3). Testar todos os pares custa O(n²).
+    </p>
+    <p>
+      Com a árvore de Fenwick indexada pelos <strong>valores</strong>: percorra o vetor e, antes de
+      marcar cada elemento como visto, pergunte quantos dos já vistos são
+      <strong>maiores</strong> que ele. Cada um desses forma uma inversão com o elemento atual.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Valores entre 1 e maxValor.
+        long long contarInversoes(const vector<int>& a, int maxValor) {
+            Fenwick vistos(maxValor);
+            long long inversoes = 0;
+            for (int j = 0; j < (int) a.size(); j++) {
+                inversoes += j - vistos.prefixo(a[j]); // já vistos que são maiores que a[j]
+                vistos.somar(a[j], 1);
+            }
+            return inversoes;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O(n log V), em que V é o maior valor. Se os valores forem muito
+      grandes, troque cada um pela sua posição no vetor ordenado antes (isso se chama
+      <strong>compressão de coordenadas</strong>).
+    </p>
+  </section>
+
+  <section id="comparacao">
+    <h2>Fenwick Tree ou Segment Tree?</h2>
+    <p>
+      A <a href="{{ url_for('principal.topico', slug='arvore-de-segmentos') }}">árvore de segmentos</a> (<em>segment tree</em>) resolve os mesmos problemas e
+      vai além: mínimo e máximo de intervalo com alterações, por exemplo, que a Fenwick não faz de
+      forma simples. Em compensação, o código da Fenwick é bem mais curto e usa menos memória. Quando
+      a operação é soma, a Fenwick costuma ser a escolha mais prática.
+    </p>
+  </section>
+{% endblock %}
+
+{% block referencias %}
+  <ul>
+    <li>
+      <a href="https://cp-algorithms.com/data_structures/fenwick.html" target="_blank" rel="noopener">Fenwick Tree</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://usaco.guide/gold/PURS" target="_blank" rel="noopener">Point Update Range Sum</a>
+      (Gold) - USACO Guide
+    </li>
+  </ul>
+{% endblock %}
