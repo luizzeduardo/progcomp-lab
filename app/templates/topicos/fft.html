@@ -1,0 +1,175 @@
+{% extends "topico.html" %}
+
+{% block explicacao %}
+  <section id="problema">
+    <h2>O problema</h2>
+    <p>
+      Multiplicar dois polinômios de grau n pelo jeito da escola, cada termo de um com cada termo do outro,
+      custa O(n²). Com n = 10⁵, são 10¹⁰ operações. A <strong>FFT</strong> (<em>Fast Fourier Transform</em>)
+      faz essa multiplicação em <strong>O(n log n)</strong>.
+    </p>
+    <p>
+      E multiplicar polinômios aparece em muito problema que nem parece de polinômio: multiplicar números
+      gigantes, contar de quantas formas cada soma aparece, comparar uma string com outra em todos os
+      deslocamentos... Todos eles são uma <strong>convolução</strong>: <code>c[k]</code> é a soma de
+      <code>a[i] · b[j]</code> para todos os pares com <code>i + j = k</code>.
+    </p>
+  </section>
+
+  <section id="point-value">
+    <h2>Point-Value Representation</h2>
+    <p>
+      Um polinômio de grau menor que n pode ser descrito de dois jeitos: pelos seus n
+      <strong>coeficientes</strong>, ou pelos seus <strong>valores</strong> em n pontos diferentes (n pontos
+      determinam um único polinômio, como 2 pontos determinam uma reta). Com valores, multiplicar é fácil: o
+      valor do produto num ponto é o produto dos valores, O(n) no total.
+    </p>
+    <p>Então o plano é:</p>
+    <ol>
+      <li>calcular os valores de <code>A</code> e de <code>B</code> nos mesmos pontos;</li>
+      <li>multiplicar ponto a ponto;</li>
+      <li>voltar dos valores para os coeficientes do produto.</li>
+    </ol>
+    <p>
+      Avaliar um polinômio em n pontos quaisquer custaria O(n²). O truque da FFT é escolher pontos especiais.
+    </p>
+  </section>
+
+  <section id="roots-of-unity">
+    <h2>Divide and Conquer com Roots of Unity</h2>
+    <p>
+      Separe os coeficientes de índice par e ímpar:
+      <code>A(x) = A<sub>par</sub>(x²) + x · A<sub>ímpar</sub>(x²)</code>. Cada metade tem só n/2 coeficientes.
+      Se os pontos escolhidos forem tais que os <strong>quadrados</strong> deles formam só n/2 pontos
+      diferentes, basta avaliar as duas metades nesses n/2 pontos e combinar: divisão e conquista, com custo
+      <code>T(n) = 2T(n/2) + O(n) = O(n log n)</code>.
+    </p>
+    <p>
+      As <strong>raízes n-ésimas da unidade</strong> (os números complexos <code>w</code> com
+      <code>w<sup>n</sup> = 1</code>, espalhados igualmente no círculo de raio 1) têm exatamente essa
+      propriedade: os quadrados das n raízes n-ésimas são as n/2 raízes (n/2)-ésimas. E a volta, dos valores
+      para os coeficientes, é a mesma transformação com as raízes conjugadas, dividindo tudo por n no final.
+    </p>
+  </section>
+
+  <section id="implementacao">
+    <h2>Implementação</h2>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        using cd = complex<double>;
+        const double PI = acos(-1);
+
+        // Coeficientes -> valores nas raízes da unidade (ou o contrário, se invertida). n potência de 2.
+        void fft(vector<cd>& a, bool invertida) {
+            int n = a.size();
+            for (int i = 1, j = 0; i < n; i++) { // reordena pelos bits invertidos do índice
+                int bit = n >> 1;
+                for (; j & bit; bit >>= 1) j ^= bit;
+                j ^= bit;
+                if (i < j) swap(a[i], a[j]);
+            }
+            for (int tam = 2; tam <= n; tam <<= 1) { // junta dois blocos de tam / 2 num de tam
+                double angulo = 2 * PI / tam * (invertida ? -1 : 1);
+                vector<cd> raizes(tam / 2);
+                for (int j = 0; j < tam / 2; j++)
+                    raizes[j] = polar(1.0, angulo * j); // cada raiz calculada direto: acumula menos erro
+                for (int i = 0; i < n; i += tam) {
+                    for (int j = 0; j < tam / 2; j++) {
+                        cd u = a[i + j], v = a[i + j + tam / 2] * raizes[j];
+                        a[i + j] = u + v;
+                        a[i + j + tam / 2] = u - v;
+                    }
+                }
+            }
+            if (invertida)
+                for (cd& x : a) x /= n;
+        }
+
+        // Coeficientes do produto de dois polinômios não vazios com coeficientes inteiros.
+        vector<long long> multiplicar(const vector<long long>& a, const vector<long long>& b) {
+            int n = 1;
+            while (n < (int) (a.size() + b.size())) n <<= 1;
+            vector<cd> fa(a.begin(), a.end()), fb(b.begin(), b.end());
+            fa.resize(n);
+            fb.resize(n);
+            fft(fa, false);
+            fft(fb, false);
+            for (int i = 0; i < n; i++) fa[i] *= fb[i]; // multiplica ponto a ponto
+            fft(fa, true);
+            vector<long long> resultado(a.size() + b.size() - 1);
+            for (size_t i = 0; i < resultado.size(); i++)
+                resultado[i] = llround(fa[i].real()); // tira o erro de arredondamento
+            return resultado;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O(n log n). Esta é a versão iterativa: em vez de recursão, ela reordena os
+      coeficientes na ordem em que a recursão os deixaria e combina os blocos de baixo para cima.
+    </p>
+  </section>
+
+  <section id="exemplo">
+    <h2>Exemplo: contando somas</h2>
+    <p>
+      Há maçãs e bananas com pesos entre 1 e k. Para cada peso total <code>s</code>, de quantas formas dá para
+      escolher uma maçã e uma banana que pesam <code>s</code> juntas? Monte um polinômio em que o coeficiente de
+      <code>x<sup>w</sup></code> é quantas maçãs pesam <code>w</code>, e outro igual para as bananas. No produto,
+      o coeficiente de <code>x<sup>s</sup></code> é exatamente a resposta, porque
+      <code>x<sup>i</sup> · x<sup>j</sup> = x<sup>i+j</sup></code>.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Posição s da resposta = quantos pares (maçã, banana) pesam s juntos. Pesos de 1 a k.
+        vector<long long> paresPorPeso(const vector<int>& macas, const vector<int>& bananas, int k) {
+            vector<long long> a(k + 1, 0), b(k + 1, 0);
+            for (int w : macas) a[w]++;
+            for (int w : bananas) b[w]++;
+            return multiplicar(a, b);
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      Com k = 5, maçãs de pesos 5, 2, 5 e bananas de pesos 4, 3, 2, 3, as contagens para os pesos de 2 a 10 são
+      0, 0, 1, 2, 1, 2, 4, 2, 0.
+    </p>
+  </section>
+
+  <section id="precisao">
+    <h2>Precisão e NTT</h2>
+    <p>
+      A FFT com <code>double</code> tem erro de arredondamento, por isso o <code>llround</code> no final. Com o
+      código acima, o resultado sai exato enquanto os coeficientes do produto ficam abaixo de uns 10¹⁴, mesmo com
+      polinômios de 10⁵ coeficientes. Acima disso, o erro pode mudar o valor arredondado.
+    </p>
+    <p>
+      Um detalhe da implementação faz muita diferença aqui: cada raiz é calculada direto com
+      <code>polar</code>. A versão mais comum, que obtém cada raiz multiplicando a anterior, acumula erro a cada
+      multiplicação e, com 10⁵ coeficientes, já erra com resultados perto de 10¹¹.
+    </p>
+
+    <div class="alert alert-info" role="note">
+      <strong>Resposta módulo um primo?</strong> Quando o problema pede o resultado módulo 998244353, existe a
+      <strong>NTT</strong> (<em>Number Theoretic Transform</em>): a mesma ideia, trocando as raízes complexas
+      por raízes da unidade módulo p. As contas ficam todas inteiras e exatas. O artigo do cp-algorithms nas
+      referências mostra como.
+    </div>
+  </section>
+{% endblock %}
+
+{% block referencias %}
+  <ul>
+    <li>
+      <a href="https://cp-algorithms.com/algebra/fft.html" target="_blank" rel="noopener">Fast Fourier transform</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://usaco.guide/adv/fft" target="_blank" rel="noopener">Introduction to Fast Fourier Transform</a>
+      (Advanced) - USACO Guide
+    </li>
+  </ul>
+{% endblock %}
