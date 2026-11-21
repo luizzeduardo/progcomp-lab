@@ -1,0 +1,203 @@
+{% extends "topico.html" %}
+
+{% block explicacao %}
+  <section id="problema">
+    <h2>O problema</h2>
+    <p>
+      Temos um vetor que <strong>muda</strong> ao longo do tempo e perguntas sobre intervalos: qual o
+      <strong>mínimo</strong> entre as posições <code>l</code> e <code>r</code>? As outras estruturas do
+      site resolvem só parte do problema:
+    </p>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Estrutura</th>
+            <th scope="col">Operações</th>
+            <th scope="col">Aceita alterações?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="{{ url_for('principal.topico', slug='estruturas-basicas', _anchor='prefixos') }}">Somas de prefixo</a></td>
+            <td>soma</td>
+            <td>não</td>
+          </tr>
+          <tr>
+            <td><a href="{{ url_for('principal.topico', slug='sparse-table') }}">Sparse table</a></td>
+            <td>mínimo, máximo, MDC</td>
+            <td>não</td>
+          </tr>
+          <tr>
+            <td><a href="{{ url_for('principal.topico', slug='arvore-de-fenwick') }}">Árvore de Fenwick</a></td>
+            <td>soma</td>
+            <td>sim</td>
+          </tr>
+          <tr>
+            <td><strong>Árvore de segmentos</strong></td>
+            <td><strong>soma, mínimo, máximo, MDC...</strong></td>
+            <td><strong>sim</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      A <strong>árvore de segmentos</strong> (<em>segment tree</em>) é a mais geral delas: responde e
+      aceita alterações em O(log n), para qualquer operação que possa ser combinada em partes.
+    </p>
+  </section>
+
+  <section id="ideia">
+    <h2>A ideia</h2>
+    <p>
+      É uma árvore em que cada nó representa um <strong>intervalo</strong> do vetor e guarda a resposta
+      dele. A raiz cobre o vetor inteiro; cada nó divide o seu intervalo ao meio entre os dois filhos; e as
+      folhas são as posições do vetor. Para o mínimo, cada nó guarda o menor entre os valores dos dois
+      filhos. Para n = 8:
+    </p>
+
+    <pcuff-grafo
+      vertices="0..7:195,20 0..3:95,80 4..7:295,80 0..1:45,140 2..3:145,140 4..5:245,140 6..7:345,140 0:20,200 1:70,200 2:120,200 3:170,200 4:220,200 5:270,200 6:320,200 7:370,200"
+      arestas="0..7-0..3 0..7-4..7 0..3-0..1 0..3-2..3 4..7-4..5 4..7-6..7 0..1-0 0..1-1 2..3-2 2..3-3 4..5-4 4..5-5 6..7-6 6..7-7"
+      legenda="Árvore de segmentos de um vetor com 8 posições: cada nó mostra o intervalo que ele cobre."
+    ></pcuff-grafo>
+
+    <p>
+      Como o intervalo cai pela metade a cada nível, a árvore tem altura O(log n). São cerca de 2n nós, e
+      reservar <strong>4n</strong> posições no vetor que guarda a árvore é sempre suficiente.
+    </p>
+  </section>
+
+  <section id="operacoes">
+    <h2>Alterar e consultar</h2>
+    <ul>
+      <li>
+        <strong>Alterar <code>a[pos]</code>:</strong> muda a folha e recalcula só os nós no caminho até a
+        raiz, que são os únicos que contêm <code>pos</code>. São O(log n) nós.
+      </li>
+      <li>
+        <strong>Consultar <code>[l, r]</code>:</strong> começa na raiz e, em cada nó, cai em um de três
+        casos. Se o intervalo do nó está <strong>fora</strong> de <code>[l, r]</code>, ele é ignorado. Se
+        está <strong>inteiro dentro</strong>, a resposta guardada é usada direto. Se está
+        <strong>em parte</strong>, a consulta desce para os dois filhos.
+      </li>
+    </ul>
+    <p>
+      Por exemplo, a consulta <code>[2, 6]</code> na figura acima usa só três nós: <code>2..3</code>,
+      <code>4..5</code> e <code>6</code>. Em cada nível, no máximo 4 nós são visitados, então a consulta
+      também custa O(log n).
+    </p>
+  </section>
+
+  <section id="implementacao">
+    <h2>Implementação</h2>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Mínimo de intervalo com alterações. Posições de 0 a n - 1; o vetor não pode ser vazio.
+        struct ArvoreDeSegmentos {
+            int n;
+            vector<int> arvore; // arvore[no] = mínimo do intervalo que o nó cobre
+
+            ArvoreDeSegmentos(const vector<int>& a) : n(a.size()), arvore(4 * a.size()) {
+                construir(a, 1, 0, n - 1);
+            }
+
+            // a[pos] = valor
+            void alterar(int pos, int valor) { alterar(1, 0, n - 1, pos, valor); }
+
+            // min(a[l], ..., a[r])
+            int minimo(int l, int r) { return minimo(1, 0, n - 1, l, r); }
+
+        private:
+            static const int NEUTRO = INT_MAX; // não muda o mínimo de nada
+
+            // O nó "no" cobre as posições de ini a fim; seus filhos são 2 * no e 2 * no + 1.
+            void construir(const vector<int>& a, int no, int ini, int fim) {
+                if (ini == fim) {
+                    arvore[no] = a[ini];
+                    return;
+                }
+                int meio = (ini + fim) / 2;
+                construir(a, 2 * no, ini, meio);
+                construir(a, 2 * no + 1, meio + 1, fim);
+                arvore[no] = min(arvore[2 * no], arvore[2 * no + 1]);
+            }
+
+            void alterar(int no, int ini, int fim, int pos, int valor) {
+                if (ini == fim) {
+                    arvore[no] = valor;
+                    return;
+                }
+                int meio = (ini + fim) / 2;
+                if (pos <= meio) alterar(2 * no, ini, meio, pos, valor);
+                else alterar(2 * no + 1, meio + 1, fim, pos, valor);
+                arvore[no] = min(arvore[2 * no], arvore[2 * no + 1]);
+            }
+
+            int minimo(int no, int ini, int fim, int l, int r) {
+                if (r < ini || fim < l) return NEUTRO;       // fora do intervalo
+                if (l <= ini && fim <= r) return arvore[no]; // inteiro dentro
+                int meio = (ini + fim) / 2;                   // em parte: desce
+                return min(minimo(2 * no, ini, meio, l, r), minimo(2 * no + 1, meio + 1, fim, l, r));
+            }
+        };
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O(n) para construir e O(log n) para alterar ou consultar. Memória
+      O(n).
+    </p>
+  </section>
+
+  <section id="outras-operacoes">
+    <h2>Outras operações</h2>
+    <p>
+      Para trocar o mínimo por outra operação, basta mudar duas coisas: como os filhos são
+      <strong>combinados</strong> (o <code>min</code>) e o <strong>valor neutro</strong>, que é o que a
+      consulta devolve para intervalos de fora e que não pode alterar o resultado.
+    </p>
+
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Operação</th>
+            <th scope="col">Combinar filhos</th>
+            <th scope="col">Valor neutro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mínimo</td><td><code>min(x, y)</code></td><td><code>INT_MAX</code></td></tr>
+          <tr><td>Máximo</td><td><code>max(x, y)</code></td><td><code>INT_MIN</code></td></tr>
+          <tr><td>Soma</td><td><code>x + y</code></td><td><code>0</code></td></tr>
+          <tr><td>MDC</td><td><code>gcd(x, y)</code></td><td><code>0</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-info" role="note">
+      <strong>E alterar um intervalo inteiro?</strong> Somar <code>x</code> a todas as posições de
+      <code>[l, r]</code> de uma vez pede uma técnica a mais, a <strong>propagação preguiçosa</strong>
+      (<em>lazy propagation</em>): o nó guarda uma alteração pendente e só a repassa aos filhos quando uma
+      operação precisa descer por ele. Assim, alterar um intervalo também fica O(log n). O artigo do
+      cp-algorithms nas referências mostra a implementação.
+    </div>
+  </section>
+{% endblock %}
+
+{% block referencias %}
+  <ul>
+    <li>
+      <a href="https://cp-algorithms.com/data_structures/segment_tree.html" target="_blank" rel="noopener">Segment Tree</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://usaco.guide/gold/PURS" target="_blank" rel="noopener">Point Update Range Sum</a>
+      (Gold) - USACO Guide
+    </li>
+  </ul>
+{% endblock %}
