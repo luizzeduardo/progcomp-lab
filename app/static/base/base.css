@@ -13,6 +13,11 @@ body > main {
   flex: 1;
 }
 
+/* Página de erro: código, mensagem e botão no meio da tela, abaixo do menu. */
+.pagina-de-erro {
+  min-height: calc(100vh - var(--altura-menu));
+}
+
 /* Âncoras não ficam escondidas atrás do menu fixo. */
 [id] {
   scroll-margin-top: var(--altura-menu);
