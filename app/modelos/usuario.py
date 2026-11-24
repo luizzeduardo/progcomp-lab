@@ -1,0 +1,39 @@
+from datetime import datetime
+from typing import TYPE_CHECKING
+
+from flask_login import UserMixin
+from sqlalchemy import String, select
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from ..extensoes import db, login
+from ..tempo import agora_utc
+
+if TYPE_CHECKING:
+    from .problema import Problema
+
+
+class Usuario(UserMixin, db.Model):
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str] = mapped_column(String(60))
+    email: Mapped[str] = mapped_column(String(120), unique=True)
+    senha_hash: Mapped[str] = mapped_column(String(256))
+    admin: Mapped[bool] = mapped_column(default=False)
+    criado_em: Mapped[datetime] = mapped_column(default=agora_utc)
+
+    sugestoes: Mapped[list["Problema"]] = relationship(back_populates="autor")
+
+    def definir_senha(self, senha: str) -> None:
+        self.senha_hash = generate_password_hash(senha)
+
+    def senha_confere(self, senha: str) -> bool:
+        return check_password_hash(self.senha_hash, senha)
+
+    @staticmethod
+    def por_email(email: str) -> "Usuario | None":
+        return db.session.scalar(select(Usuario).filter_by(email=email.strip().lower()))
+
+
+@login.user_loader
+def carregar_usuario(id_usuario: str) -> Usuario | None:
+    return db.session.get(Usuario, int(id_usuario))
