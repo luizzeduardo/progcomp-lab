@@ -1,0 +1,62 @@
+import logging
+
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask_login import current_user, login_required, login_user, logout_user
+
+from ..extensoes import db
+from ..formularios import FormCadastro, FormEntrar
+from ..modelos import Usuario
+
+bp = Blueprint("contas", __name__)
+log = logging.getLogger(__name__)
+
+
+@bp.route("/cadastro", methods=["GET", "POST"])
+def cadastro():
+    if current_user.is_authenticated:
+        return redirect(url_for("principal.inicio"))
+
+    form = FormCadastro()
+    if form.validate_on_submit():
+        usuario = Usuario(nome=form.nome.data, email=form.email.data.lower())
+        usuario.definir_senha(form.senha.data)
+        db.session.add(usuario)
+        db.session.commit()
+        login_user(usuario)
+        log.info("cadastro: usuario=%s", usuario.id)
+        flash(f"Conta criada. Boas-vindas, {usuario.nome}!", "success")
+        return redirect(url_for("principal.inicio"))
+    return render_template("contas/cadastro.html", form=form)
+
+
+@bp.route("/entrar", methods=["GET", "POST"])
+def entrar():
+    if current_user.is_authenticated:
+        return redirect(url_for("principal.inicio"))
+
+    form = FormEntrar()
+    if form.validate_on_submit():
+        usuario = Usuario.por_email(form.email.data)
+        if usuario and usuario.senha_confere(form.senha.data):
+            login_user(usuario, remember=form.lembrar.data)
+            log.info("login: usuario=%s", usuario.id)
+            return redirect(destino_seguro(request.args.get("next")))
+        log.warning("login falhou: email=%s", form.email.data)
+        flash("E-mail ou senha incorretos.", "danger")
+    return render_template("contas/entrar.html", form=form)
+
+
+@bp.post("/sair")
+@login_required
+def sair():
+    log.info("logout: usuario=%s", current_user.id)
+    logout_user()
+    flash("Você saiu da sua conta.", "info")
+    return redirect(url_for("principal.inicio"))
+
+
+# Só aceita caminhos deste site: "/topicos/grafos" serve; "https://outro.site", "//outro.site" e "/\outro.site" não.
+def destino_seguro(destino: str | None) -> str:
+    if destino and destino.startswith("/") and not destino.startswith("//") and "\\" not in destino:
+        return destino
+    return url_for("principal.inicio")
