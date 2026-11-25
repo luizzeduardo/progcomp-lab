@@ -7,7 +7,7 @@ from flask.cli import with_appcontext
 from sqlalchemy import select
 
 from .extensoes import db
-from .modelos import Problema, Secao, Topico
+from .modelos import Problema, Secao, Topico, Usuario
 
 DADOS = Path(__file__).parent / "dados"
 log = logging.getLogger(__name__)
@@ -25,6 +25,27 @@ def iniciar_banco():
     mensagem = f"Banco pronto: {len(topicos)} tópicos e {quantidade} problemas da equipe."
     log.info(mensagem)
     click.echo(mensagem)
+
+
+@click.command("criar-admin")
+@click.option("--nome", prompt="Nome")
+@click.option("--email", prompt="E-mail")
+@click.password_option("--senha", prompt="Senha", confirmation_prompt="Repita a senha")
+@with_appcontext
+def criar_admin(nome, email, senha):
+    """Cria uma conta de admin, ou transforma em admin a conta que já usa esse e-mail (e troca a senha dela)."""
+    if len(senha) < 8:
+        raise click.BadParameter("a senha precisa de pelo menos 8 caracteres.", param_hint="--senha")
+
+    usuario = Usuario.por_email(email) or Usuario(email=email.strip().lower())
+    usuario.nome = nome.strip()
+    usuario.definir_senha(senha)
+    usuario.admin = True
+    db.session.add(usuario)
+    db.session.commit()
+
+    log.info("admin: usuario=%s", usuario.id)
+    click.echo(f"{usuario.email} agora é admin.")
 
 
 def _ler(nome: str) -> dict:
