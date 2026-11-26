@@ -1,0 +1,16 @@
+{# Sem JavaScript, o botão Salvar envia o form; com JavaScript, o <pcuff-status> salva assim que a opção muda. #}
+{% macro form_status(acao, opcoes, atual, rotulo, id, rotulo_visivel=false) %}
+  <pcuff-status>
+    <form class="d-flex flex-wrap align-items-center gap-2" method="post" action="{{ acao }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <label class="{{ 'small text-body-secondary' if rotulo_visivel else 'visually-hidden' }}" for="{{ id }}">{{ rotulo }}</label>
+      <select class="form-select form-select-sm w-auto" id="{{ id }}" name="status" data-status="{{ atual }}">
+        {% for valor, texto in opcoes.items() %}
+          <option value="{{ valor }}" {{- ' selected' if valor == atual }}>{{ texto }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-sm btn-outline-secondary" type="submit">Salvar</button>
+      <span class="aviso small text-body-secondary" aria-live="polite"></span>
+    </form>
+  </pcuff-status>
+{% endmacro %}

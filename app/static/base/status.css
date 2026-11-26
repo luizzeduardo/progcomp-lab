@@ -1,0 +1,33 @@
+/* Cores de cada status: --status-cor é a cheia (barra e legenda); as outras, as versões suaves do Bootstrap. */
+[data-status="lendo"],
+[data-status="revisar"] {
+  --status-cor: var(--bs-info);
+  --status-texto: var(--bs-info-text-emphasis);
+  --status-fundo: var(--bs-info-bg-subtle);
+  --status-borda: var(--bs-info-border-subtle);
+}
+
+[data-status="praticando"],
+[data-status="tentando"],
+[data-status="pendente"] {
+  --status-cor: var(--bs-warning);
+  --status-texto: var(--bs-warning-text-emphasis);
+  --status-fundo: var(--bs-warning-bg-subtle);
+  --status-borda: var(--bs-warning-border-subtle);
+}
+
+[data-status="concluido"],
+[data-status="resolvido"],
+[data-status="aprovado"] {
+  --status-cor: var(--bs-success);
+  --status-texto: var(--bs-success-text-emphasis);
+  --status-fundo: var(--bs-success-bg-subtle);
+  --status-borda: var(--bs-success-border-subtle);
+}
+
+[data-status="recusado"] {
+  --status-cor: var(--bs-danger);
+  --status-texto: var(--bs-danger-text-emphasis);
+  --status-fundo: var(--bs-danger-bg-subtle);
+  --status-borda: var(--bs-danger-border-subtle);
+}

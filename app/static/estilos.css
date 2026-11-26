@@ -1,6 +1,7 @@
 @import url("vendor/bootstrap/css/bootstrap.min.css");
 @import url("base/cores.css");
 @import url("base/base.css");
+@import url("base/status.css");
 
 @import url("componentes/pcuff-icone/pcuff-icone.css");
 @import url("componentes/pcuff-logo/pcuff-logo.css");
@@ -13,6 +14,7 @@
 @import url("componentes/pcuff-cabecalho-topico/pcuff-cabecalho-topico.css");
 @import url("componentes/pcuff-sumario/pcuff-sumario.css");
 @import url("componentes/pcuff-problemas/pcuff-problemas.css");
+@import url("componentes/pcuff-status/pcuff-status.css");
 @import url("componentes/pcuff-navegacao-trilha/pcuff-navegacao-trilha.css");
 @import url("componentes/pcuff-codigo/pcuff-codigo.css");
 @import url("componentes/pcuff-grafo/pcuff-grafo.css");
