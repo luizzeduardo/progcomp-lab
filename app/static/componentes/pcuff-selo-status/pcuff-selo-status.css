@@ -1,0 +1,12 @@
+.pcuff-selo-status {
+  color: var(--status-texto, var(--bs-secondary-color));
+  background-color: var(--status-fundo, var(--bs-tertiary-bg));
+  border: 1px solid var(--status-borda, var(--bs-border-color));
+  font-weight: 600;
+}
+
+.pcuff-selo-status.canto {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
