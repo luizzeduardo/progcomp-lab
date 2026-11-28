@@ -1,0 +1,69 @@
+{% from "componentes/pcuff-resumo-status.html" import resumo_status %}
+{% from "componentes/pcuff-selo-status.html" import selo_status %}
+
+{# Seção da página inicial para quem entrou: totais, gráfico de atividade e últimas trocas. #}
+<section id="progresso" class="mb-5" aria-labelledby="titulo-progresso">
+  <h2 class="h3 mb-1" id="titulo-progresso">Seu progresso</h2>
+  <p class="text-body-secondary mb-4">O que você marcou nos tópicos e nos problemas. Só você vê esta parte.</p>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">{{ resumo_status("Tópicos", resumo.topicos, "concluido", "concluídos") }}</div>
+    <div class="col-md-6">{{ resumo_status("Problemas", resumo.problemas, "resolvido", "resolvidos") }}</div>
+  </div>
+
+  <h3 class="h5 mb-1">Atividade nos últimos 12 meses</h3>
+  <p class="text-body-secondary mb-3">
+    {{ grafico.problemas }} {{ "problema resolvido" if grafico.problemas == 1 else "problemas resolvidos" }} e
+    {{ grafico.topicos }} {{ "tópico marcado" if grafico.topicos == 1 else "tópicos marcados" }} como praticando /
+    concluído.
+  </p>
+  {% include "componentes/pcuff-atividade.html" %}
+
+  <details class="mt-3">
+    <summary>Ver os dias com atividade numa tabela</summary>
+    {% if grafico.dias_com_avancos %}
+      <table class="table table-sm w-auto mt-2 mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Dia</th>
+            <th scope="col" class="text-end">Problemas resolvidos</th>
+            <th scope="col" class="text-end">Tópicos praticando / concluído</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for dia in grafico.dias_com_avancos %}
+            <tr>
+              <td>{{ dia.rotulo }}</td>
+              <td class="text-end numeros-tabulares">{{ dia.problemas }}</td>
+              <td class="text-end numeros-tabulares">{{ dia.topicos }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-body-secondary mt-2 mb-0">Nenhum dia com atividade ainda.</p>
+    {% endif %}
+  </details>
+
+  <h3 class="h5 mt-4 mb-3">Trocas recentes</h3>
+  {% if recentes %}
+    <ul class="list-group list-group-flush">
+      {% for troca in recentes %}
+        <li class="list-group-item px-0 d-flex flex-wrap justify-content-between gap-2">
+          <span>
+            <a href="{{ url_for('principal.topico', slug=troca.topico.slug,
+              _anchor=('problema-%d' % troca.problema_id) if troca.problema_id else none) }}">{{ troca.alvo }}</a>
+            {%- if troca.problema_id %} <span class="text-body-secondary">({{ troca.topico.titulo }})</span>{% endif %}:
+            {{ troca.rotulo_de }} -> {{ selo_status(troca.para, troca.rotulo_para) }}
+          </span>
+          <span class="small text-body-secondary text-nowrap">{{ troca.momento | data_hora }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-body-secondary mb-0">
+      Você ainda não marcou nenhum status. Abra um tópico e escolha o seu status no topo da página ou em cada
+      problema de "Para praticar".
+    </p>
+  {% endif %}
+</section>

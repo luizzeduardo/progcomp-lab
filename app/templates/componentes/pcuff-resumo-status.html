@@ -1,0 +1,23 @@
+{# Número principal, barra dividida por status e legenda; o status padrão (Não comecei, Não tentei) fica no fim. #}
+{% macro resumo_status(titulo, contagens, chave_principal, plural_principal) %}
+  {% set principal = contagens | selectattr("valor", "equalto", chave_principal) | first %}
+  {% set ordem = contagens[1:] + contagens[:1] %}
+  {% set total = contagens | sum(attribute="quantidade") %}
+  <div class="pcuff-resumo-status card h-100">
+    <div class="card-body">
+      <h3 class="titulo">{{ titulo }}</h3>
+      <p class="valor">{{ principal.quantidade }} <span class="de">de {{ total }} {{ plural_principal }}</span></p>
+      <div class="barra" role="img"
+        aria-label="{% for c in ordem %}{{ c.rotulo }}: {{ c.quantidade }}{{ ', ' if not loop.last }}{% endfor %}">
+        {% for c in ordem if c.quantidade %}
+          <span data-status="{{ c.valor }}" style="flex-grow: {{ c.quantidade }}"></span>
+        {% endfor %}
+      </div>
+      <ul class="legenda" aria-hidden="true">
+        {% for c in ordem %}
+          <li><span class="ponto" data-status="{{ c.valor }}"></span>{{ c.rotulo }} <strong>{{ c.quantidade }}</strong></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endmacro %}
