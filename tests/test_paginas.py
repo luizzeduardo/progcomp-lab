@@ -1,0 +1,65 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from app.filtros import com_codigo
+
+TOPICOS = json.loads((Path(__file__).parents[1] / "app" / "dados" / "topicos.json").read_text(encoding="utf-8"))
+DISPONIVEIS = [t for secao in TOPICOS["secoes"] for t in secao["topicos"] if t.get("disponivel", True)]
+
+
+def test_home_lista_secoes_cards_e_trilha(cliente):
+    html = cliente.get("/").get_data(as_text=True)
+    assert 'id="algoritmos"' in html and 'id="estruturas"' in html
+    assert html.count('class="numero"') == len(TOPICOS["trilha"])
+    assert "Catalan Numbers" in html and "em breve" in html
+
+
+@pytest.mark.parametrize("topico", DISPONIVEIS, ids=lambda t: t["slug"])
+def test_cada_topico_abre_com_cabecalho_e_problemas(cliente, topico):
+    resposta = cliente.get(f"/topicos/{topico['slug']}")
+    html = resposta.get_data(as_text=True)
+    assert resposta.status_code == 200
+    assert f"<title>{topico['titulo']} · Guia PCUFF</title>" in html
+    assert 'id="praticar"' in html and 'id="referencias"' in html
+
+
+@pytest.mark.parametrize("caminho", ["/topicos/numeros-de-catalan", "/topicos/nao-existe", "/nada"])
+def test_em_breve_e_enderecos_inexistentes_dao_404(cliente, caminho):
+    resposta = cliente.get(caminho)
+    assert resposta.status_code == 404
+    assert "Página não encontrada" in resposta.get_data(as_text=True)
+
+
+def test_problemas_da_equipe_aparecem_com_a_plataforma(cliente):
+    html = cliente.get("/topicos/grafos").get_data(as_text=True)
+    assert "Counting Rooms</a>\n          (CSES)" in html
+    assert "em ordem de dificuldade" in html
+
+
+def test_observacao_com_crases_vira_codigo(cliente):
+    html = cliente.get("/topicos/estruturas-basicas").get_data(as_text=True)
+    assert "<code>multiset</code> com <code>upper_bound</code>" in html
+
+
+def test_filtro_de_crases_escapa_o_resto():
+    assert str(com_codigo("<b>`x<y`</b>")) == "&lt;b&gt;<code>x&lt;y</code>&lt;/b&gt;"
+
+
+def test_menu_marca_o_topico_atual(cliente):
+    html = cliente.get("/topicos/fft").get_data(as_text=True)
+    assert 'href="/topicos/fft"\n                      aria-current="page"' in html
+
+
+def test_navegacao_da_trilha_liga_os_vizinhos(cliente):
+    html = cliente.get("/topicos/busca-binaria").get_data(as_text=True)
+    assert "Anterior na trilha" in html and "/topicos/estruturas-basicas" in html
+    assert "Próximo na trilha" in html and "/topicos/dois-ponteiros" in html
+
+
+def test_metodo_nao_permitido_usa_a_pagina_de_erro_do_site(cliente):
+    resposta = cliente.get("/sair")
+    assert resposta.status_code == 405
+    assert "Ação não permitida" in resposta.get_data(as_text=True)
+    assert "POST" in resposta.headers["Allow"]
