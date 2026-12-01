@@ -77,6 +77,16 @@
       "nome": "Dynamic Range Minimum Queries",
       "url": "https://cses.fi/problemset/task/1649",
       "observacao": "cada bloco guarda o mínimo; ao alterar, recalcule o mínimo do bloco em O(√n)."
+    },
+    {
+      "nome": "Distinct Values Queries",
+      "url": "https://cses.fi/problemset/task/1734",
+      "observacao": "o código de Mo's Algorithm, com os valores comprimidos antes."
+    },
+    {
+      "nome": "Range Pairing Query",
+      "url": "https://atcoder.jp/contests/abc242/tasks/abc242_g",
+      "observacao": "dica: Mo's Algorithm; adicionar uma cor que já aparecia um número ímpar de vezes forma mais um par. Como q chega a 10⁶, leia a entrada rápido."
     }
   ],
   "dois-ponteiros": [

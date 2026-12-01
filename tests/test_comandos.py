@@ -16,9 +16,9 @@ def test_iniciar_banco_de_novo_nao_duplica_nem_apaga_sugestoes(app, criar_usuari
         db.session.commit()
 
     resultado = app.test_cli_runner().invoke(args=["iniciar-banco"])
-    assert "18 tópicos e 78 problemas da equipe" in resultado.output
+    assert "18 tópicos e 80 problemas da equipe" in resultado.output
     assert _contar(app, Topico) == 18
-    assert _contar(app, Problema) == 79
+    assert _contar(app, Problema) == 81
 
 
 def test_criar_admin_cria_e_depois_promove(app, criar_usuario):

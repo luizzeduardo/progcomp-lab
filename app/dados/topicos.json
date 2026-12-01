@@ -264,14 +264,16 @@
         {
           "slug": "decomposicao-sqrt",
           "titulo": "Sqrt Decomposition",
-          "resumo": "Blocos de tamanho √n para consultas de intervalo em O(√n).",
+          "resumo": "Blocos de tamanho √n para consultas de intervalo em O(√n) e o Mo's Algorithm para perguntas offline.",
           "icone": "bricks",
           "palavras_chave": [
             "decomposição em raiz",
             "raiz quadrada",
             "blocos",
             "algoritmo de mo",
-            "mo's algorithm"
+            "mo's algorithm",
+            "consultas offline",
+            "valores distintos"
           ]
         },
         {
