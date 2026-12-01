@@ -53,6 +53,16 @@
       "nome": "List Removals",
       "url": "https://cses.fi/problemset/task/1749",
       "observacao": "soma de quantos elementos ainda existem, descendo pela árvore."
+    },
+    {
+      "nome": "Range Queries and Copies",
+      "url": "https://cses.fi/problemset/task/1737",
+      "observacao": "o código de Persistent Segment Tree; criar uma cópia é só repetir a raiz."
+    },
+    {
+      "nome": "Range Kth Smallest",
+      "url": "https://judge.yosupo.jp/problem/range_kth_smallest",
+      "observacao": "dica: uma versão por prefixo, contando os valores comprimidos, e as versões `r` e `l` descidas juntas."
     }
   ],
   "busca-binaria": [

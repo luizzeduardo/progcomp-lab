@@ -239,7 +239,7 @@
         {
           "slug": "arvore-de-segmentos",
           "titulo": "Segment Tree",
-          "resumo": "Consultas e alterações em intervalos, para soma, mínimo e mais.",
+          "resumo": "Consultas e alterações em intervalos, para soma, mínimo e mais, e a versão persistente.",
           "icone": "diagram-2",
           "palavras_chave": [
             "árvore de segmentos",
@@ -247,7 +247,11 @@
             "segtree",
             "rmq",
             "mínimo de intervalo",
-            "lazy propagation"
+            "lazy propagation",
+            "árvore persistente",
+            "persistent segment tree",
+            "versões",
+            "k-ésimo menor"
           ]
         },
         {

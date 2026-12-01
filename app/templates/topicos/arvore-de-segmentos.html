@@ -187,12 +187,113 @@
       cp-algorithms nas referências mostra a implementação.
     </div>
   </section>
+
+  <section id="persistente">
+    <h2>Persistent Segment Tree</h2>
+    <p>
+      Alguns problemas pedem para consultar <strong>versões antigas</strong> do vetor, como "qual era a soma
+      de <code>[l, r]</code> antes da quinta alteração?". Copiar a árvore inteira a cada alteração custaria
+      O(n). A árvore <strong>persistente</strong> aproveita que uma alteração só muda os nós do caminho da
+      raiz até a folha: ela cria cópias só desses O(log n) nós, e as cópias apontam para os filhos antigos
+      que não mudaram. Cada versão fica guardada pela sua raiz, e nenhuma versão antiga muda.
+    </p>
+
+    <pcuff-grafo
+      vertices="0..3:95,20 0..1:45,80 2..3:145,80 0:20,140 1:70,140 2:120,140 3:170,140 0..3':245,20 2..3':245,80 2':220,140"
+      arestas="0..3-0..1 0..3-2..3 0..1-0 0..1-1 2..3-2 2..3-3 0..3'-0..1 0..3'-2..3' 2..3'-2' 2..3'-3"
+      destaque="0..3'-0..1 0..3'-2..3' 2..3'-2' 2..3'-3"
+      legenda="Alterar a posição 2 cria só os nós 0..3', 2..3' e 2'. A versão nova (em destaque) usa os nós 0..1 e 3 da antiga."
+    ></pcuff-grafo>
+
+    <p>
+      Como um nó pode ter mais de um pai, os filhos deixam de ser <code>2 * no</code> e
+      <code>2 * no + 1</code>: cada nó guarda os índices dos seus filhos num vetor de nós. O nó 0 é vazio
+      (soma 0) e é filho de si mesmo, então a raiz 0 representa o vetor todo zerado.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Soma de intervalo que guarda todas as versões do vetor. Posições de 0 a n - 1.
+        // Cada versão é identificada pela sua raiz; a raiz 0 é a versão em que tudo vale 0.
+        struct ArvorePersistente {
+            struct No {
+                long long soma;
+                int esq, dir; // índices dos filhos em nos
+            };
+
+            int n;
+            vector<No> nos = { {0, 0, 0} }; // o nó 0 é vazio e é filho de si mesmo
+
+            ArvorePersistente(int n) : n(n) {}
+
+            // Cria a versão com os valores de a e devolve a raiz dela.
+            int construir(const vector<long long>& a) { return construir(a, 0, n - 1); }
+
+            // Cria uma versão igual à de "raiz", mas com a[pos] = valor, e devolve a raiz nova.
+            int alterar(int raiz, int pos, long long valor) { return alterar(raiz, 0, n - 1, pos, valor); }
+
+            // a[l] + ... + a[r] na versão de "raiz".
+            long long soma(int raiz, int l, int r) { return soma(raiz, 0, n - 1, l, r); }
+
+        private:
+            int novoNo(long long soma, int esq, int dir) {
+                nos.push_back({soma, esq, dir});
+                return nos.size() - 1;
+            }
+
+            int construir(const vector<long long>& a, int ini, int fim) {
+                if (ini == fim) return novoNo(a[ini], 0, 0);
+                int meio = (ini + fim) / 2;
+                int esq = construir(a, ini, meio), dir = construir(a, meio + 1, fim);
+                return novoNo(nos[esq].soma + nos[dir].soma, esq, dir);
+            }
+
+            // Copia só os nós do caminho até pos; os outros filhos continuam os da versão antiga.
+            int alterar(int no, int ini, int fim, int pos, long long valor) {
+                if (ini == fim) return novoNo(valor, 0, 0);
+                int meio = (ini + fim) / 2;
+                int esq = nos[no].esq, dir = nos[no].dir;
+                if (pos <= meio) esq = alterar(esq, ini, meio, pos, valor);
+                else dir = alterar(dir, meio + 1, fim, pos, valor);
+                return novoNo(nos[esq].soma + nos[dir].soma, esq, dir);
+            }
+
+            long long soma(int no, int ini, int fim, int l, int r) {
+                if (r < ini || fim < l) return 0;
+                if (l <= ini && fim <= r) return nos[no].soma;
+                int meio = (ini + fim) / 2;
+                return soma(nos[no].esq, ini, meio, l, r) + soma(nos[no].dir, meio + 1, fim, l, r);
+            }
+        };
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O(n) para construir e O(log n) para alterar ou consultar qualquer
+      versão. Cada alteração cria cerca de log n nós novos, então a memória é O(n + q log n). Guarde as
+      raízes num <code>vector&lt;int&gt;</code>: para copiar uma versão inteira, basta repetir a raiz dela,
+      em O(1).
+    </p>
+    <p>
+      <strong>K-ésimo menor de um intervalo:</strong> comprima os valores e monte a árvore sobre os valores,
+      não sobre as posições. A versão i conta quantas vezes cada valor aparece em <code>a[0..i-1]</code>: é
+      a versão i - 1 com 1 a mais na posição do valor <code>a[i - 1]</code>. Assim, a diferença entre as
+      versões <code>r + 1</code> e <code>l</code> conta os valores de <code>a[l..r]</code>. Para achar o
+      k-ésimo menor, desça as duas árvores juntas: se a diferença das somas dos filhos da esquerda é pelo
+      menos k, vá para a esquerda; senão, tire essa diferença de k e vá para a direita. Cada pergunta custa
+      O(log n).
+    </p>
+  </section>
 {% endblock %}
 
 {% block referencias %}
   <ul>
     <li>
       <a href="https://cp-algorithms.com/data_structures/segment_tree.html" target="_blank" rel="noopener">Segment Tree</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://cp-algorithms.com/data_structures/segment_tree.html#preserving-the-history-of-its-values-persistent-segment-tree" target="_blank" rel="noopener">Persistent Segment Tree</a>
       - cp-algorithms
     </li>
     <li>
