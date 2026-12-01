@@ -22,7 +22,7 @@ class FormCadastro(Formulario):
 
 
 class FormEntrar(Formulario):
-    email = EmailField("E-mail", filters=[aparar], validators=[DataRequired(), Email()])
+    email = EmailField("E-mail", filters=[aparar], validators=[DataRequired(), Email(), Length(max=120)])
     senha = PasswordField("Senha", validators=[DataRequired()])
     lembrar = BooleanField("Continuar conectado")
     enviar = SubmitField("Entrar")

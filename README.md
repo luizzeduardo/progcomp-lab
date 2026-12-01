@@ -27,7 +27,7 @@ app/                    a aplicação (pacote Python)
   comandos.py           flask iniciar-banco e flask criar-admin
   modelos/              um arquivo por model
   formularios/          forms do Flask-WTF
-  servicos/             trocar status (e registrar a troca) e montar o gráfico de atividade
+  servicos/             trocar status (e registrar a troca), montar o gráfico de atividade e limitar as tentativas de login
   rotas/                um blueprint por área: principal, contas, progresso, problemas, admin
   dados/                conteúdo inicial: topicos.json (seções, tópicos, trilha) e problemas.json
   templates/
@@ -66,6 +66,7 @@ Os componentes que mostram dados do banco são templates Jinja (`templates/compo
 | `Problema` | os problemas de "Para praticar": os da equipe e os sugeridos (pendente, aprovado ou recusado) |
 | `StatusTopico`, `StatusProblema` | o status atual de cada pessoa em cada tópico e em cada problema |
 | `MudancaStatus` | cada troca de status, com data e hora; o gráfico de atividade conta as que são avanço: problema resolvido e tópico marcado como praticando ou concluído |
+| `TentativaLogin` | cada senha errada, com o e-mail e a hora: 5 em 15 minutos bloqueiam o login daquele e-mail; entrar com a senha certa apaga as falhas do e-mail |
 
 ### Rotas
 
@@ -93,7 +94,7 @@ Fica em `logs/guia-pcuff.log` (até 1 MB, mais 3 arquivos antigos) e também sai
 
 - `DEBUG`: cada requisição (método, caminho, status, tempo e usuário) e os erros de formulário.
 - `INFO`: cadastro, login, logout, troca de status, sugestão, aprovação, recusa e carga do banco.
-- `WARNING`: login que falhou e acesso negado.
+- `WARNING`: login que falhou, login bloqueado e acesso negado.
 - `ERROR`: exceções, com o traceback.
 
 ```
@@ -111,6 +112,7 @@ Fica em `logs/guia-pcuff.log` (até 1 MB, mais 3 arquivos antigos) e também sai
 
 **Com conta** (Entrar -> Crie uma)
 
+- Depois de 5 senhas erradas em 15 minutos, o login daquele e-mail fica bloqueado por até 15 minutos. A tela diz quanto falta.
 - No topo de cada tópico, escolha o seu status: Não comecei, Lendo, Praticando ou Concluído. Em "Para praticar", escolha o status de cada problema: Não tentei, Tentando, Resolvido ou Revisar. O status é salvo na hora.
 - Na página inicial, os cards e a trilha mostram o seu status em cada tópico.
 - Na página inicial, logo depois de "Sobre o projeto", fica **Seu progresso** (o item Meu progresso, no menu com o seu nome, leva até lá): os totais por status, o gráfico de atividade dos últimos 12 meses e as últimas trocas. Cada quadrado do gráfico é um dia: passe o mouse (ou, com o foco no gráfico, use as setas) para ver quantos problemas você resolveu e quantos tópicos marcou como praticando ou concluído. Só você vê esta parte.

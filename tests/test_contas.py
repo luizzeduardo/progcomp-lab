@@ -1,8 +1,11 @@
+from datetime import timedelta
+
 import pytest
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.extensoes import db
-from app.modelos import Usuario
+from app.modelos import TentativaLogin, Usuario
+from app.tempo import agora_utc
 
 
 def test_cadastro_cria_a_conta_e_ja_entra(app, cliente):
@@ -70,3 +73,47 @@ def test_cookies_de_login_so_por_https_quando_configurado(app, cliente, criar_us
     cookies = resposta.headers.getlist("Set-Cookie")
     assert any(c.startswith("session=") and "Secure" in c for c in cookies)
     assert any(c.startswith("remember_token=") and "Secure" in c for c in cookies)
+
+
+def test_login_bloqueado_depois_de_cinco_senhas_erradas(app, cliente, criar_usuario, entrar):
+    criar_usuario()
+    for _ in range(5):
+        assert "E-mail ou senha incorretos." in entrar(senha="errada123").get_data(as_text=True)
+
+    resposta = entrar()
+    assert resposta.status_code == 429
+    assert "Tente de novo em 15 minutos." in resposta.get_data(as_text=True)
+    assert cliente.get("/problemas/sugerir").status_code == 302
+    assert "login bloqueado: email=ana@exemplo.com" in app.config["LOG_ARQUIVO"].read_text(encoding="utf-8")
+
+
+def test_bloqueio_vale_so_para_o_email_e_tambem_sem_conta(cliente, criar_usuario, entrar):
+    criar_usuario()
+    for _ in range(5):
+        entrar(email="ninguem@exemplo.com", senha="errada123")
+    assert entrar(email="NINGUEM@exemplo.com", senha="errada123").status_code == 429
+    assert entrar().status_code == 302
+
+
+def test_login_certo_zera_as_falhas(cliente, criar_usuario, entrar):
+    criar_usuario()
+    for _ in range(4):
+        entrar(senha="errada123")
+    assert entrar().status_code == 302
+    cliente.post("/sair")
+    for _ in range(4):
+        entrar(senha="errada123")
+    assert entrar().status_code == 302
+
+
+def test_bloqueio_acaba_quando_a_janela_passa(app, criar_usuario, entrar):
+    criar_usuario()
+    with app.app_context():
+        antigo = agora_utc() - timedelta(minutes=16)
+        db.session.add_all(TentativaLogin(email="ana@exemplo.com", momento=antigo) for _ in range(5))
+        db.session.commit()
+
+    entrar(email="outra@exemplo.com", senha="errada123")
+    assert entrar().status_code == 302
+    with app.app_context():
+        assert db.session.scalar(select(func.count()).select_from(TentativaLogin)) == 1

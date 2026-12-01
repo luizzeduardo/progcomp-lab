@@ -6,6 +6,7 @@ from flask_login import current_user, login_required, login_user, logout_user
 from ..extensoes import db
 from ..formularios import FormCadastro, FormEntrar
 from ..modelos import Usuario
+from ..servicos.limite_login import limpar_falhas, minutos_de_bloqueio, registrar_falha
 
 bp = Blueprint("contas", __name__)
 log = logging.getLogger(__name__)
@@ -36,12 +37,21 @@ def entrar():
 
     form = FormEntrar()
     if form.validate_on_submit():
-        usuario = Usuario.por_email(form.email.data)
+        email = form.email.data.lower()
+        if minutos := minutos_de_bloqueio(email):
+            log.warning("login bloqueado: email=%s", email)
+            espera = "1 minuto" if minutos == 1 else f"{minutos} minutos"
+            flash(f"Muitas senhas erradas para este e-mail. Tente de novo em {espera}.", "danger")
+            return render_template("contas/entrar.html", form=form), 429
+
+        usuario = Usuario.por_email(email)
         if usuario and usuario.senha_confere(form.senha.data):
+            limpar_falhas(email)
             login_user(usuario, remember=form.lembrar.data)
             log.info("login: usuario=%s", usuario.id)
             return redirect(destino_seguro(request.args.get("next")))
-        log.warning("login falhou: email=%s", form.email.data)
+        registrar_falha(email)
+        log.warning("login falhou: email=%s", email)
         flash("E-mail ou senha incorretos.", "danger")
     return render_template("contas/entrar.html", form=form)
 
