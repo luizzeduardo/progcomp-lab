@@ -154,7 +154,7 @@
         {
           "slug": "geometria",
           "titulo": "Geometria",
-          "resumo": "Cross Product, polígonos, Pick's Theorem, Convex Hull e Closest Pair.",
+          "resumo": "Cross Product, polígonos, Pick's Theorem, Convex Hull, Closest Pair e Voronoi.",
           "icone": "pentagon",
           "palavras_chave": [
             "produto vetorial",
@@ -174,7 +174,12 @@
             "par mais próximo",
             "linha de varredura",
             "sweep line",
-            "distância de Manhattan"
+            "distância de Manhattan",
+            "diagrama de Voronoi",
+            "mediatriz",
+            "maior círculo vazio",
+            "Delaunay",
+            "triangulação de Delaunay"
           ]
         },
         {

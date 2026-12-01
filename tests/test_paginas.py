@@ -36,6 +36,7 @@ def test_problemas_da_equipe_aparecem_com_a_plataforma(cliente):
     html = cliente.get("/topicos/grafos").get_data(as_text=True)
     assert "Counting Rooms</a>\n          (CSES)" in html
     assert "em ordem de dificuldade" in html
+    assert "Empire Strikes Back</a>\n          (Timus)" in cliente.get("/topicos/geometria").get_data(as_text=True)
 
 
 def test_observacao_com_crases_vira_codigo(cliente):

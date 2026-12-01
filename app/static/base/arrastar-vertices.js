@@ -1,13 +1,14 @@
-// Deixa arrastar os vértices de um <pcuff-grafo> com o mouse ou o dedo; as arestas acompanham.
+// Deixa arrastar com o mouse ou o dedo os vértices de um <pcuff-grafo> ou os pontos de um <pcuff-voronoi>.
+// O componente redesenha o resto em moverVertice(nome, x, y).
 class ArrastarVertices {
-  #grafo;
+  #componente;
   #svg;
   #raio;
   #arrastado = null; // { nome, ponteiro }
 
-  constructor(grafo, raio) {
-    this.#grafo = grafo;
-    this.#svg = grafo.querySelector("svg");
+  constructor(componente, raio) {
+    this.#componente = componente;
+    this.#svg = componente.querySelector("svg");
     this.#raio = raio;
   }
 
@@ -29,7 +30,7 @@ class ArrastarVertices {
   #mover(evento) {
     if (evento.pointerId !== this.#arrastado?.ponteiro) return;
     const { x, y } = this.#pontoNoDesenho(evento);
-    this.#grafo.moverVertice(this.#arrastado.nome, x, y);
+    this.#componente.moverVertice(this.#arrastado.nome, x, y);
   }
 
   #soltar() {

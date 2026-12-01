@@ -42,7 +42,7 @@ app/                    a aplicação (pacote Python)
     componentes/        pedaços reutilizados: menu, cards, trilha, lista de problemas, seu progresso...
   static/
     estilos.css         junta o Bootstrap e o CSS de cada componente
-    base/               cores da marca e dos status, estilos gerais, template html`` do JS
+    base/               cores da marca e dos status, estilos gerais, template html`` do JS e o arraste de pontos das figuras
     componentes/        uma pasta por componente, com o CSS e, quando tem comportamento, o JS
     servicos/           tema claro/escuro e rolagem até a âncora da URL
     dados/icones.js     ícones (Bootstrap Icons)
@@ -54,7 +54,7 @@ requirements.txt        dependências
 
 `instance/` (o banco SQLite) e `logs/` são criados na primeira execução e ficam fora do git.
 
-Os componentes que mostram dados do banco são templates Jinja (`templates/componentes/`). Os que têm comportamento no navegador são Web Components em JS (`static/componentes/`): `<pcuff-codigo>` (botão Copiar), `<pcuff-grafo>` (figura com BFS animada e vértices que se arrastam), `<pcuff-sumario>`, `<pcuff-busca-topicos>`, `<pcuff-status>` (salva o status sem recarregar) e `<pcuff-atividade>` (balão com os avanços de cada dia).
+Os componentes que mostram dados do banco são templates Jinja (`templates/componentes/`). Os que têm comportamento no navegador são Web Components em JS (`static/componentes/`): `<pcuff-codigo>` (botão Copiar), `<pcuff-grafo>` (figura com BFS animada e vértices que se arrastam), `<pcuff-voronoi>` (diagrama de Voronoi que se refaz enquanto os pontos são arrastados), `<pcuff-sumario>`, `<pcuff-busca-topicos>`, `<pcuff-status>` (salva o status sem recarregar) e `<pcuff-atividade>` (balão com os avanços de cada dia).
 
 ### Models
 

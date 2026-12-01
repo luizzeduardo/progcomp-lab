@@ -205,6 +205,16 @@
       "nome": "Intersection Points",
       "url": "https://cses.fi/problemset/task/1740",
       "observacao": "dica: sweep line com uma Fenwick Tree contando os segmentos horizontais ativos em cada altura."
+    },
+    {
+      "nome": "Good Manners",
+      "url": "https://acm.timus.ru/problem.aspx?space=1&num=1504",
+      "observacao": "dica: a célula de um pedaço chega na borda da mesa quando algum vértice dela fica fora do círculo; escolha o mais pesado entre esses."
+    },
+    {
+      "nome": "Empire Strikes Back",
+      "url": "https://acm.timus.ru/problem.aspx?space=1&num=1520",
+      "observacao": "dica: o lugar mais longe das fábricas é um vértice de Voronoi dentro do círculo, um ponto em que uma célula cruza a borda ou o ponto da borda mais longe do dono da célula."
     }
   ],
   "grafos": [

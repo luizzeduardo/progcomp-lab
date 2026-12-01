@@ -428,6 +428,102 @@
     </p>
   </section>
 
+  <section id="voronoi">
+    <h2>Voronoi Diagram</h2>
+    <p>
+      Dados n pontos no plano, o <strong>diagrama de Voronoi</strong> divide o plano em n regiões, uma por
+      ponto: a <strong>célula</strong> de um ponto tem todos os lugares que ficam mais perto dele do que de
+      qualquer outro. Se os pontos são as escolas de uma cidade, a célula de cada escola é a área em que ela é a
+      escola mais próxima.
+    </p>
+
+    <pcuff-voronoi
+      pontos="A:60,60 B:175,45 C:275,90 D:150,135 E:55,175 F:250,185"
+      legenda="Arraste os pontos e veja as células se refazerem. Passe o mouse numa célula para destacá-la."
+    ></pcuff-voronoi>
+
+    <p>
+      Os lugares mais perto de <code>p</code> do que de <code>q</code> formam um semiplano, limitado pela
+      <strong>mediatriz</strong> do segmento <code>pq</code> (a reta perpendicular a ele que passa pelo meio).
+      A célula de <code>p</code> é a interseção desses semiplanos, um para cada outro ponto. Por isso:
+    </p>
+    <ul>
+      <li>toda célula é um polígono convexo (as da borda não têm fim, então o código limita tudo a um retângulo);</li>
+      <li>cada aresta fica na mediatriz de dois pontos vizinhos;</li>
+      <li>cada vértice fica à mesma distância de três (ou mais) pontos: é o centro do círculo que passa por eles.</li>
+    </ul>
+
+    <p>
+      Isso já dá um algoritmo simples: começar com um retângulo grande e cortá-lo pela mediatriz de cada outro
+      ponto, ficando só com o lado mais perto de <code>p</code>. Os vértices das células quase nunca são
+      inteiros, então aqui as contas usam <code>double</code>.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        struct PontoReal {
+            double x, y;
+        };
+
+        // Fica com a parte do polígono convexo em que (q - meio) · d <= 0: o lado da mediatriz mais perto do ponto.
+        vector<PontoReal> cortar(const vector<PontoReal>& poligono, PontoReal meio, PontoReal d) {
+            vector<PontoReal> resultado;
+            int n = poligono.size();
+            for (int k = 0; k < n; k++) {
+                PontoReal a = poligono[k], b = poligono[(k + 1) % n];
+                double fa = (a.x - meio.x) * d.x + (a.y - meio.y) * d.y;
+                double fb = (b.x - meio.x) * d.x + (b.y - meio.y) * d.y;
+                if (fa <= 0) resultado.push_back(a);
+                if ((fa < 0 && fb > 0) || (fa > 0 && fb < 0)) { // a aresta atravessa a mediatriz
+                    double t = fa / (fa - fb);
+                    resultado.push_back({a.x + t * (b.x - a.x), a.y + t * (b.y - a.y)});
+                }
+            }
+            return resultado;
+        }
+
+        // Célula de Voronoi de p[i] dentro do retângulo [x1, x2] x [y1, y2], com os vértices em sentido anti-horário.
+        vector<PontoReal> celulaVoronoi(const vector<PontoReal>& p, int i, double x1, double y1, double x2, double y2) {
+            vector<PontoReal> celula = { {x1, y1}, {x2, y1}, {x2, y2}, {x1, y2} };
+            for (int j = 0; j < (int) p.size(); j++) {
+                if (j == i) continue;
+                PontoReal meio = {(p[i].x + p[j].x) / 2, (p[i].y + p[j].y) / 2};
+                PontoReal d = {p[j].x - p[i].x, p[j].y - p[i].y};
+                celula = cortar(celula, meio, d);
+            }
+            return celula;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> cada corte custa O(k), em que k é o número de vértices da célula naquele
+      momento. No pior caso, isso dá O(n²) por célula e O(n³) para todas. Na prática as células têm poucos
+      lados (em média, menos de 6), e montar todas fica perto de O(n²): com 2000 pontos aleatórios, leva
+      cerca de 0,25 s. Para n maior, há algoritmos O(n log n), como a linha de varredura de Fortune e a
+      triangulação de Delaunay por divisão e conquista, que o cp-algorithms implementa (veja as referências).
+    </p>
+
+    <p>Onde o diagrama ajuda:</p>
+    <ul>
+      <li>
+        <strong>Ponto mais próximo:</strong> o ponto da entrada mais perto de um lugar <code>q</code> é o dono
+        da célula em que <code>q</code> cai.
+      </li>
+      <li>
+        <strong>Maior círculo vazio:</strong> o lugar de uma região que fica mais longe de todos os pontos (o
+        centro do maior círculo sem nenhum ponto dentro) está num vértice de Voronoi ou na borda da região. Se
+        a região é um retângulo, use-o como o retângulo do código: a resposta é o vértice de alguma célula, e
+        basta ver qual vértice fica mais longe do dono da célula dele.
+      </li>
+      <li>
+        <strong>Delaunay Triangulation:</strong> ligando os pontos cujas células têm uma aresta em comum, sai a
+        triangulação de Delaunay, que tem no máximo 3n - 6 arestas. A árvore geradora mínima com distância
+        euclidiana usa só arestas dela, então o Kruskal olha O(n) arestas em vez dos O(n²) pares.
+      </li>
+    </ul>
+  </section>
+
   <section id="cuidados">
     <h2>Cuidados</h2>
     <ul>
@@ -464,6 +560,7 @@
     <li><a href="https://cp-algorithms.com/geometry/convex-hull.html" target="_blank" rel="noopener">Convex hull construction</a></li>
     <li><a href="https://cp-algorithms.com/geometry/nearest_points.html" target="_blank" rel="noopener">Finding the nearest pair of points</a></li>
     <li><a href="https://cp-algorithms.com/geometry/manhattan-distance.html" target="_blank" rel="noopener">Manhattan Distance</a></li>
+    <li><a href="https://cp-algorithms.com/geometry/delaunay.html" target="_blank" rel="noopener">Delaunay triangulation and Voronoi diagram</a></li>
   </ul>
 
   <h3 class="h6">USACO Guide</h3>

@@ -2,7 +2,7 @@
 // Cada vértice é "nome:x,y"; cada aresta é "origem-destino".
 // Com bfs="1", anima uma busca em largura a partir do vértice 1 (ver animacao-bfs.js).
 // Com destaque="1-2 2-4", essas arestas aparecem destacadas.
-// Os vértices podem ser arrastados (ver arrastar-vertices.js), menos com o atributo fixo.
+// Os vértices podem ser arrastados (ver base/arrastar-vertices.js), menos com o atributo fixo.
 class PcuffGrafo extends HTMLElement {
   static RAIO = 18;
   static MARGEM = PcuffGrafo.RAIO + 4;

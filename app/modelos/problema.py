@@ -23,6 +23,7 @@ PLATAFORMAS = {
     "spoj.com": "SPOJ",
     "leetcode.com": "LeetCode",
     "olimpiada.ic.unicamp.br": "OBI",
+    "acm.timus.ru": "Timus",
 }
 
 
