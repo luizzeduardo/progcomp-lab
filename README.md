@@ -29,7 +29,7 @@ app/                    a aplicação (pacote Python)
   formularios/          forms do Flask-WTF
   servicos/             trocar status (e registrar a troca), montar o gráfico de atividade e limitar as tentativas de login
   rotas/                um blueprint por área: principal, contas, progresso, problemas, admin
-  dados/                conteúdo inicial: topicos.json (seções, tópicos, trilha) e problemas.json
+  dados/                conteúdo inicial: topicos.json (seções, tópicos, subtópicos, trilha) e problemas.json
   templates/
     base.html           layout de todas as páginas (menu, mensagens, scripts)
     inicio.html         página inicial
@@ -63,6 +63,7 @@ Os componentes que mostram dados do banco são templates Jinja (`templates/compo
 | `Usuario` | nome, e-mail, senha (só o hash) e se é admin |
 | `Secao` | as três áreas do menu |
 | `Topico` | título, resumo, ícone, palavras-chave da busca, seção e posição na trilha |
+| `Subtopico` | as partes de um tópico que a busca acha (Kadane, Knapsack...), com a âncora da seção na página |
 | `Problema` | os problemas de "Para praticar": os da equipe e os sugeridos (pendente, aprovado ou recusado) |
 | `StatusTopico`, `StatusProblema` | o status atual de cada pessoa em cada tópico e em cada problema |
 | `MudancaStatus` | cada troca de status, com data e hora; o gráfico de atividade conta as que são avanço: problema resolvido e tópico marcado como praticando ou concluído |
@@ -105,7 +106,7 @@ Fica em `logs/guia-pcuff.log` (até 1 MB, mais 3 arquivos antigos) e também sai
 
 **Sem conta**
 
-- Use o menu (uma lista por área) ou os cards da página inicial. A busca filtra os tópicos enquanto você digita, com ou sem acento, em português ou inglês.
+- Use o menu (uma lista por área) ou os cards da página inicial. A busca filtra os tópicos enquanto você digita, com ou sem acento, em português ou inglês. Ela também acha as partes de cada tópico: buscando "kadane", o card de Dynamic Programming mostra um link direto para a seção de Kadane.
 - A trilha sugere uma ordem de estudo. No fim de cada tópico há links para a etapa anterior e a próxima.
 - Em cada tópico: o sumário acompanha a rolagem, os códigos têm o botão Copiar e, nas figuras de grafo, dá para arrastar os vértices.
 - O botão com a lua (ou o sol) troca entre o tema claro e o escuro.
@@ -138,7 +139,7 @@ flask run --debug
 
 Para os testes: `pip install pytest` e depois `pytest`.
 
-Para adicionar um tópico, coloque-o em `app/dados/topicos.json`, crie `app/templates/topicos/<slug>.html` estendendo `topico.html` e rode `flask iniciar-banco` de novo. O comando atualiza o conteúdo sem mexer em contas, status ou sugestões. Os problemas da equipe ficam em `app/dados/problemas.json`.
+Para adicionar um tópico, coloque-o em `app/dados/topicos.json` (com os subtópicos: âncora e título de cada seção que a busca deve achar), crie `app/templates/topicos/<slug>.html` estendendo `topico.html` e rode `flask iniciar-banco` de novo. O comando atualiza o conteúdo sem mexer em contas, status ou sugestões. Os problemas da equipe ficam em `app/dados/problemas.json`.
 
 ## Deploy no PythonAnywhere
 

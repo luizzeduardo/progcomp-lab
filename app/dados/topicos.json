@@ -16,6 +16,33 @@
             "upper_bound",
             "busca na resposta",
             "bissecção"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "vetor-ordenado",
+              "titulo": "Binary Search num vetor ordenado",
+              "palavras_chave": [
+                "busca binária"
+              ]
+            },
+            {
+              "ancora": "stl",
+              "titulo": "Pronto no C++: lower_bound e upper_bound"
+            },
+            {
+              "ancora": "na-resposta",
+              "titulo": "Binary Search na resposta",
+              "palavras_chave": [
+                "busca na resposta"
+              ]
+            },
+            {
+              "ancora": "reais",
+              "titulo": "Binary Search em números reais",
+              "palavras_chave": [
+                "bissecção"
+              ]
+            }
           ]
         },
         {
@@ -28,6 +55,38 @@
             "janela deslizante",
             "mínimo da janela",
             "deque"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "soma-de-dois",
+              "titulo": "Two Pointers nas pontas: soma de dois",
+              "palavras_chave": [
+                "dois ponteiros",
+                "two sum"
+              ]
+            },
+            {
+              "ancora": "janela-variavel",
+              "titulo": "Sliding Window de tamanho variável",
+              "palavras_chave": [
+                "janela deslizante"
+              ]
+            },
+            {
+              "ancora": "janela-fixa",
+              "titulo": "Sliding Window de tamanho fixo",
+              "palavras_chave": [
+                "janela deslizante"
+              ]
+            },
+            {
+              "ancora": "minimo-da-janela",
+              "titulo": "Sliding Window Minimum",
+              "palavras_chave": [
+                "mínimo da janela",
+                "deque"
+              ]
+            }
           ]
         },
         {
@@ -42,6 +101,33 @@
             "activity selection",
             "scheduling",
             "mediana"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "activity-selection",
+              "titulo": "Activity Selection",
+              "palavras_chave": [
+                "seleção de atividades"
+              ]
+            },
+            {
+              "ancora": "exchange-argument",
+              "titulo": "Exchange Argument: por que funciona",
+              "palavras_chave": [
+                "argumento de troca"
+              ]
+            },
+            {
+              "ancora": "scheduling",
+              "titulo": "Scheduling: tarefas e prazos",
+              "palavras_chave": [
+                "escalonamento"
+              ]
+            },
+            {
+              "ancora": "mediana",
+              "titulo": "Mediana: igualar com custo mínimo"
+            }
           ]
         },
         {
@@ -55,6 +141,46 @@
             "bipartido",
             "caminho mínimo",
             "componentes conexas"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "representacao",
+              "titulo": "Como guardar um grafo na memória",
+              "palavras_chave": [
+                "lista de adjacência",
+                "matriz de adjacência"
+              ]
+            },
+            {
+              "ancora": "dfs",
+              "titulo": "DFS (busca em profundidade)",
+              "palavras_chave": [
+                "depth-first search",
+                "componentes conexas"
+              ]
+            },
+            {
+              "ancora": "bipartido",
+              "titulo": "Bipartite Graphs",
+              "palavras_chave": [
+                "bipartido"
+              ]
+            },
+            {
+              "ancora": "bfs",
+              "titulo": "BFS (busca em largura)",
+              "palavras_chave": [
+                "breadth-first search"
+              ]
+            },
+            {
+              "ancora": "dijkstra",
+              "titulo": "Dijkstra: caminho mínimo com pesos"
+            },
+            {
+              "ancora": "floyd-warshall",
+              "titulo": "Floyd-Warshall: todos os pares"
+            }
           ]
         },
         {
@@ -74,6 +200,49 @@
             "moedas",
             "fibonacci",
             "caminhos em grade"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "memoizacao",
+              "titulo": "Memoization e Tabulation",
+              "palavras_chave": [
+                "memoização",
+                "tabulação"
+              ]
+            },
+            {
+              "ancora": "kadane",
+              "titulo": "Kadane: maior soma de subarray",
+              "palavras_chave": [
+                "soma máxima"
+              ]
+            },
+            {
+              "ancora": "contando",
+              "titulo": "Contando maneiras",
+              "palavras_chave": [
+                "moedas",
+                "fibonacci"
+              ]
+            },
+            {
+              "ancora": "mochila",
+              "titulo": "Knapsack",
+              "palavras_chave": [
+                "mochila"
+              ]
+            },
+            {
+              "ancora": "grade",
+              "titulo": "Grid Paths",
+              "palavras_chave": [
+                "caminhos em grade"
+              ]
+            },
+            {
+              "ancora": "lis",
+              "titulo": "LIS (maior subsequência crescente)"
+            }
           ]
         },
         {
@@ -87,6 +256,36 @@
             "busca de padrão",
             "pattern matching",
             "texto"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "conceitos",
+              "titulo": "Pattern Matching",
+              "palavras_chave": [
+                "busca de padrão"
+              ]
+            },
+            {
+              "ancora": "trie",
+              "titulo": "Trie (árvore de prefixos)",
+              "palavras_chave": [
+                "prefix tree"
+              ]
+            },
+            {
+              "ancora": "kmp",
+              "titulo": "KMP e Prefix Function",
+              "palavras_chave": [
+                "função prefixo"
+              ]
+            },
+            {
+              "ancora": "aho-corasick",
+              "titulo": "Aho-Corasick",
+              "palavras_chave": [
+                "vários padrões"
+              ]
+            }
           ]
         }
       ]
@@ -117,6 +316,68 @@
             "teorema chinês do resto",
             "tcr",
             "crt"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "aritmetica-modular",
+              "titulo": "Modular Arithmetic",
+              "palavras_chave": [
+                "aritmética modular"
+              ]
+            },
+            {
+              "ancora": "exponenciacao",
+              "titulo": "Binary Exponentiation",
+              "palavras_chave": [
+                "exponenciação rápida"
+              ]
+            },
+            {
+              "ancora": "primos",
+              "titulo": "Sieve of Eratosthenes",
+              "palavras_chave": [
+                "crivo",
+                "eratóstenes",
+                "primos"
+              ]
+            },
+            {
+              "ancora": "mdc",
+              "titulo": "GCD e LCM (MDC e MMC)",
+              "palavras_chave": [
+                "euclides"
+              ]
+            },
+            {
+              "ancora": "euclides-estendido",
+              "titulo": "Extended Euclidean Algorithm",
+              "palavras_chave": [
+                "euclides estendido"
+              ]
+            },
+            {
+              "ancora": "equacoes-diofantinas",
+              "titulo": "Linear Diophantine Equations",
+              "palavras_chave": [
+                "diofantina"
+              ]
+            },
+            {
+              "ancora": "inverso-modular",
+              "titulo": "Modular Inverse",
+              "palavras_chave": [
+                "inverso modular"
+              ]
+            },
+            {
+              "ancora": "teorema-chines-do-resto",
+              "titulo": "Chinese Remainder Theorem",
+              "palavras_chave": [
+                "teorema chinês do resto",
+                "tcr",
+                "crt"
+              ]
+            }
           ]
         },
         {
@@ -135,6 +396,45 @@
             "detecção de ciclo",
             "fatorar",
             "primo"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "fermat",
+              "titulo": "Fermat's Little Theorem",
+              "palavras_chave": [
+                "pequeno teorema de fermat"
+              ]
+            },
+            {
+              "ancora": "teste-de-fermat",
+              "titulo": "Fermat Primality Test",
+              "palavras_chave": [
+                "teste de fermat",
+                "carmichael"
+              ]
+            },
+            {
+              "ancora": "miller-rabin",
+              "titulo": "Miller-Rabin",
+              "palavras_chave": [
+                "teste de primalidade"
+              ]
+            },
+            {
+              "ancora": "floyd",
+              "titulo": "Floyd's Cycle-Finding",
+              "palavras_chave": [
+                "lebre e tartaruga",
+                "detecção de ciclo"
+              ]
+            },
+            {
+              "ancora": "pollard-rho",
+              "titulo": "Pollard's Rho",
+              "palavras_chave": [
+                "fatorar"
+              ]
+            }
           ]
         },
         {
@@ -149,6 +449,29 @@
             "convolução",
             "convolution",
             "ntt"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "point-value",
+              "titulo": "Point-Value Representation",
+              "palavras_chave": [
+                "representação por pontos"
+              ]
+            },
+            {
+              "ancora": "roots-of-unity",
+              "titulo": "Divide and Conquer com Roots of Unity",
+              "palavras_chave": [
+                "raízes da unidade"
+              ]
+            },
+            {
+              "ancora": "precisao",
+              "titulo": "Precisão e NTT",
+              "palavras_chave": [
+                "number theoretic transform"
+              ]
+            }
           ]
         },
         {
@@ -180,6 +503,83 @@
             "maior círculo vazio",
             "Delaunay",
             "triangulação de Delaunay"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "pontos",
+              "titulo": "Pontos e vetores"
+            },
+            {
+              "ancora": "produto-vetorial",
+              "titulo": "Cross Product e orientação",
+              "palavras_chave": [
+                "produto vetorial"
+              ]
+            },
+            {
+              "ancora": "produto-escalar",
+              "titulo": "Dot Product e distâncias",
+              "palavras_chave": [
+                "produto escalar"
+              ]
+            },
+            {
+              "ancora": "intersecao",
+              "titulo": "Segment Intersection",
+              "palavras_chave": [
+                "interseção de segmentos"
+              ]
+            },
+            {
+              "ancora": "area",
+              "titulo": "Shoelace Formula: área de polígono",
+              "palavras_chave": [
+                "cadarço"
+              ]
+            },
+            {
+              "ancora": "ponto-no-poligono",
+              "titulo": "Point in Polygon",
+              "palavras_chave": [
+                "ponto no polígono",
+                "ray casting"
+              ]
+            },
+            {
+              "ancora": "pick",
+              "titulo": "Pick's Theorem: pontos inteiros"
+            },
+            {
+              "ancora": "fecho-convexo",
+              "titulo": "Convex Hull",
+              "palavras_chave": [
+                "fecho convexo"
+              ]
+            },
+            {
+              "ancora": "par-mais-proximo",
+              "titulo": "Closest Pair of Points: sweep line",
+              "palavras_chave": [
+                "par mais próximo",
+                "linha de varredura"
+              ]
+            },
+            {
+              "ancora": "manhattan",
+              "titulo": "Manhattan Distance",
+              "palavras_chave": [
+                "distância de Manhattan"
+              ]
+            },
+            {
+              "ancora": "voronoi",
+              "titulo": "Voronoi Diagram",
+              "palavras_chave": [
+                "diagrama de Voronoi",
+                "Delaunay",
+                "maior círculo vazio"
+              ]
+            }
           ]
         },
         {
@@ -221,6 +621,44 @@
             "pilha monotônica",
             "monotonic stack",
             "somas de prefixo"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "pilha-fila",
+              "titulo": "Stack, Queue e Deque",
+              "palavras_chave": [
+                "pilha",
+                "fila"
+              ]
+            },
+            {
+              "ancora": "pilha-monotonica",
+              "titulo": "Monotonic Stack",
+              "palavras_chave": [
+                "pilha monotônica"
+              ]
+            },
+            {
+              "ancora": "heap",
+              "titulo": "Priority Queue (heap)",
+              "palavras_chave": [
+                "fila de prioridade"
+              ]
+            },
+            {
+              "ancora": "set-map",
+              "titulo": "Set e Map",
+              "palavras_chave": [
+                "multiset"
+              ]
+            },
+            {
+              "ancora": "prefixos",
+              "titulo": "Prefix Sums",
+              "palavras_chave": [
+                "somas de prefixo"
+              ]
+            }
           ]
         },
         {
@@ -234,6 +672,22 @@
             "binary indexed tree",
             "soma de intervalo",
             "inversões"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "intervalo-ponto",
+              "titulo": "Range Update, Point Query",
+              "palavras_chave": [
+                "somar em intervalo"
+              ]
+            },
+            {
+              "ancora": "inversoes",
+              "titulo": "Aplicação: contar inversões",
+              "palavras_chave": [
+                "inversões"
+              ]
+            }
           ]
         },
         {
@@ -252,6 +706,17 @@
             "persistent segment tree",
             "versões",
             "k-ésimo menor"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "persistente",
+              "titulo": "Persistent Segment Tree",
+              "palavras_chave": [
+                "árvore persistente",
+                "versões",
+                "k-ésimo menor"
+              ]
+            }
           ]
         },
         {
@@ -278,6 +743,17 @@
             "mo's algorithm",
             "consultas offline",
             "valores distintos"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "mo",
+              "titulo": "Mo's Algorithm",
+              "palavras_chave": [
+                "algoritmo de mo",
+                "consultas offline",
+                "valores distintos"
+              ]
+            }
           ]
         },
         {
@@ -290,6 +766,26 @@
             "disjoint set union",
             "kruskal",
             "árvore geradora mínima"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "otimizacoes",
+              "titulo": "Path Compression e Union by Size",
+              "palavras_chave": [
+                "compressão de caminho"
+              ]
+            },
+            {
+              "ancora": "componentes",
+              "titulo": "Aplicação: componentes que crescem"
+            },
+            {
+              "ancora": "kruskal",
+              "titulo": "Aplicação: Kruskal",
+              "palavras_chave": [
+                "árvore geradora mínima"
+              ]
+            }
           ]
         },
         {
@@ -303,6 +799,22 @@
             "caminho em árvore",
             "path queries",
             "cadeias"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "heavy-light",
+              "titulo": "Heavy e Light Edges",
+              "palavras_chave": [
+                "pesado-leve"
+              ]
+            },
+            {
+              "ancora": "path-queries",
+              "titulo": "Path Queries",
+              "palavras_chave": [
+                "caminho em árvore"
+              ]
+            }
           ]
         }
       ]

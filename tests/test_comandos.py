@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 
 from app.extensoes import db
-from app.modelos import Problema, Topico, Usuario
+from app.modelos import Problema, Subtopico, Topico, Usuario
 
 
 def _contar(app, modelo):
@@ -19,6 +19,19 @@ def test_iniciar_banco_de_novo_nao_duplica_nem_apaga_sugestoes(app, criar_usuari
     assert "18 tópicos e 82 problemas da equipe" in resultado.output
     assert _contar(app, Topico) == 18
     assert _contar(app, Problema) == 83
+
+
+def test_iniciar_banco_de_novo_atualiza_os_subtopicos(app):
+    total = _contar(app, Subtopico)
+    with app.app_context():
+        topico = db.session.scalar(select(Topico).filter_by(slug="fft"))
+        topico.subtopicos.append(Subtopico(ancora="antiga", titulo="Seção que saiu", ordem=99))
+        db.session.commit()
+
+    app.test_cli_runner().invoke(args=["iniciar-banco"])
+    assert _contar(app, Subtopico) == total == 69
+    with app.app_context():
+        assert db.session.scalar(select(Subtopico).filter_by(ancora="antiga")) is None
 
 
 def test_criar_admin_cria_e_depois_promove(app, criar_usuario):

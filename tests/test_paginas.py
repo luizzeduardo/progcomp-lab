@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,22 @@ def test_cada_topico_abre_com_cabecalho_e_problemas(cliente, topico):
     assert resposta.status_code == 200
     assert f"<title>{topico['titulo']} · Guia PCUFF</title>" in html
     assert 'id="praticar"' in html and 'id="referencias"' in html
+
+
+@pytest.mark.parametrize("topico", [t for t in DISPONIVEIS if t.get("subtopicos")], ids=lambda t: t["slug"])
+def test_subtopicos_apontam_para_secoes_da_pagina(cliente, topico):
+    html = cliente.get(f"/topicos/{topico['slug']}").get_data(as_text=True)
+    padrao = r'<section id="([^"]+)">\s*<h2>(.*?)</h2>'
+    secoes = {ancora: re.sub("<[^>]+>", "", h2).strip() for ancora, h2 in re.findall(padrao, html, re.S)}
+    for subtopico in topico["subtopicos"]:
+        assert secoes.get(subtopico["ancora"]) == subtopico["titulo"]
+
+
+def test_home_traz_os_subtopicos_escondidos_para_a_busca(cliente):
+    html = cliente.get("/").get_data(as_text=True)
+    assert 'href="/topicos/programacao-dinamica#kadane"' in html
+    assert 'data-busca-subtopico="Kadane: maior soma de subarray soma máxima" hidden>' in html
+    assert html.count('<div class="subtopicos" hidden>') == sum(1 for t in DISPONIVEIS if t.get("subtopicos"))
 
 
 @pytest.mark.parametrize("caminho", ["/topicos/numeros-de-catalan", "/topicos/nao-existe", "/nada"])

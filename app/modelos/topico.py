@@ -8,6 +8,7 @@ from ..extensoes import db
 if TYPE_CHECKING:
     from .problema import Problema
     from .secao import Secao
+    from .subtopico import Subtopico
 
 
 class Topico(db.Model):
@@ -25,6 +26,9 @@ class Topico(db.Model):
 
     secao: Mapped["Secao"] = relationship(back_populates="topicos")
     problemas: Mapped[list["Problema"]] = relationship(back_populates="topico")
+    subtopicos: Mapped[list["Subtopico"]] = relationship(
+        back_populates="topico", order_by="Subtopico.ordem", cascade="all, delete-orphan"
+    )
 
     @property
     def texto_busca(self) -> str:

@@ -1,12 +1,8 @@
-from typing import TYPE_CHECKING
-
 from sqlalchemy import String, select
 from sqlalchemy.orm import Mapped, mapped_column, relationship, selectinload
 
 from ..extensoes import db
-
-if TYPE_CHECKING:
-    from .topico import Topico
+from .topico import Topico
 
 
 class Secao(db.Model):
@@ -19,6 +15,9 @@ class Secao(db.Model):
     topicos: Mapped[list["Topico"]] = relationship(back_populates="secao", order_by="Topico.ordem")
 
     @staticmethod
-    def todas() -> list["Secao"]:
-        consulta = select(Secao).order_by(Secao.ordem).options(selectinload(Secao.topicos))
+    def todas(com_subtopicos: bool = False) -> list["Secao"]:
+        carregar = selectinload(Secao.topicos)
+        if com_subtopicos:
+            carregar = carregar.selectinload(Topico.subtopicos)
+        consulta = select(Secao).order_by(Secao.ordem).options(carregar)
         return list(db.session.scalars(consulta))

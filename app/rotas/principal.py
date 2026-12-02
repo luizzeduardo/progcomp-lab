@@ -14,7 +14,7 @@ def dados_do_menu():
 
 @bp.get("/")
 def inicio():
-    contexto = {"secoes": Secao.todas(), "trilha": Topico.trilha(), "selos": {}}
+    contexto = {"secoes": Secao.todas(com_subtopicos=True), "trilha": Topico.trilha(), "selos": {}}
     if current_user.is_authenticated:
         # Selo nos cards e na trilha só para quem já saiu do status padrão.
         contexto["selos"] = {

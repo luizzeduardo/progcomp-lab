@@ -14,3 +14,29 @@
 .pcuff-card-topico.em-breve .icone {
   color: var(--bs-secondary-color);
 }
+
+/* Subtópicos que a busca encontrou (pcuff-busca-topicos). */
+.pcuff-card-topico .subtopicos {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.pcuff-card-topico .subtopico {
+  position: relative; /* fica acima do stretched-link do card, que cobre o resto */
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.25rem 0;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.pcuff-card-topico .subtopico pcuff-icone {
+  flex-shrink: 0;
+}
+
+.pcuff-card-topico .subtopico:hover span {
+  text-decoration: underline;
+}

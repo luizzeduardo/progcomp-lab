@@ -7,7 +7,7 @@ from flask.cli import with_appcontext
 from sqlalchemy import select
 
 from .extensoes import db
-from .modelos import Problema, Secao, Topico, Usuario
+from .modelos import Problema, Secao, Subtopico, Topico, Usuario
 
 DADOS = Path(__file__).parent / "dados"
 log = logging.getLogger(__name__)
@@ -75,6 +75,7 @@ def _carregar_topicos(dados: dict) -> dict[str, Topico]:
             topico.palavras_chave = dados_topico["palavras_chave"]
             topico.disponivel = dados_topico.get("disponivel", True)
             topico.ordem = ordem_topico
+            _carregar_subtopicos(topico, dados_topico.get("subtopicos", []))
             db.session.add(topico)
             topicos[topico.slug] = topico
 
@@ -84,6 +85,19 @@ def _carregar_topicos(dados: dict) -> dict[str, Topico]:
         topico.motivo_trilha = etapa["motivo"]
 
     return topicos
+
+
+def _carregar_subtopicos(topico: Topico, lista: list[dict]) -> None:
+    # Os que saíram do arquivo são apagados (delete-orphan); os outros são atualizados pela âncora.
+    existentes = {subtopico.ancora: subtopico for subtopico in topico.subtopicos}
+    novos = []
+    for ordem, dados in enumerate(lista, start=1):
+        subtopico = existentes.get(dados["ancora"]) or Subtopico(ancora=dados["ancora"])
+        subtopico.titulo = dados["titulo"]
+        subtopico.palavras_chave = dados.get("palavras_chave", [])
+        subtopico.ordem = ordem
+        novos.append(subtopico)
+    topico.subtopicos = novos
 
 
 def _carregar_problemas(dados: dict, topicos: dict[str, Topico]) -> int:

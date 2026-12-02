@@ -14,6 +14,17 @@
         {% endif %}
       </h4>
       <p class="card-text text-body-secondary mb-0">{{ topico.resumo }}</p>
+      {% if topico.disponivel and topico.subtopicos %}
+        {# Escondidos até a busca: o pcuff-busca-topicos mostra só os que combinam. #}
+        <div class="subtopicos" hidden>
+          {% for subtopico in topico.subtopicos %}
+            <a class="subtopico" href="{{ url_for('principal.topico', slug=topico.slug, _anchor=subtopico.ancora) }}"
+              data-busca-subtopico="{{ subtopico.texto_busca }}" hidden>
+              <pcuff-icone nome="arrow-right"></pcuff-icone><span>{{ subtopico.titulo }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
   </div>
 {% endmacro %}

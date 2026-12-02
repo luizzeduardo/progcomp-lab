@@ -1,4 +1,5 @@
 // <pcuff-busca-topicos> envolve a lista de tópicos feita no servidor e filtra os cards pelo atributo data-busca.
+// Os subtópicos de cada card (data-busca-subtopico) só aparecem quando combinam com a busca.
 class PcuffBuscaTopicos extends HTMLElement {
   #montada = false;
 
@@ -20,11 +21,18 @@ class PcuffBuscaTopicos extends HTMLElement {
     this.querySelector("input").addEventListener("input", (evento) => this.#filtrar(evento.target.value));
   }
 
-  // Mostra só os cards que combinam com o termo; seções sem nenhum card somem.
+  // Mostra só os cards que combinam com o termo ou que têm um subtópico que combina; seções sem card somem.
   #filtrar(termo) {
     const alvo = PcuffBuscaTopicos.#normalizar(termo.trim());
+    const combina = (texto) => PcuffBuscaTopicos.#normalizar(texto).includes(alvo);
     for (const card of this.querySelectorAll("[data-busca]")) {
-      card.hidden = !PcuffBuscaTopicos.#normalizar(card.dataset.busca).includes(alvo);
+      let algumSubtopico = false;
+      for (const subtopico of card.querySelectorAll("[data-busca-subtopico]")) {
+        subtopico.hidden = !alvo || !combina(subtopico.dataset.buscaSubtopico);
+        algumSubtopico ||= !subtopico.hidden;
+      }
+      card.querySelector(".subtopicos")?.toggleAttribute("hidden", !algumSubtopico);
+      card.hidden = !combina(card.dataset.busca) && !algumSubtopico;
     }
     for (const secao of this.querySelectorAll("section")) {
       secao.hidden = !secao.querySelector("[data-busca]:not([hidden])");
