@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template
+from flask.typing import ResponseReturnValue
 from flask_login import current_user
 
 from ..modelos import Problema, Secao, StatusProblema, StatusTopico, Topico
@@ -8,12 +9,12 @@ bp = Blueprint("principal", __name__)
 
 
 @bp.app_context_processor
-def dados_do_menu():
+def dados_do_menu() -> dict:
     return {"secoes_do_menu": Secao.todas()}
 
 
 @bp.get("/")
-def inicio():
+def inicio() -> ResponseReturnValue:
     contexto = {"secoes": Secao.todas(com_subtopicos=True), "trilha": Topico.trilha(), "selos": {}}
     if current_user.is_authenticated:
         # Selo nos cards e na trilha só para quem já saiu do status padrão.
@@ -27,7 +28,7 @@ def inicio():
 
 
 @bp.get("/topicos/<slug>")
-def topico(slug):
+def topico(slug: str) -> ResponseReturnValue:
     topico = Topico.disponivel_ou_404(slug)
     problemas = Problema.aprovados(topico)
     anterior, proximo = topico.vizinhos_na_trilha()

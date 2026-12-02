@@ -1,6 +1,7 @@
 import logging
 
 from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask.typing import ResponseReturnValue
 from flask_login import current_user, login_required, login_user, logout_user
 
 from ..extensoes import db
@@ -14,7 +15,7 @@ log = logging.getLogger(__name__)
 
 
 @bp.route("/cadastro", methods=["GET", "POST"])
-def cadastro():
+def cadastro() -> ResponseReturnValue:
     if current_user.is_authenticated:
         return redirect(url_for("principal.inicio"))
 
@@ -32,7 +33,7 @@ def cadastro():
 
 
 @bp.route("/entrar", methods=["GET", "POST"])
-def entrar():
+def entrar() -> ResponseReturnValue:
     if current_user.is_authenticated:
         return redirect(url_for("principal.inicio"))
 
@@ -58,7 +59,7 @@ def entrar():
 
 @bp.route("/conta", methods=["GET", "POST"])
 @login_required
-def conta():
+def conta() -> ResponseReturnValue:
     form = FormNome(nome=current_user.nome)
     if form.validate_on_submit():
         if form.nome.data != current_user.nome:
@@ -72,7 +73,7 @@ def conta():
 
 @bp.route("/conta/senha", methods=["GET", "POST"])
 @login_required
-def trocar_senha():
+def trocar_senha() -> ResponseReturnValue:
     form = FormTrocarSenha()
     if form.validate_on_submit():
         if _minutos_de_bloqueio_da_conta("troca de senha"):
@@ -92,7 +93,7 @@ def trocar_senha():
 
 @bp.route("/conta/apagar", methods=["GET", "POST"])
 @login_required
-def apagar():
+def apagar() -> ResponseReturnValue:
     # Sem nenhum admin, ninguém aprova sugestões: o último admin não pode apagar a própria conta.
     unico_admin = current_user.admin and Usuario.quantos_admins() == 1
     form = FormApagarConta()
@@ -114,7 +115,7 @@ def apagar():
 
 @bp.post("/sair")
 @login_required
-def sair():
+def sair() -> ResponseReturnValue:
     log.info("logout: usuario=%s", current_user.id)
     logout_user()
     flash("Você saiu da sua conta.", "info")

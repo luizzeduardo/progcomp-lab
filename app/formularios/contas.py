@@ -5,49 +5,60 @@ from ..modelos import Usuario
 from .base import Formulario, aparar
 
 
+# Campos usados por mais de um form, com os limites do model Usuario.
+def _campo_nome() -> StringField:
+    return StringField("Nome", filters=[aparar], validators=[DataRequired(), Length(max=Usuario.NOME_MAXIMO)])
+
+
+def _campo_email() -> EmailField:
+    validadores = [DataRequired(), Email(), Length(max=Usuario.EMAIL_MAXIMO)]
+    return EmailField("E-mail", filters=[aparar], validators=validadores)
+
+
+def _campo_senha_nova(rotulo: str) -> PasswordField:
+    tamanho = Length(min=Usuario.SENHA_MINIMA, max=Usuario.SENHA_MAXIMA, message=Usuario.REGRA_DA_SENHA)
+    return PasswordField(rotulo, validators=[DataRequired(), tamanho])
+
+
+def _campo_confirmacao(rotulo: str, campo: str) -> PasswordField:
+    return PasswordField(rotulo, validators=[DataRequired(), EqualTo(campo, message="As senhas não são iguais.")])
+
+
 class FormCadastro(Formulario):
-    nome = StringField("Nome", filters=[aparar], validators=[DataRequired(), Length(max=60)])
-    email = EmailField("E-mail", filters=[aparar], validators=[DataRequired(), Email(), Length(max=120)])
-    senha = PasswordField(
-        "Senha", validators=[DataRequired(), Length(min=8, max=128, message="Use uma senha de 8 a 128 caracteres.")]
-    )
-    confirmacao = PasswordField(
-        "Repita a senha", validators=[DataRequired(), EqualTo("senha", message="As senhas não são iguais.")]
-    )
+    nome = _campo_nome()
+    email = _campo_email()
+    senha = _campo_senha_nova("Senha")
+    confirmacao = _campo_confirmacao("Repita a senha", "senha")
     enviar = SubmitField("Criar conta")
 
-    def validate_email(self, campo):
+    def validate_email(self, campo) -> None:
         if Usuario.por_email(campo.data):
             raise ValidationError("Já existe uma conta com esse e-mail.")
 
 
+class FormEntrar(Formulario):
+    email = _campo_email()
+    senha = PasswordField("Senha", validators=[DataRequired()])
+    lembrar = BooleanField("Continuar conectado")
+    enviar = SubmitField("Entrar")
+
+
 class FormNome(Formulario):
-    nome = StringField("Nome", filters=[aparar], validators=[DataRequired(), Length(max=60)])
+    nome = _campo_nome()
     enviar = SubmitField("Salvar")
+
+
+class FormTrocarSenha(Formulario):
+    senha_atual = PasswordField("Senha atual", validators=[DataRequired()])
+    nova = _campo_senha_nova("Nova senha")
+    confirmacao = _campo_confirmacao("Repita a nova senha", "nova")
+    enviar = SubmitField("Trocar senha")
+
+    def validate_nova(self, campo) -> None:
+        if campo.data == self.senha_atual.data:
+            raise ValidationError("Escolha uma senha diferente da atual.")
 
 
 class FormApagarConta(Formulario):
     senha = PasswordField("Sua senha", validators=[DataRequired()])
     enviar = SubmitField("Apagar minha conta")
-
-
-class FormTrocarSenha(Formulario):
-    senha_atual = PasswordField("Senha atual", validators=[DataRequired()])
-    nova = PasswordField(
-        "Nova senha", validators=[DataRequired(), Length(min=8, max=128, message="Use uma senha de 8 a 128 caracteres.")]
-    )
-    confirmacao = PasswordField(
-        "Repita a nova senha", validators=[DataRequired(), EqualTo("nova", message="As senhas não são iguais.")]
-    )
-    enviar = SubmitField("Trocar senha")
-
-    def validate_nova(self, campo):
-        if campo.data == self.senha_atual.data:
-            raise ValidationError("Escolha uma senha diferente da atual.")
-
-
-class FormEntrar(Formulario):
-    email = EmailField("E-mail", filters=[aparar], validators=[DataRequired(), Email(), Length(max=120)])
-    senha = PasswordField("Senha", validators=[DataRequired()])
-    lembrar = BooleanField("Continuar conectado")
-    enviar = SubmitField("Entrar")

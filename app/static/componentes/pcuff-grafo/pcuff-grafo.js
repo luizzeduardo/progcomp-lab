@@ -10,7 +10,7 @@ class PcuffGrafo extends HTMLElement {
   #animacao = null;
 
   connectedCallback() {
-    const vertices = this.#lerVertices();
+    const vertices = lerPontos(this.getAttribute("vertices"));
     if (vertices.size === 0) {
       console.warn("pcuff-grafo: o atributo vertices está vazio.");
       return;
@@ -20,7 +20,7 @@ class PcuffGrafo extends HTMLElement {
     const area = PcuffGrafo.#area([...vertices.values()]);
 
     this.innerHTML = html`
-      <figure class="text-center my-4">
+      <figure class="pcuff-figura text-center my-4">
         <svg viewBox="${area.x} ${area.y} ${area.largura} ${area.altura}" width="${area.largura}"
           height="${area.altura}" role="img" aria-label="${legenda || "Grafo"}">
           ${arestas.map(({ de, para }) => this.#linha(de, para, vertices))}
@@ -81,16 +81,6 @@ class PcuffGrafo extends HTMLElement {
     const b = vertices.get(para);
     return html`
       <line class="aresta" data-de="${de}" data-para="${para}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`;
-  }
-
-  #lerVertices() {
-    const vertices = new Map();
-    for (const item of this.#itens("vertices")) {
-      const [nome, posicao] = item.split(":");
-      const [x, y] = posicao.split(",").map(Number);
-      vertices.set(nome, { x, y });
-    }
-    return vertices;
   }
 
   #lerArestas(vertices) {

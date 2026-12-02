@@ -3,7 +3,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from time import perf_counter
 
-from flask import Flask, g, request
+from flask import Flask, Response, g, request
 from flask_login import current_user
 
 FORMATO = "%(asctime)s %(levelname)s %(name)s: %(message)s"
@@ -23,11 +23,11 @@ def configurar_log(app: Flask) -> None:
     app.logger.setLevel(app.config["LOG_NIVEL"])
 
     @app.before_request
-    def iniciar_cronometro():
+    def iniciar_cronometro() -> None:
         g.inicio = perf_counter()
 
     @app.after_request
-    def registrar_requisicao(resposta):
+    def registrar_requisicao(resposta: Response) -> Response:
         if request.endpoint != "static":
             duracao = (perf_counter() - g.get("inicio", perf_counter())) * 1000
             usuario = current_user.get_id() if current_user.is_authenticated else "-"

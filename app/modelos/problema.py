@@ -32,14 +32,18 @@ class Problema(db.Model):
     APROVADO = "aprovado"
     RECUSADO = "recusado"
 
+    NOME_MAXIMO = 100
+    URL_MAXIMA = 300
+    OBSERVACAO_MAXIMA = 200
+
     __table_args__ = (UniqueConstraint("topico_id", "url"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     topico_id: Mapped[int] = mapped_column(ForeignKey("topico.id"))
     autor_id: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))
-    nome: Mapped[str] = mapped_column(String(100))
-    url: Mapped[str] = mapped_column(String(300))
-    observacao: Mapped[str | None] = mapped_column(String(200))
+    nome: Mapped[str] = mapped_column(String(NOME_MAXIMO))
+    url: Mapped[str] = mapped_column(String(URL_MAXIMA))
+    observacao: Mapped[str | None] = mapped_column(String(OBSERVACAO_MAXIMA))
     ordem: Mapped[int | None]
     situacao: Mapped[str] = mapped_column(String(10), default=APROVADO)
     criado_em: Mapped[datetime] = mapped_column(default=agora_utc)

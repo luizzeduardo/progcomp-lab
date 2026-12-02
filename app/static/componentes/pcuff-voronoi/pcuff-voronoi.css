@@ -2,11 +2,6 @@ pcuff-voronoi {
   display: block;
 }
 
-pcuff-voronoi svg {
-  max-width: 100%;
-  height: auto;
-}
-
 pcuff-voronoi .celula {
   fill: transparent;
   stroke: var(--bs-secondary-color);
@@ -17,32 +12,4 @@ pcuff-voronoi .celula {
 pcuff-voronoi .celula:hover,
 pcuff-voronoi .celula.ativa {
   fill: rgba(var(--bs-primary-rgb), 0.15);
-}
-
-pcuff-voronoi .vertice {
-  fill: var(--bs-body-bg);
-  stroke: var(--bs-primary);
-  stroke-width: 2;
-}
-
-pcuff-voronoi .rotulo {
-  fill: var(--bs-body-color);
-  font-family: var(--bs-font-sans-serif);
-  font-size: 13px;
-  font-weight: 600;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-/* Pontos arrastáveis (base/arrastar-vertices.js). */
-pcuff-voronoi :is(.vertice, .rotulo) {
-  cursor: grab;
-  touch-action: none; /* no celular, arrastar o ponto não rola a página */
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-pcuff-voronoi svg.arrastando,
-pcuff-voronoi svg.arrastando * {
-  cursor: grabbing;
 }

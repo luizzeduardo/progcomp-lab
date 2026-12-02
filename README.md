@@ -27,11 +27,12 @@ app/                    a aplicação (pacote Python)
   comandos.py           flask iniciar-banco e flask criar-admin
   modelos/              um arquivo por model
   formularios/          forms do Flask-WTF
-  servicos/             trocar status (e registrar a troca), montar o gráfico de atividade, limitar as tentativas de login e apagar contas
+  servicos/             carregar o conteúdo de dados/, trocar status (e registrar a troca), montar o gráfico de atividade, limitar as tentativas de login e apagar contas
   rotas/                um blueprint por área: principal, contas, progresso, problemas, admin
   dados/                conteúdo inicial: topicos.json (seções, tópicos, subtópicos, trilha) e problemas.json
   templates/
     base.html           layout de todas as páginas (menu, mensagens, scripts)
+    pagina-estreita.html  layout das páginas de formulário numa coluna (entrar, criar conta, senha, apagar conta)
     inicio.html         página inicial
     topico.html         layout dos tópicos: cabeçalho, sumário, problemas, referências e trilha
     topicos/            o texto de cada tópico (17 arquivos), cada um estendendo topico.html
@@ -42,7 +43,7 @@ app/                    a aplicação (pacote Python)
     componentes/        pedaços reutilizados: menu, cards, trilha, lista de problemas, seu progresso...
   static/
     estilos.css         junta o Bootstrap e o CSS de cada componente
-    base/               cores da marca e dos status, estilos gerais, template html`` do JS e o arraste de pontos das figuras
+    base/               cores da marca e dos status, estilos gerais, template html`` do JS e o que as figuras compartilham (estilo, leitura dos pontos e arraste)
     componentes/        uma pasta por componente, com o CSS e, quando tem comportamento, o JS
     servicos/           tema claro/escuro e rolagem até a âncora da URL
     dados/icones.js     ícones (Bootstrap Icons)

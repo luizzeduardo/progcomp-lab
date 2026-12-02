@@ -8,7 +8,7 @@ class PcuffVoronoi extends HTMLElement {
   #altura = 0;
 
   connectedCallback() {
-    this.#pontos = this.#lerPontos();
+    this.#pontos = lerPontos(this.getAttribute("pontos"));
     if (this.#pontos.size === 0) {
       console.warn("pcuff-voronoi: o atributo pontos está vazio.");
       return;
@@ -19,7 +19,7 @@ class PcuffVoronoi extends HTMLElement {
 
     // A margem de 1 deixa a borda do retângulo aparecer inteira.
     this.innerHTML = html`
-      <figure class="text-center my-4">
+      <figure class="pcuff-figura text-center my-4">
         <svg viewBox="-1 -1 ${this.#largura + 2} ${this.#altura + 2}" width="${this.#largura + 2}"
           height="${this.#altura + 2}" role="img" aria-label="${legenda || "Diagrama de Voronoi"}">
           ${[...this.#pontos.keys()].map((nome) => html`<polygon class="celula" data-celula="${nome}" />`)}
@@ -89,17 +89,6 @@ class PcuffVoronoi extends HTMLElement {
       }
     });
     return resultado;
-  }
-
-  #lerPontos() {
-    const pontos = new Map();
-    const itens = (this.getAttribute("pontos") ?? "").trim().split(/\s+/).filter(Boolean);
-    for (const item of itens) {
-      const [nome, posicao] = item.split(":");
-      const [x, y] = posicao.split(",").map(Number);
-      pontos.set(nome, { x, y });
-    }
-    return pontos;
   }
 }
 

@@ -5,7 +5,7 @@ from flask_wtf import FlaskForm
 log = logging.getLogger(__name__)
 
 
-def aparar(texto):
+def aparar(texto: str | None) -> str | None:
     return texto.strip() if isinstance(texto, str) else texto
 
 

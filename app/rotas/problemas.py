@@ -1,6 +1,7 @@
 import logging
 
 from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask.typing import ResponseReturnValue
 from flask_login import current_user, login_required
 from sqlalchemy import select
 
@@ -14,7 +15,7 @@ log = logging.getLogger(__name__)
 
 @bp.route("/sugerir", methods=["GET", "POST"])
 @login_required
-def sugerir():
+def sugerir() -> ResponseReturnValue:
     form = FormSugestao()
     if request.method == "GET":
         topico = db.session.scalar(select(Topico).filter_by(slug=request.args.get("topico"), disponivel=True))

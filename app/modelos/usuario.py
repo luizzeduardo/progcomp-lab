@@ -14,9 +14,15 @@ if TYPE_CHECKING:
 
 
 class Usuario(UserMixin, db.Model):
+    NOME_MAXIMO = 60
+    EMAIL_MAXIMO = 120
+    SENHA_MINIMA = 8
+    SENHA_MAXIMA = 128
+    REGRA_DA_SENHA = f"Use uma senha de {SENHA_MINIMA} a {SENHA_MAXIMA} caracteres."
+
     id: Mapped[int] = mapped_column(primary_key=True)
-    nome: Mapped[str] = mapped_column(String(60))
-    email: Mapped[str] = mapped_column(String(120), unique=True)
+    nome: Mapped[str] = mapped_column(String(NOME_MAXIMO))
+    email: Mapped[str] = mapped_column(String(EMAIL_MAXIMO), unique=True)
     senha_hash: Mapped[str] = mapped_column(String(256))
     admin: Mapped[bool] = mapped_column(default=False)
     criado_em: Mapped[datetime] = mapped_column(default=agora_utc)

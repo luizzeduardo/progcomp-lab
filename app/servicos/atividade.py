@@ -7,6 +7,7 @@ from typing import NamedTuple
 from ..tempo import para_brasilia
 
 SEMANAS = 53
+ESPACO_MINIMO_ENTRE_MESES = 3  # colunas entre o nome de um mês e o do seguinte
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 DIAS_DA_SEMANA = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 
@@ -85,6 +86,6 @@ def _rotulos_dos_meses(semanas: list[list[Dia | None]]) -> list[tuple[int, str]]
         if coluna == 0 or mes != semanas[coluna - 1][0].data.month:
             rotulos.append((coluna, MESES[mes - 1]))
     # Como no GitHub: se o mês da primeira coluna mal aparece, o nome dele encostaria no do próximo.
-    if len(rotulos) > 1 and rotulos[1][0] - rotulos[0][0] < 3:
+    if len(rotulos) > 1 and rotulos[1][0] - rotulos[0][0] < ESPACO_MINIMO_ENTRE_MESES:
         rotulos.pop(0)
     return rotulos

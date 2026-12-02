@@ -1,4 +1,5 @@
 from flask import Blueprint, abort, flash, jsonify, redirect, request, url_for
+from flask.typing import ResponseReturnValue
 from flask_login import current_user, login_required
 from sqlalchemy import select
 
@@ -11,13 +12,13 @@ bp = Blueprint("progresso", __name__)
 
 
 @bp.app_context_processor
-def opcoes_de_status():
+def opcoes_de_status() -> dict:
     return {"status_de_topico": StatusTopico.OPCOES, "status_de_problema": StatusProblema.OPCOES}
 
 
 @bp.post("/topicos/<slug>/status")
 @login_required
-def status_topico(slug):
+def status_topico(slug: str) -> ResponseReturnValue:
     topico = Topico.disponivel_ou_404(slug)
     novo = _status_escolhido(StatusTopico.OPCOES)
     trocar_status_topico(current_user, topico, novo)
@@ -26,7 +27,7 @@ def status_topico(slug):
 
 @bp.post("/problemas/<int:id>/status")
 @login_required
-def status_problema(id):
+def status_problema(id: int) -> ResponseReturnValue:
     problema = db.first_or_404(select(Problema).filter_by(id=id, situacao=Problema.APROVADO))
     novo = _status_escolhido(StatusProblema.OPCOES)
     trocar_status_problema(current_user, problema, novo)
@@ -42,7 +43,7 @@ def _status_escolhido(opcoes: dict[str, str]) -> str:
 
 
 # O componente pcuff-status envia por fetch e pede JSON; sem JavaScript, o form volta para a página.
-def _responder(novo: str, opcoes: dict[str, str], destino: str):
+def _responder(novo: str, opcoes: dict[str, str], destino: str) -> ResponseReturnValue:
     if request.accept_mimetypes.best == "application/json":
         return jsonify(status=novo, rotulo=opcoes[novo])
     flash(f"Status salvo: {opcoes[novo]}.", "success")

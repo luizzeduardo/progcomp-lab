@@ -13,6 +13,7 @@ class ArrastarVertices {
   }
 
   ativar() {
+    this.#svg.classList.add("arrastavel");
     this.#svg.addEventListener("pointerdown", (evento) => this.#pegar(evento));
     this.#svg.addEventListener("pointermove", (evento) => this.#mover(evento));
     this.#svg.addEventListener("lostpointercapture", () => this.#soltar());

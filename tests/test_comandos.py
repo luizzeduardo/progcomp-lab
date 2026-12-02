@@ -48,7 +48,7 @@ def test_criar_admin_cria_e_depois_promove(app, criar_usuario):
 
 def test_criar_admin_recusa_senha_curta(app):
     resultado = app.test_cli_runner().invoke(args=["criar-admin", "--nome", "L", "--email", "l@x.com", "--senha", "curta"])
-    assert resultado.exit_code != 0 and "pelo menos 8 caracteres" in resultado.output
+    assert resultado.exit_code != 0 and "Use uma senha de 8 a 128 caracteres." in resultado.output
 
 
 def test_log_registra_requisicoes_e_eventos(app, cliente, criar_usuario, entrar):

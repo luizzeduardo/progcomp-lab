@@ -1,6 +1,8 @@
 import logging
+from http import HTTPStatus
 
 from flask import Flask, render_template, request
+from flask.typing import ResponseReturnValue
 from flask_login import current_user
 from werkzeug.exceptions import HTTPException
 
@@ -23,11 +25,11 @@ def registrar_erros(app: Flask) -> None:
 
 
 # O Flask já registra o traceback das exceções no app.logger antes de chamar o tratamento da 500.
-def pagina_de_erro(erro: HTTPException):
+def pagina_de_erro(erro: HTTPException) -> ResponseReturnValue:
     codigo = erro.code if erro.code in PAGINAS else 500
-    if codigo == 403:
+    if codigo == HTTPStatus.FORBIDDEN:
         log.warning("403 em %s (usuario=%s)", request.path, current_user.get_id())
-    elif codigo == 500:
+    elif codigo == HTTPStatus.INTERNAL_SERVER_ERROR:
         db.session.rollback()
     titulo, mensagem = PAGINAS[codigo]
     # get_headers() mantém o cabeçalho Allow, que a resposta 405 precisa ter.
