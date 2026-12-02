@@ -43,3 +43,9 @@ def topico(slug: str) -> ResponseReturnValue:
         status_topico=(status_dos_topicos(current_user) if logado else {}).get(topico.id, StatusTopico.PADRAO),
         status_problemas={problema.id: status.get(problema.id, StatusProblema.PADRAO) for problema in problemas},
     )
+
+
+# Easter egg: não aparece em nenhum menu nem link.
+@bp.get("/baloes")
+def baloes() -> ResponseReturnValue:
+    return render_template("baloes.html")

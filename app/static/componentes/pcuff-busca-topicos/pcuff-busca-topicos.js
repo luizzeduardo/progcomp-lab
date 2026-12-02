@@ -1,6 +1,10 @@
 // <pcuff-busca-topicos> envolve a lista de tópicos feita no servidor e filtra os cards pelo atributo data-busca.
 // Os subtópicos de cada card (data-busca-subtopico) só aparecem quando combinam com a busca.
 class PcuffBuscaTopicos extends HTMLElement {
+  // Easter egg: estas palavras na busca levam à tela dos balões, que não tem link em lugar nenhum.
+  static PALAVRAS_SECRETAS = ["accepted", "balao", "baloes"];
+  static TELA_SECRETA = "/baloes";
+
   #montada = false;
 
   connectedCallback() {
@@ -18,7 +22,17 @@ class PcuffBuscaTopicos extends HTMLElement {
     );
     this.insertAdjacentHTML("beforeend", html`<p class="nenhum text-body-secondary" hidden></p>`);
 
-    this.querySelector("input").addEventListener("input", (evento) => this.#filtrar(evento.target.value));
+    this.querySelector("input").addEventListener("input", (evento) => this.#buscar(evento.target.value));
+  }
+
+  #buscar(termo) {
+    if (PcuffBuscaTopicos.PALAVRAS_SECRETAS.includes(PcuffBuscaTopicos.#normalizar(termo.trim()))) {
+      this.querySelector("input").value = ""; // ao voltar dos balões, a busca e os cards estão como antes
+      this.#filtrar("");
+      location.assign(PcuffBuscaTopicos.TELA_SECRETA);
+      return;
+    }
+    this.#filtrar(termo);
   }
 
   // Mostra só os cards que combinam com o termo ou que têm um subtópico que combina; seções sem card somem.

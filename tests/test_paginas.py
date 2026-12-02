@@ -49,6 +49,14 @@ def test_em_breve_e_enderecos_inexistentes_dao_404(cliente, caminho):
     assert "Página não encontrada" in resposta.get_data(as_text=True)
 
 
+def test_easter_egg_dos_baloes_existe_mas_nao_tem_link(cliente):
+    resposta = cliente.get("/baloes")
+    html = resposta.get_data(as_text=True)
+    assert resposta.status_code == 200 and '<pcuff-baloes voltar-para="/">' in html
+    assert "navbar" not in html and "Voltar para o guia" not in html  # tela inteira, só os balões
+    assert "/baloes" not in cliente.get("/").get_data(as_text=True)
+
+
 def test_problemas_da_equipe_aparecem_com_a_plataforma(cliente):
     html = cliente.get("/topicos/grafos").get_data(as_text=True)
     assert "Counting Rooms</a>\n          (CSES)" in html

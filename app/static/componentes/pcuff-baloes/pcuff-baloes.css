@@ -1,0 +1,38 @@
+/* A tela inteira, por cima de tudo. */
+pcuff-baloes {
+  position: fixed;
+  inset: 0;
+  cursor: pointer; /* tocar ou clicar sai */
+}
+
+/* Fundo sempre escuro, como um terminal, nos dois temas. */
+pcuff-baloes .tela {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0b0e14;
+  color: #6e7681;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  line-height: 1.2em;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* As cores dos balões, como numa maratona, e a das fitas. */
+pcuff-baloes .cor-0 { color: #ff5c5c; }
+pcuff-baloes .cor-1 { color: #4da3ff; }
+pcuff-baloes .cor-2 { color: #3ddc84; }
+pcuff-baloes .cor-3 { color: #ffd43b; }
+pcuff-baloes .cor-4 { color: #ff922b; }
+pcuff-baloes .cor-5 { color: #c77dff; }
+pcuff-baloes .cor-6 { color: #ff6fb5; }
+pcuff-baloes .cor-7 { color: #3bc9db; }
+pcuff-baloes .cor-8 { color: #f1f3f5; }
+pcuff-baloes .cor-9 { color: #a9e34b; }
+pcuff-baloes .cor-10 { color: #20c997; }
+pcuff-baloes .cor-11 { color: #d9a066; }
+pcuff-baloes .cor-12 { color: #ffa8a8; }
+pcuff-baloes .cor-13 { color: #91a7ff; }
+pcuff-baloes .fio { color: #8b949e; }
