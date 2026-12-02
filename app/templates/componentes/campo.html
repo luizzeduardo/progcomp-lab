@@ -24,6 +24,22 @@
   </div>
 {% endmacro %}
 
+{# Um campo de texto com o botão de enviar colado nele (input-group), com os mesmos erros e aria do campo(). #}
+{% macro campo_com_botao(campo, enviar, classe="btn-primary") %}
+  {{ campo.label(class_="form-label fw-semibold") }}
+  <div class="input-group has-validation">
+    {{ campo(
+      class_="form-control" ~ (" is-invalid" if campo.errors else ""),
+      aria_describedby=(campo.id ~ "-erro") if campo.errors else false,
+      aria_invalid="true" if campo.errors else false,
+    ) }}
+    <button class="btn {{ classe }}" type="submit">{{ enviar.label.text }}</button>
+    {% if campo.errors %}
+      <div class="invalid-feedback" id="{{ campo.id }}-erro">{{ campo.errors | join(" ") }}</div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
 {# O SubmitField do WTForms vira <input type="submit">; aqui ele sai como <button>, com o mesmo texto. #}
 {% macro botao(campo, classe="btn-primary") %}
   <button class="btn {{ classe }}" type="submit">{{ campo.label.text }}</button>

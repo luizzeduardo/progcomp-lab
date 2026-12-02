@@ -1,5 +1,13 @@
-from .contas import FormCadastro, FormEntrar, FormTrocarSenha
+from .contas import FormApagarConta, FormCadastro, FormEntrar, FormNome, FormTrocarSenha
 from .status import FormStatus
 from .sugestao import FormSugestao
 
-__all__ = ["FormCadastro", "FormEntrar", "FormStatus", "FormSugestao", "FormTrocarSenha"]
+__all__ = [
+    "FormApagarConta",
+    "FormCadastro",
+    "FormEntrar",
+    "FormNome",
+    "FormStatus",
+    "FormSugestao",
+    "FormTrocarSenha",
+]

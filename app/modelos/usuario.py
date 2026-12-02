@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 from flask_login import UserMixin
-from sqlalchemy import String, select
+from sqlalchemy import String, func, select
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -32,6 +32,10 @@ class Usuario(UserMixin, db.Model):
     @staticmethod
     def por_email(email: str) -> "Usuario | None":
         return db.session.scalar(select(Usuario).filter_by(email=email.strip().lower()))
+
+    @staticmethod
+    def quantos_admins() -> int:
+        return db.session.scalar(select(func.count()).select_from(Usuario).filter_by(admin=True))
 
 
 @login.user_loader

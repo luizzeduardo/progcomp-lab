@@ -5,7 +5,7 @@
     {% for problema in problemas %}
       <li id="problema-{{ problema.id }}">
         <div class="descricao">
-          <a href="{{ problema.url }}" target="_blank" rel="noopener{{ ' nofollow' if problema.autor }}">{{ problema.nome }}</a>
+          <a href="{{ problema.url }}" target="_blank" rel="noopener{{ ' nofollow' if problema.ordem is none }}">{{ problema.nome }}</a>
           ({{ problema.plataforma }})
           {%- if problema.observacao %} - {{ problema.observacao | codigo }}{% endif %}
           {%- if problema.autor %} <span class="small text-body-secondary">Sugerido por {{ problema.autor.nome }}.</span>{% endif %}

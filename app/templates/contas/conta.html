@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "componentes/campo.html" import campo_com_botao %}
+
+{% block titulo %}Minha conta · {{ config.SITE_NOME }}{% endblock %}
+
+{% block conteudo %}
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-7">
+        <h1 class="h3 mb-1">Minha conta</h1>
+        <p class="text-body-secondary mb-4">Conta criada em {{ current_user.criado_em | data_hora }}.</p>
+
+        <div class="card mb-4">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item p-4">
+              <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+                {{ campo_com_botao(form.nome, form.enviar) }}
+              </form>
+            </li>
+            <li class="list-group-item p-4">
+              <div class="fw-semibold">E-mail</div>
+              <div class="text-body-secondary">{{ current_user.email }}</div>
+            </li>
+            <li class="list-group-item p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <div class="fw-semibold">Senha</div>
+                <div class="small text-body-secondary">Para trocar, você digita a senha atual e a nova.</div>
+              </div>
+              <a class="btn btn-outline-secondary" href="{{ url_for('contas.trocar_senha') }}">Trocar senha</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card border-danger-subtle">
+          <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <div class="fw-semibold text-danger-emphasis">Apagar conta</div>
+              <div class="small text-body-secondary">Apaga o seu progresso: os status, o histórico e o gráfico de atividade.</div>
+            </div>
+            <a class="btn btn-outline-danger" href="{{ url_for('contas.apagar') }}">Apagar conta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

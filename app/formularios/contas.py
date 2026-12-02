@@ -21,6 +21,16 @@ class FormCadastro(Formulario):
             raise ValidationError("Já existe uma conta com esse e-mail.")
 
 
+class FormNome(Formulario):
+    nome = StringField("Nome", filters=[aparar], validators=[DataRequired(), Length(max=60)])
+    enviar = SubmitField("Salvar")
+
+
+class FormApagarConta(Formulario):
+    senha = PasswordField("Sua senha", validators=[DataRequired()])
+    enviar = SubmitField("Apagar minha conta")
+
+
 class FormTrocarSenha(Formulario):
     senha_atual = PasswordField("Senha atual", validators=[DataRequired()])
     nova = PasswordField(

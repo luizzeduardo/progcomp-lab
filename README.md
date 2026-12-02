@@ -27,7 +27,7 @@ app/                    a aplicação (pacote Python)
   comandos.py           flask iniciar-banco e flask criar-admin
   modelos/              um arquivo por model
   formularios/          forms do Flask-WTF
-  servicos/             trocar status (e registrar a troca), montar o gráfico de atividade e limitar as tentativas de login
+  servicos/             trocar status (e registrar a troca), montar o gráfico de atividade, limitar as tentativas de login e apagar contas
   rotas/                um blueprint por área: principal, contas, progresso, problemas, admin
   dados/                conteúdo inicial: topicos.json (seções, tópicos, subtópicos, trilha) e problemas.json
   templates/
@@ -35,7 +35,7 @@ app/                    a aplicação (pacote Python)
     inicio.html         página inicial
     topico.html         layout dos tópicos: cabeçalho, sumário, problemas, referências e trilha
     topicos/            o texto de cada tópico (17 arquivos), cada um estendendo topico.html
-    contas/             entrar e criar conta
+    contas/             entrar, criar conta e Minha conta (nome, senha e apagar a conta)
     problemas/          sugerir um problema
     admin/              sugestões pendentes
     erro.html           página de erro
@@ -78,7 +78,9 @@ Os componentes que mostram dados do banco são templates Jinja (`templates/compo
 | `GET, POST /cadastro` | criar conta |
 | `GET, POST /entrar` | entrar |
 | `POST /sair` | sair |
+| `GET, POST /conta` | Minha conta: mudar o nome |
 | `GET, POST /conta/senha` | trocar a senha (pede a atual) |
+| `GET, POST /conta/apagar` | apagar a conta (pede a senha) |
 | `POST /topicos/<slug>/status` | trocar o status de um tópico |
 | `POST /problemas/<id>/status` | trocar o status de um problema |
 | `GET, POST /problemas/sugerir` | sugerir um problema e ver as próprias sugestões |
@@ -88,15 +90,15 @@ Os componentes que mostram dados do banco são templates Jinja (`templates/compo
 
 ### Formulários
 
-`FormCadastro`, `FormEntrar` e `FormTrocarSenha` (contas), `FormSugestao` (tópico, nome, link http/https e observação) e `FormStatus` (só aceita as opções de status do model).
+`FormCadastro`, `FormEntrar`, `FormNome`, `FormTrocarSenha` e `FormApagarConta` (contas), `FormSugestao` (tópico, nome, link http/https e observação) e `FormStatus` (só aceita as opções de status do model).
 
 ### Log
 
 Fica em `logs/guia-pcuff.log` (até 1 MB, mais 3 arquivos antigos) e também sai no terminal. O nível vem do `.env`:
 
 - `DEBUG`: cada requisição (método, caminho, status, tempo e usuário) e os erros de formulário.
-- `INFO`: cadastro, login, logout, troca de senha, troca de status, sugestão, aprovação, recusa e carga do banco.
-- `WARNING`: login que falhou, login bloqueado, senha atual errada na troca de senha e acesso negado.
+- `INFO`: cadastro, login, logout, troca de nome e de senha, conta apagada, troca de status, sugestão, aprovação, recusa e carga do banco.
+- `WARNING`: login que falhou, login bloqueado, senha errada ao trocar a senha ou apagar a conta e acesso negado.
 - `ERROR`: exceções, com o traceback.
 
 ```
@@ -115,7 +117,7 @@ Fica em `logs/guia-pcuff.log` (até 1 MB, mais 3 arquivos antigos) e também sai
 **Com conta** (Entrar -> Crie uma)
 
 - Depois de 5 senhas erradas em 15 minutos, o login daquele e-mail fica bloqueado por até 15 minutos. A tela diz quanto falta.
-- Em **Trocar senha** (no menu com o seu nome), digite a senha atual e a nova duas vezes. Errar a senha atual conta no mesmo limite do login.
+- Em **Minha conta** (no menu com o seu nome), mude o seu nome, troque a senha (digitando a atual e a nova duas vezes) ou apague a conta. Apagar pede a senha e apaga o seu progresso; os problemas que você sugeriu e já foram aprovados continuam no guia, sem o seu nome. Errar a senha nessas telas conta no mesmo limite do login.
 - No topo de cada tópico, escolha o seu status: Não comecei, Lendo, Praticando ou Concluído. Em "Para praticar", escolha o status de cada problema: Não tentei, Tentando, Resolvido ou Revisar. O status é salvo na hora.
 - Na página inicial, os cards e a trilha mostram o seu status em cada tópico.
 - Na página inicial, logo depois de "Sobre o projeto", fica **Seu progresso** (o item Meu progresso, no menu com o seu nome, leva até lá): os totais por status, o gráfico de atividade dos últimos 12 meses e as últimas trocas. Cada quadrado do gráfico é um dia: passe o mouse (ou, com o foco no gráfico, use as setas) para ver quantos problemas você resolveu e quantos tópicos marcou como praticando ou concluído. Só você vê esta parte.

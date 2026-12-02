@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.extensoes import db
-from app.modelos import TentativaLogin, Usuario
+from app.modelos import MudancaStatus, Problema, StatusTopico, TentativaLogin, Topico, Usuario
 from app.tempo import agora_utc
 
 
@@ -132,7 +132,8 @@ def test_trocar_senha_pede_login(cliente):
 def test_trocar_senha(app, cliente, criar_usuario, entrar):
     criar_usuario()
     entrar()
-    assert 'href="/conta/senha"' in cliente.get("/").get_data(as_text=True)
+    assert 'href="/conta"' in cliente.get("/").get_data(as_text=True)
+    assert 'href="/conta/senha"' in cliente.get("/conta").get_data(as_text=True)
     assert _trocar(cliente, "segredo123", "novasenha1").status_code == 302
 
     cliente.post("/sair")
@@ -163,3 +164,70 @@ def test_senha_atual_errada_conta_no_limite_do_login(cliente, criar_usuario, ent
 
     cliente.post("/sair")
     assert entrar().status_code == 429
+
+
+def test_minha_conta_pede_login(cliente):
+    for caminho in ["/conta", "/conta/apagar"]:
+        assert cliente.get(caminho).headers["Location"].startswith("/entrar")
+
+
+def test_mudar_nome(app, cliente, criar_usuario, entrar):
+    criar_usuario()
+    entrar()
+    assert 'value="Ana"' in cliente.get("/conta").get_data(as_text=True)
+    assert cliente.post("/conta", data={"nome": "  Ana Clara "}).status_code == 302
+    assert "Ana Clara" in cliente.get("/").get_data(as_text=True)
+    assert "Campo obrigatório." in cliente.post("/conta", data={"nome": "  "}).get_data(as_text=True)
+    with app.app_context():
+        assert db.session.get(Usuario, 1).nome == "Ana Clara"
+    assert "INFO app.rotas.contas: nome trocado: usuario=1" in app.config["LOG_ARQUIVO"].read_text(encoding="utf-8")
+
+
+def _progresso_e_sugestoes(app, id_usuario):
+    with app.app_context():
+        topico = db.session.scalar(select(Topico).filter_by(slug="fft"))
+        for situacao in (Problema.APROVADO, Problema.PENDENTE, Problema.RECUSADO):
+            url = f"https://atcoder.jp/{situacao}"
+            db.session.add(Problema(topico=topico, autor_id=id_usuario, nome=situacao, url=url, situacao=situacao))
+        db.session.add(StatusTopico(usuario_id=id_usuario, topico_id=topico.id, status="lendo"))
+        db.session.add(MudancaStatus(usuario_id=id_usuario, topico_id=topico.id, de="nao-comecei", para="lendo"))
+        db.session.commit()
+
+
+def _contar(app, modelo, **filtro):
+    with app.app_context():
+        return db.session.scalar(select(func.count()).select_from(modelo).filter_by(**filtro))
+
+
+def test_apagar_conta(app, cliente, criar_usuario, entrar):
+    id_ana = criar_usuario()
+    criar_usuario(nome="Bia", email="bia@exemplo.com")
+    _progresso_e_sugestoes(app, id_ana)
+    entrar()
+
+    assert "Senha incorreta." in cliente.post("/conta/apagar", data={"senha": "errada123"}).get_data(as_text=True)
+    assert _contar(app, Usuario) == 2
+
+    resposta = cliente.post("/conta/apagar", data={"senha": "segredo123"})
+    assert resposta.status_code == 302
+    assert cliente.get("/conta").status_code == 302  # saiu da conta
+    assert entrar().status_code == 200  # a conta não existe mais
+    assert _contar(app, Usuario) == 1
+    assert _contar(app, StatusTopico) == _contar(app, MudancaStatus) == 0
+    assert _contar(app, TentativaLogin, email="ana@exemplo.com") == 1  # só a do login de agora
+    with app.app_context():
+        sobrou = db.session.scalars(select(Problema).where(Problema.nome.in_(["aprovado", "pendente", "recusado"]))).all()
+        assert [(p.nome, p.autor_id) for p in sobrou] == [("aprovado", None)]
+    assert "INFO app.rotas.contas: conta apagada: usuario=1" in app.config["LOG_ARQUIVO"].read_text(encoding="utf-8")
+
+
+def test_unico_admin_nao_apaga_a_propria_conta(app, cliente, criar_usuario, entrar):
+    criar_usuario(admin=True)
+    entrar()
+    assert "Você é o único admin." in cliente.get("/conta/apagar").get_data(as_text=True)
+    cliente.post("/conta/apagar", data={"senha": "segredo123"})
+    assert _contar(app, Usuario) == 1
+
+    criar_usuario(nome="Bia", email="bia@exemplo.com", admin=True)
+    assert cliente.post("/conta/apagar", data={"senha": "segredo123"}).status_code == 302
+    assert _contar(app, Usuario, admin=True) == 1
