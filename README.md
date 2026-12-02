@@ -158,7 +158,6 @@ Para adicionar um tópico, coloque-o em `app/dados/topicos.json` (com os subtóp
    flask iniciar-banco
    flask criar-admin
    ```
-   O repositório é privado: no `git clone`, o GitHub pede o usuário e, no lugar da senha, um token de acesso (GitHub -> Settings -> Developer settings -> Personal access tokens).
 2. Na aba Web, crie o app em *Add a new web app* -> *Manual configuration* -> Python 3.13. Configure:
    - *Virtualenv*: `guia-pcuff`.
    - *Static files*: URL `/static/` e pasta `/home/USUARIO/guia-pcuff/app/static`.
