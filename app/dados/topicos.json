@@ -842,6 +842,10 @@
       "motivo": "BFS e DFS aparecem em quase toda prova."
     },
     {
+      "topico": "union-find",
+      "motivo": "Grupos que se juntam, e a base do algoritmo de Kruskal."
+    },
+    {
       "topico": "programacao-dinamica",
       "motivo": "A técnica mais cobrada nos problemas médios."
     },
@@ -850,12 +854,8 @@
       "motivo": "Contas com módulo, inverso e Chinese Remainder Theorem."
     },
     {
-      "topico": "primalidade-e-fatoracao",
-      "motivo": "Primos e fatores de números de até 10¹⁸."
-    },
-    {
-      "topico": "union-find",
-      "motivo": "Grupos que se juntam, e a base do algoritmo de Kruskal."
+      "topico": "sparse-table",
+      "motivo": "Mínimo de intervalo em O(1)."
     },
     {
       "topico": "arvore-de-fenwick",
@@ -866,28 +866,28 @@
       "motivo": "Consultas de intervalo com alterações, para qualquer operação."
     },
     {
-      "topico": "heavy-light-decomposition",
-      "motivo": "A Segment Tree levada para caminhos em árvores."
-    },
-    {
-      "topico": "sparse-table",
-      "motivo": "Mínimo de intervalo em O(1)."
-    },
-    {
       "topico": "decomposicao-sqrt",
       "motivo": "Uma alternativa simples, em O(√n), para consultas de intervalo."
+    },
+    {
+      "topico": "heavy-light-decomposition",
+      "motivo": "A Segment Tree levada para caminhos em árvores."
     },
     {
       "topico": "geometria",
       "motivo": "Cross Product, polígonos, Convex Hull e sweep line."
     },
     {
-      "topico": "fft",
-      "motivo": "Multiplicar polinômios rápido, e o que dá para contar com isso."
-    },
-    {
       "topico": "strings",
       "motivo": "Pattern matching, da trie ao Aho-Corasick."
+    },
+    {
+      "topico": "primalidade-e-fatoracao",
+      "motivo": "Primos e fatores de números de até 10¹⁸."
+    },
+    {
+      "topico": "fft",
+      "motivo": "Multiplicar polinômios rápido, e o que dá para contar com isso."
     }
   ]
 }
