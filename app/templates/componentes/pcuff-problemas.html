@@ -1,0 +1,22 @@
+{% from "componentes/pcuff-status.html" import form_status %}
+
+{% if problemas %}
+  <ul class="pcuff-problemas list-unstyled mb-0">
+    {% for problema in problemas %}
+      <li id="problema-{{ problema.id }}">
+        <div class="descricao">
+          <a href="{{ problema.url }}" target="_blank" rel="noopener{{ ' nofollow' if problema.ordem is none }}">{{ problema.nome }}</a>
+          ({{ problema.plataforma }})
+          {%- if problema.observacao %} - {{ problema.observacao | codigo }}{% endif %}
+          {%- if problema.autor %} <span class="small text-body-secondary">Sugerido por {{ problema.autor.nome }}.</span>{% endif %}
+        </div>
+        {% if current_user.is_authenticated %}
+          {{ form_status(url_for('progresso.status_problema', id=problema.id), status_de_problema,
+            status_problemas[problema.id], "Status de " ~ problema.nome, "status-problema-" ~ problema.id) }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Ainda não há problemas para este tópico.</p>
+{% endif %}

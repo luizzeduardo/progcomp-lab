@@ -1,0 +1,17 @@
+{% extends "pagina-estreita.html" %}
+{% from "componentes/campo.html" import botao, campo %}
+
+{% block titulo %}Trocar senha · {{ config.SITE_NOME }}{% endblock %}
+
+{% block coluna %}
+  <h1 class="h3 mb-2">Trocar senha</h1>
+  <p class="text-body-secondary mb-4">Para confirmar que é você, digite primeiro a senha atual.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ campo(form.senha_atual) }}
+    {{ campo(form.nova) }}
+    {{ campo(form.confirmacao) }}
+    {{ botao(form.enviar, "btn-primary w-100") }}
+  </form>
+  <p class="mt-4 mb-0"><a href="{{ url_for('contas.conta') }}">Voltar para Minha conta</a></p>
+{% endblock %}

@@ -1,0 +1,5 @@
+.pcuff-menu .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}

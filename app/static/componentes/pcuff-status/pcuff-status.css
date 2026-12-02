@@ -1,0 +1,10 @@
+pcuff-status {
+  display: block;
+}
+
+/* Os padrões do Bootstrap para .form-select ficam como reserva dos status sem cor (Não comecei, Não tentei). */
+pcuff-status .form-select {
+  color: var(--status-texto, var(--bs-body-color));
+  background-color: var(--status-fundo, var(--bs-body-bg));
+  border-color: var(--status-borda, var(--bs-border-color));
+}

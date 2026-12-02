@@ -1,0 +1,15 @@
+pcuff-voronoi {
+  display: block;
+}
+
+pcuff-voronoi .celula {
+  fill: transparent;
+  stroke: var(--bs-secondary-color);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+pcuff-voronoi .celula:hover,
+pcuff-voronoi .celula.ativa {
+  fill: rgba(var(--bs-primary-rgb), 0.15);
+}

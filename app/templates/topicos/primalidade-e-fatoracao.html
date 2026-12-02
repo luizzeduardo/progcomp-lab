@@ -1,0 +1,232 @@
+{% extends "topico.html" %}
+
+{% block explicacao %}
+  <section id="problema">
+    <h2>O problema</h2>
+    <p>
+      Para números até uns 10⁷, o <a href="{{ url_for('principal.topico', slug='teoria-dos-numeros', _anchor='primos') }}">Sieve of Eratosthenes</a> resolve
+      tudo. Mas como saber se <strong>10¹⁸ + 9</strong> é primo, ou fatorar um número desse tamanho? Testar
+      divisores até √n levaria 10⁹ passos por número. Esta página mostra como fazer isso em milissegundos,
+      começando por um teorema de 1640.
+    </p>
+  </section>
+
+  <section id="fermat">
+    <h2>Fermat's Little Theorem</h2>
+    <p>
+      O <strong>Pequeno Teorema de Fermat</strong> diz: se <code>p</code> é primo e <code>a</code> não é
+      múltiplo de <code>p</code>, então <strong><code>a<sup>p-1</sup> ≡ 1 (mod p)</code></strong>. Por exemplo,
+      3⁶ = 729 = 104 · 7 + 1, ou seja, 3⁶ ≡ 1 (mod 7).
+    </p>
+    <p>Ele aparece o tempo todo em maratonas:</p>
+    <ul>
+      <li>
+        <strong>Inverso modular:</strong> como <code>a · a<sup>p-2</sup> = a<sup>p-1</sup> ≡ 1</code>, o
+        inverso de <code>a</code> é <code>a<sup>p-2</sup></code>, calculado com
+        <a href="{{ url_for('principal.topico', slug='teoria-dos-numeros', _anchor='exponenciacao') }}">Binary Exponentiation</a>.
+      </li>
+      <li>
+        <strong>Expoentes gigantes:</strong> para calcular <code>a<sup>e</sup> mod p</code> com <code>e</code>
+        enorme, dá para trocar <code>e</code> por <code>e mod (p - 1)</code>, porque a cada
+        <code>p - 1</code> multiplicações o resultado volta a ser 1.
+      </li>
+    </ul>
+  </section>
+
+  <section id="teste-de-fermat">
+    <h2>Fermat Primality Test</h2>
+    <p>
+      Ao contrário: se <code>a<sup>n-1</sup> mod n</code> <strong>não</strong> der 1, então <code>n</code> com
+      certeza <strong>não é primo</strong>, e esse <code>a</code> é chamado de <em>testemunha</em>. Parece um
+      ótimo teste: sortear algumas bases e ver se alguma é testemunha.
+    </p>
+    <p>
+      O problema são os <strong>números de Carmichael</strong>, compostos que passam no teste para toda base
+      sem divisor em comum com eles. O menor é 561 = 3 · 11 · 17. Por isso o teste de Fermat sozinho não basta,
+      e na prática se usa o Miller-Rabin, que corrige essa falha.
+    </p>
+  </section>
+
+  <section id="miller-rabin">
+    <h2>Miller-Rabin</h2>
+    <p>
+      A ideia extra: se <code>p</code> é primo, a única forma de <code>x² ≡ 1 (mod p)</code> é
+      <code>x ≡ 1</code> ou <code>x ≡ -1</code>. Escrevendo <code>n - 1 = 2<sup>s</sup> · d</code>, com
+      <code>d</code> ímpar, calculamos <code>a<sup>d</sup></code> e elevamos ao quadrado <code>s</code> vezes. Num
+      primo, essa sequência ou já começa em 1, ou passa por <code>n - 1</code> antes de chegar a 1. Se nada disso
+      acontece, <code>n</code> é composto.
+    </p>
+    <p>
+      Para qualquer <code>n</code> menor que 2<sup>64</sup>, testar as 12 bases 2, 3, 5, ..., 37 (os 12 primeiros
+      primos) dá uma resposta <strong>certa</strong>, e não só provável.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        using u64 = unsigned long long;
+        using u128 = __uint128_t; // para multiplicar números de 64 bits sem estourar
+
+        u64 potenciaMod(u64 base, u64 expoente, u64 mod) {
+            u64 resultado = 1;
+            base %= mod;
+            while (expoente > 0) {
+                if (expoente & 1) resultado = (u128) resultado * base % mod;
+                base = (u128) base * base % mod;
+                expoente >>= 1;
+            }
+            return resultado;
+        }
+
+        // Resposta exata para qualquer n de 64 bits.
+        bool ehPrimo(u64 n) {
+            const u64 bases[] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
+            if (n < 2) return false;
+            for (u64 p : bases)
+                if (n % p == 0) return n == p;
+
+            u64 d = n - 1;
+            int s = 0;
+            while (d % 2 == 0) { // n - 1 = 2^s * d, com d ímpar
+                d /= 2;
+                s++;
+            }
+
+            for (u64 a : bases) {
+                u64 x = potenciaMod(a, d, n);
+                if (x == 1 || x == n - 1) continue;
+                bool passou = false;
+                for (int r = 1; r < s && !passou; r++) {
+                    x = (u128) x * x % n;
+                    passou = (x == n - 1);
+                }
+                if (!passou) return false; // a é testemunha: n é composto
+            }
+            return true;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p><strong>Complexidade:</strong> O(k log n), com k = 12 bases.</p>
+  </section>
+
+  <section id="floyd">
+    <h2>Floyd's Cycle-Finding</h2>
+    <p>
+      Antes de fatorar, uma peça que vale por si só. Numa sequência <code>x<sub>0</sub>, f(x<sub>0</sub>),
+      f(f(x<sub>0</sub>)), ...</code> com valores num conjunto finito, algum valor sempre se repete, e dali em
+      diante tudo se repete. O desenho parece a letra grega <strong>ρ</strong> (rho): um "cabo" e depois um ciclo.
+    </p>
+
+    <pcuff-grafo
+      vertices="x0:20,170 x1:75,145 x2:130,118 x3:180,90 x4:221,33 x5:289,55 x6:289,125 x7:221,147"
+      arestas="x0-x1 x1-x2 x2-x3 x3-x4 x4-x5 x5-x6 x6-x7 x7-x3"
+      legenda="A sequência x0, x1, x2... anda 3 passos até entrar num ciclo de tamanho 5 (x7 volta para x3)."
+    ></pcuff-grafo>
+
+    <p>
+      O <strong>algoritmo de Floyd</strong> (a "lebre e a tartaruga") encontra o ciclo usando só O(1) de memória:
+      a tartaruga anda 1 passo por vez e a lebre anda 2. Dentro do ciclo, a lebre ganha 1 passo de vantagem a cada
+      rodada, então as duas acabam se encontrando. Depois disso dá para achar onde o ciclo começa e o tamanho dele.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Na sequência x0, f(x0), f(f(x0)), ...: devolve {passos até o ciclo, tamanho do ciclo}.
+        pair<long long, long long> floyd(long long x0, function<long long(long long)> f) {
+            long long tartaruga = f(x0), lebre = f(f(x0));
+            while (tartaruga != lebre) { // a lebre anda 2 passos para cada 1 da tartaruga
+                tartaruga = f(tartaruga);
+                lebre = f(f(lebre));
+            }
+
+            long long inicio = 0; // recomeçando do início, as duas se encontram onde o ciclo começa
+            tartaruga = x0;
+            while (tartaruga != lebre) {
+                tartaruga = f(tartaruga);
+                lebre = f(lebre);
+                inicio++;
+            }
+
+            long long tamanho = 1; // uma volta completa no ciclo
+            lebre = f(tartaruga);
+            while (tartaruga != lebre) {
+                lebre = f(lebre);
+                tamanho++;
+            }
+            return {inicio, tamanho};
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O(μ + λ) passos, em que μ é o tamanho do "cabo" e λ o do ciclo. (Este é o
+      Floyd da detecção de ciclos; o Floyd-Warshall, de caminhos mínimos, está em
+      <a href="{{ url_for('principal.topico', slug='grafos', _anchor='floyd-warshall') }}">Grafos</a>.)
+    </p>
+  </section>
+
+  <section id="pollard-rho">
+    <h2>Pollard's Rho</h2>
+    <p>
+      Para achar um divisor de um número composto <code>n</code>, o <strong>Pollard Rho</strong> usa a sequência
+      pseudoaleatória <code>x -> x² + c (mod n)</code>. Seja <code>p</code> um divisor primo de <code>n</code>,
+      que não conhecemos. A mesma sequência olhada módulo <code>p</code> tem só <code>p</code> valores possíveis,
+      então ela entra num ciclo, e pelo <strong>paradoxo do aniversário</strong> isso acontece depois de uns √p
+      passos.
+    </p>
+    <p>
+      Não sabemos <code>p</code>, mas quando a tartaruga e a lebre de Floyd caem no mesmo valor módulo
+      <code>p</code>, a diferença entre elas é múltiplo de <code>p</code>. Então <code>mdc(|x - y|, n)</code> revela
+      um divisor. Se esse mdc der o próprio <code>n</code>, é só tentar de novo com outro <code>c</code>.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Um divisor de n diferente de 1 e de n. n precisa ser composto. Usa u64, u128 e ehPrimo de cima.
+        u64 pollardRho(u64 n) {
+            if (n % 2 == 0) return 2;
+            for (u64 c = 1;; c++) { // se uma função falhar, tenta a próxima
+                auto f = [&](u64 x) { return (u64) (((u128) x * x + c) % n); };
+                u64 tartaruga = 2, lebre = 2, d = 1;
+                while (d == 1) {
+                    tartaruga = f(tartaruga);
+                    lebre = f(f(lebre));
+                    d = gcd(tartaruga > lebre ? tartaruga - lebre : lebre - tartaruga, n);
+                }
+                if (d != n) return d;
+            }
+        }
+
+        // Fatores primos de n, com repetição (em ordem qualquer).
+        void fatorar(u64 n, vector<u64>& fatores) {
+            if (n == 1) return;
+            if (ehPrimo(n)) {
+                fatores.push_back(n);
+                return;
+            }
+            u64 d = pollardRho(n);
+            fatorar(d, fatores);
+            fatorar(n / d, fatores);
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> em média O(n<sup>1/4</sup>) passos para achar um divisor, o suficiente para
+      fatorar números de até 10¹⁸ em milissegundos. Por exemplo, 1000000007 · 998244353 sai na hora.
+    </p>
+  </section>
+{% endblock %}
+
+{% block referencias %}
+  <ul>
+    <li>
+      <a href="https://cp-algorithms.com/algebra/primality_tests.html" target="_blank" rel="noopener">Primality tests</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://cp-algorithms.com/algebra/factorization.html" target="_blank" rel="noopener">Integer factorization</a>
+      - cp-algorithms
+    </li>
+  </ul>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "pagina-estreita.html" %}
+{% from "componentes/campo.html" import botao, campo %}
+
+{% block titulo %}Apagar conta · {{ config.SITE_NOME }}{% endblock %}
+
+{% block coluna %}
+  <h1 class="h3 mb-3">Apagar conta</h1>
+  {% if unico_admin %}
+    <div class="alert alert-warning" role="alert">
+      Você é o único admin. Crie outro admin com <code class="text-nowrap">flask criar-admin</code> antes de apagar esta conta,
+      ou ninguém mais vai poder aprovar sugestões.
+    </div>
+  {% else %}
+    <div class="alert alert-danger" role="alert">
+      <p class="mb-2">Isto apaga a conta de <strong>{{ current_user.email }}</strong> e não dá para desfazer:</p>
+      <ul class="mb-0">
+        <li>o seu status em cada tópico e problema, o histórico e o gráfico de atividade;</li>
+        <li>as suas sugestões ainda pendentes ou recusadas.</li>
+      </ul>
+    </div>
+    <p class="text-body-secondary">Os problemas que você sugeriu e já foram aprovados continuam no guia, sem o seu nome.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ campo(form.senha) }}
+      {{ botao(form.enviar, "btn-danger w-100") }}
+    </form>
+  {% endif %}
+  <p class="mt-4 mb-0"><a href="{{ url_for('contas.conta') }}">Voltar para Minha conta</a></p>
+{% endblock %}

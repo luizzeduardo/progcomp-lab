@@ -1,0 +1,177 @@
+{% extends "topico.html" %}
+
+{% block explicacao %}
+  <section id="ideia">
+    <h2>A ideia</h2>
+    <p>
+      Pense num número entre 1 e 100 e responda só "maior" ou "menor". Chutando sempre o
+      <strong>meio</strong> do intervalo que sobrou (50, depois 25 ou 75...), cada resposta descarta metade
+      das possibilidades, e em no máximo 7 perguntas o número aparece. Isso é a <strong>busca
+      binária</strong> (<em>binary search</em>): O(log n) passos em vez de O(n).
+    </p>
+    <p>
+      Ela funciona sempre que a pergunta tem uma resposta <strong>monotônica</strong>: numa sequência de
+      posições (ou de valores), a resposta é "não" até certo ponto e "sim" dali em diante. Um vetor ordenado
+      é o caso mais comum, mas longe de ser o único.
+    </p>
+  </section>
+
+  <section id="vetor-ordenado">
+    <h2>Binary Search num vetor ordenado</h2>
+    <p>
+      A versão mais útil não procura um valor exato, e sim a <strong>primeira posição com
+      <code>a[i] &gt;= x</code></strong>. O intervalo <code>[ini, fim]</code> sempre contém a resposta; a
+      cada passo, olhamos o meio e jogamos fora a metade em que ela não pode estar.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Primeira posição i com a[i] >= x, ou a.size() se não existir. O vetor precisa estar ordenado.
+        int primeiraMaiorOuIgual(const vector<int>& a, int x) {
+            int ini = 0, fim = a.size(); // a resposta está sempre em [ini, fim]
+            while (ini < fim) {
+                int meio = ini + (fim - ini) / 2;
+                if (a[meio] >= x) fim = meio; // meio serve: a resposta é ele ou algo antes
+                else ini = meio + 1;          // meio não serve: a resposta está depois
+            }
+            return ini;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      Em 1, 3, 3, 3, 5, 8, a busca por 3 dá a posição 1, a busca por 4 dá a posição 4 (onde está o 5) e a
+      busca por 9 dá 6, o tamanho do vetor: nenhum elemento serve. <strong>Complexidade:</strong> O(log n).
+    </p>
+  </section>
+
+  <section id="stl">
+    <h2>Pronto no C++: lower_bound e upper_bound</h2>
+    <p>
+      A biblioteca padrão já traz essas buscas. <code>lower_bound</code> devolve o primeiro elemento
+      <strong>maior ou igual</strong> ao valor, e <code>upper_bound</code>, o primeiro
+      <strong>maior</strong>. A distância entre os dois é quantas vezes o valor aparece.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        vector<int> a = {1, 3, 3, 3, 5, 8}; // precisa estar ordenado
+
+        auto primeiroTres = lower_bound(a.begin(), a.end(), 3); // primeiro >= 3: posição 1
+        auto depoisDoTres = upper_bound(a.begin(), a.end(), 3); // primeiro > 3: posição 4
+        int quantosTres = depoisDoTres - primeiroTres;          // 3
+        bool temCinco = binary_search(a.begin(), a.end(), 5);   // true
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      Para saber a <strong>posição</strong>, subtraia o começo: <code>primeiroTres - a.begin()</code> dá 1.
+      O <code>set</code> e o <code>map</code> têm as mesmas buscas como métodos, como em
+      <a href="{{ url_for('principal.topico', slug='estruturas-basicas', _anchor='set-map') }}">estruturas básicas</a>.
+    </p>
+  </section>
+
+  <section id="na-resposta">
+    <h2>Binary Search na resposta</h2>
+    <p>
+      Muitos problemas pedem "o menor valor que funciona". Se dá para <strong>testar</strong> rápido se um
+      valor funciona, e se todo valor maior também funciona, a busca binária encontra o menor em O(log) testes.
+    </p>
+    <p>
+      Exemplo: <code>n</code> máquinas fabricam produtos, e a máquina <code>i</code> leva
+      <code>tempo[i]</code> segundos por produto. Qual o menor tempo para fabricar <code>t</code> produtos
+      usando todas ao mesmo tempo? Em <code>T</code> segundos, a máquina <code>i</code> faz
+      <code>T / tempo[i]</code> produtos; se <code>T</code> basta, qualquer tempo maior também basta. Com
+      máquinas de 3, 2 e 5 segundos e 7 produtos, em 8 segundos saem 2 + 4 + 1 = 7 produtos, mas em 7
+      segundos só 2 + 3 + 1 = 6. A resposta é 8.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Menor tempo para as máquinas, juntas, fabricarem t produtos (tempo[i] = segundos por produto).
+        long long menorTempo(const vector<long long>& tempo, long long t) {
+            auto basta = [&](long long T) { // em T segundos dá para fazer t produtos?
+                long long feitos = 0;
+                for (long long k : tempo) {
+                    feitos += T / k;
+                    if (feitos >= t) return true; // para cedo, antes de estourar
+                }
+                return false;
+            };
+
+            // Com a máquina mais rápida sozinha, t * (menor tempo) sempre basta.
+            long long ini = 0, fim = *min_element(tempo.begin(), tempo.end()) * t;
+            while (ini < fim) {
+                long long meio = ini + (fim - ini) / 2;
+                if (basta(meio)) fim = meio;
+                else ini = meio + 1;
+            }
+            return ini;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O(n log R), em que R é o tamanho do intervalo de respostas possíveis.
+    </p>
+  </section>
+
+  <section id="reais">
+    <h2>Binary Search em números reais</h2>
+    <p>
+      A mesma ideia funciona com <code>double</code>, só que o intervalo nunca "fecha". Em vez de parar
+      quando <code>ini == fim</code>, faça um número fixo de passos: cada passo corta o intervalo pela
+      metade, então 100 passos dão precisão mais que suficiente.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Raiz quadrada de x >= 0, só com busca binária.
+        double raiz(double x) {
+            double ini = 0, fim = max(1.0, x); // a raiz está sempre entre ini e fim
+            for (int passo = 0; passo < 100; passo++) {
+                double meio = (ini + fim) / 2;
+                if (meio * meio >= x) fim = meio;
+                else ini = meio;
+            }
+            return fim;
+        }
+      </script>
+    </pcuff-codigo>
+  </section>
+
+  <section id="cuidados">
+    <h2>Cuidados</h2>
+    <ul>
+      <li>
+        <strong>Estouro no meio:</strong> <code>(ini + fim) / 2</code> pode passar do limite do tipo quando os
+        valores são grandes. Use <code>ini + (fim - ini) / 2</code>.
+      </li>
+      <li>
+        <strong>Laço infinito:</strong> quando o meio não serve, avance com <code>ini = meio + 1</code>. Com
+        <code>ini = meio</code>, um intervalo de tamanho 2 pode nunca diminuir.
+      </li>
+      <li>
+        <strong>Limites:</strong> o valor inicial de <code>fim</code> precisa ser uma resposta que com certeza
+        funciona, e o de <code>ini</code>, o menor valor possível.
+      </li>
+      <li>
+        <strong>Monotonia:</strong> antes de tudo, confira que "se funciona para x, funciona para qualquer
+        valor maior". Sem isso, a busca binária dá resposta errada sem avisar.
+      </li>
+    </ul>
+  </section>
+{% endblock %}
+
+{% block referencias %}
+  <ul>
+    <li>
+      <a href="https://cp-algorithms.com/num_methods/binary_search.html" target="_blank" rel="noopener">Binary Search</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://usaco.guide/silver/binary-search" target="_blank" rel="noopener">Binary Search</a>
+      (Silver) - USACO Guide
+    </li>
+  </ul>
+{% endblock %}

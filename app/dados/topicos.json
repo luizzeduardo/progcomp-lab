@@ -1,0 +1,893 @@
+{
+  "secoes": [
+    {
+      "slug": "algoritmos",
+      "titulo": "Algoritmos",
+      "descricao": "As técnicas que mais aparecem em maratonas de programação.",
+      "topicos": [
+        {
+          "slug": "busca-binaria",
+          "titulo": "Binary Search",
+          "resumo": "Buscas em O(log n) em vetores ordenados e na resposta.",
+          "icone": "arrows-collapse",
+          "palavras_chave": [
+            "busca binária",
+            "lower_bound",
+            "upper_bound",
+            "busca na resposta",
+            "bissecção"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "vetor-ordenado",
+              "titulo": "Binary Search num vetor ordenado",
+              "palavras_chave": [
+                "busca binária"
+              ]
+            },
+            {
+              "ancora": "stl",
+              "titulo": "Pronto no C++: lower_bound e upper_bound"
+            },
+            {
+              "ancora": "na-resposta",
+              "titulo": "Binary Search na resposta",
+              "palavras_chave": [
+                "busca na resposta"
+              ]
+            },
+            {
+              "ancora": "reais",
+              "titulo": "Binary Search em números reais",
+              "palavras_chave": [
+                "bissecção"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "dois-ponteiros",
+          "titulo": "Two Pointers e Sliding Window",
+          "resumo": "Duas posições percorrendo o vetor: O(n) no lugar de O(n²).",
+          "icone": "arrow-left-right",
+          "palavras_chave": [
+            "dois ponteiros",
+            "janela deslizante",
+            "mínimo da janela",
+            "deque"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "soma-de-dois",
+              "titulo": "Two Pointers nas pontas: soma de dois",
+              "palavras_chave": [
+                "dois ponteiros",
+                "two sum"
+              ]
+            },
+            {
+              "ancora": "janela-variavel",
+              "titulo": "Sliding Window de tamanho variável",
+              "palavras_chave": [
+                "janela deslizante"
+              ]
+            },
+            {
+              "ancora": "janela-fixa",
+              "titulo": "Sliding Window de tamanho fixo",
+              "palavras_chave": [
+                "janela deslizante"
+              ]
+            },
+            {
+              "ancora": "minimo-da-janela",
+              "titulo": "Sliding Window Minimum",
+              "palavras_chave": [
+                "mínimo da janela",
+                "deque"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "algoritmos-gulosos",
+          "titulo": "Greedy",
+          "resumo": "Escolhas locais que dão a resposta ótima, e como provar que funcionam.",
+          "icone": "coin",
+          "palavras_chave": [
+            "guloso",
+            "algoritmos gulosos",
+            "exchange argument",
+            "activity selection",
+            "scheduling",
+            "mediana"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "activity-selection",
+              "titulo": "Activity Selection",
+              "palavras_chave": [
+                "seleção de atividades"
+              ]
+            },
+            {
+              "ancora": "exchange-argument",
+              "titulo": "Exchange Argument: por que funciona",
+              "palavras_chave": [
+                "argumento de troca"
+              ]
+            },
+            {
+              "ancora": "scheduling",
+              "titulo": "Scheduling: tarefas e prazos",
+              "palavras_chave": [
+                "escalonamento"
+              ]
+            },
+            {
+              "ancora": "mediana",
+              "titulo": "Mediana: igualar com custo mínimo"
+            }
+          ]
+        },
+        {
+          "slug": "grafos",
+          "titulo": "Grafos",
+          "resumo": "BFS, DFS, Dijkstra e Floyd-Warshall.",
+          "icone": "diagram-3",
+          "palavras_chave": [
+            "busca em largura",
+            "busca em profundidade",
+            "bipartido",
+            "caminho mínimo",
+            "componentes conexas"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "representacao",
+              "titulo": "Como guardar um grafo na memória",
+              "palavras_chave": [
+                "lista de adjacência",
+                "matriz de adjacência"
+              ]
+            },
+            {
+              "ancora": "dfs",
+              "titulo": "DFS (busca em profundidade)",
+              "palavras_chave": [
+                "depth-first search",
+                "componentes conexas"
+              ]
+            },
+            {
+              "ancora": "bipartido",
+              "titulo": "Bipartite Graphs",
+              "palavras_chave": [
+                "bipartido"
+              ]
+            },
+            {
+              "ancora": "bfs",
+              "titulo": "BFS (busca em largura)",
+              "palavras_chave": [
+                "breadth-first search"
+              ]
+            },
+            {
+              "ancora": "dijkstra",
+              "titulo": "Dijkstra: caminho mínimo com pesos"
+            },
+            {
+              "ancora": "floyd-warshall",
+              "titulo": "Floyd-Warshall: todos os pares"
+            }
+          ]
+        },
+        {
+          "slug": "programacao-dinamica",
+          "titulo": "Dynamic Programming",
+          "resumo": "Memoization, Knapsack, LIS, Kadane e outros clássicos.",
+          "icone": "grid-3x3-gap",
+          "palavras_chave": [
+            "programação dinâmica",
+            "dp",
+            "pd",
+            "memoização",
+            "mochila",
+            "soma máxima",
+            "subarray",
+            "lcs",
+            "moedas",
+            "fibonacci",
+            "caminhos em grade"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "memoizacao",
+              "titulo": "Memoization e Tabulation",
+              "palavras_chave": [
+                "memoização",
+                "tabulação"
+              ]
+            },
+            {
+              "ancora": "kadane",
+              "titulo": "Kadane: maior soma de subarray",
+              "palavras_chave": [
+                "soma máxima"
+              ]
+            },
+            {
+              "ancora": "contando",
+              "titulo": "Contando maneiras",
+              "palavras_chave": [
+                "moedas",
+                "fibonacci"
+              ]
+            },
+            {
+              "ancora": "mochila",
+              "titulo": "Knapsack",
+              "palavras_chave": [
+                "mochila"
+              ]
+            },
+            {
+              "ancora": "grade",
+              "titulo": "Grid Paths",
+              "palavras_chave": [
+                "caminhos em grade"
+              ]
+            },
+            {
+              "ancora": "lis",
+              "titulo": "LIS (maior subsequência crescente)"
+            }
+          ]
+        },
+        {
+          "slug": "strings",
+          "titulo": "Strings",
+          "resumo": "Trie, KMP e Aho-Corasick.",
+          "icone": "alphabet",
+          "palavras_chave": [
+            "função prefixo",
+            "prefix function",
+            "busca de padrão",
+            "pattern matching",
+            "texto"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "conceitos",
+              "titulo": "Pattern Matching",
+              "palavras_chave": [
+                "busca de padrão"
+              ]
+            },
+            {
+              "ancora": "trie",
+              "titulo": "Trie (árvore de prefixos)",
+              "palavras_chave": [
+                "prefix tree"
+              ]
+            },
+            {
+              "ancora": "kmp",
+              "titulo": "KMP e Prefix Function",
+              "palavras_chave": [
+                "função prefixo"
+              ]
+            },
+            {
+              "ancora": "aho-corasick",
+              "titulo": "Aho-Corasick",
+              "palavras_chave": [
+                "vários padrões"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "matematica",
+      "titulo": "Matemática",
+      "descricao": "Números, primos, polinômios e geometria.",
+      "topicos": [
+        {
+          "slug": "teoria-dos-numeros",
+          "titulo": "Teoria dos Números",
+          "resumo": "Binary Exponentiation, Sieve of Eratosthenes, Extended Euclid e Chinese Remainder Theorem.",
+          "icone": "calculator",
+          "palavras_chave": [
+            "aritmética modular",
+            "exponenciação rápida",
+            "crivo",
+            "eratóstenes",
+            "primos",
+            "mdc",
+            "mmc",
+            "gcd",
+            "euclides",
+            "inverso modular",
+            "diofantina",
+            "diophantine",
+            "teorema chinês do resto",
+            "tcr",
+            "crt"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "aritmetica-modular",
+              "titulo": "Modular Arithmetic",
+              "palavras_chave": [
+                "aritmética modular"
+              ]
+            },
+            {
+              "ancora": "exponenciacao",
+              "titulo": "Binary Exponentiation",
+              "palavras_chave": [
+                "exponenciação rápida"
+              ]
+            },
+            {
+              "ancora": "primos",
+              "titulo": "Sieve of Eratosthenes",
+              "palavras_chave": [
+                "crivo",
+                "eratóstenes",
+                "primos"
+              ]
+            },
+            {
+              "ancora": "mdc",
+              "titulo": "GCD e LCM (MDC e MMC)",
+              "palavras_chave": [
+                "euclides"
+              ]
+            },
+            {
+              "ancora": "euclides-estendido",
+              "titulo": "Extended Euclidean Algorithm",
+              "palavras_chave": [
+                "euclides estendido"
+              ]
+            },
+            {
+              "ancora": "equacoes-diofantinas",
+              "titulo": "Linear Diophantine Equations",
+              "palavras_chave": [
+                "diofantina"
+              ]
+            },
+            {
+              "ancora": "inverso-modular",
+              "titulo": "Modular Inverse",
+              "palavras_chave": [
+                "inverso modular"
+              ]
+            },
+            {
+              "ancora": "teorema-chines-do-resto",
+              "titulo": "Chinese Remainder Theorem",
+              "palavras_chave": [
+                "teorema chinês do resto",
+                "tcr",
+                "crt"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "primalidade-e-fatoracao",
+          "titulo": "Primalidade e Fatoração",
+          "resumo": "Fermat's Little Theorem, Miller-Rabin, Floyd's Cycle-Finding e Pollard's Rho.",
+          "icone": "key",
+          "palavras_chave": [
+            "pequeno teorema de fermat",
+            "teste de fermat",
+            "carmichael",
+            "miller-rabin",
+            "pollard rho",
+            "floyd",
+            "lebre e tartaruga",
+            "detecção de ciclo",
+            "fatorar",
+            "primo"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "fermat",
+              "titulo": "Fermat's Little Theorem",
+              "palavras_chave": [
+                "pequeno teorema de fermat"
+              ]
+            },
+            {
+              "ancora": "teste-de-fermat",
+              "titulo": "Fermat Primality Test",
+              "palavras_chave": [
+                "teste de fermat",
+                "carmichael"
+              ]
+            },
+            {
+              "ancora": "miller-rabin",
+              "titulo": "Miller-Rabin",
+              "palavras_chave": [
+                "teste de primalidade"
+              ]
+            },
+            {
+              "ancora": "floyd",
+              "titulo": "Floyd's Cycle-Finding",
+              "palavras_chave": [
+                "lebre e tartaruga",
+                "detecção de ciclo"
+              ]
+            },
+            {
+              "ancora": "pollard-rho",
+              "titulo": "Pollard's Rho",
+              "palavras_chave": [
+                "fatorar"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "fft",
+          "titulo": "FFT",
+          "resumo": "Multiplicação de polinômios em O(n log n).",
+          "icone": "soundwave",
+          "palavras_chave": [
+            "fast fourier transform",
+            "transformada de fourier",
+            "polinômio",
+            "convolução",
+            "convolution",
+            "ntt"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "point-value",
+              "titulo": "Point-Value Representation",
+              "palavras_chave": [
+                "representação por pontos"
+              ]
+            },
+            {
+              "ancora": "roots-of-unity",
+              "titulo": "Divide and Conquer com Roots of Unity",
+              "palavras_chave": [
+                "raízes da unidade"
+              ]
+            },
+            {
+              "ancora": "precisao",
+              "titulo": "Precisão e NTT",
+              "palavras_chave": [
+                "number theoretic transform"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "geometria",
+          "titulo": "Geometria",
+          "resumo": "Cross Product, polígonos, Pick's Theorem, Convex Hull, Closest Pair e Voronoi.",
+          "icone": "pentagon",
+          "palavras_chave": [
+            "produto vetorial",
+            "produto escalar",
+            "dot product",
+            "orientação",
+            "distância",
+            "interseção de segmentos",
+            "cadarço",
+            "shoelace",
+            "área de polígono",
+            "ponto no polígono",
+            "point in polygon",
+            "ray casting",
+            "pontos inteiros",
+            "fecho convexo",
+            "par mais próximo",
+            "linha de varredura",
+            "sweep line",
+            "distância de Manhattan",
+            "diagrama de Voronoi",
+            "mediatriz",
+            "maior círculo vazio",
+            "Delaunay",
+            "triangulação de Delaunay"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "pontos",
+              "titulo": "Pontos e vetores"
+            },
+            {
+              "ancora": "produto-vetorial",
+              "titulo": "Cross Product e orientação",
+              "palavras_chave": [
+                "produto vetorial"
+              ]
+            },
+            {
+              "ancora": "produto-escalar",
+              "titulo": "Dot Product e distâncias",
+              "palavras_chave": [
+                "produto escalar"
+              ]
+            },
+            {
+              "ancora": "intersecao",
+              "titulo": "Segment Intersection",
+              "palavras_chave": [
+                "interseção de segmentos"
+              ]
+            },
+            {
+              "ancora": "area",
+              "titulo": "Shoelace Formula: área de polígono",
+              "palavras_chave": [
+                "cadarço"
+              ]
+            },
+            {
+              "ancora": "ponto-no-poligono",
+              "titulo": "Point in Polygon",
+              "palavras_chave": [
+                "ponto no polígono",
+                "ray casting"
+              ]
+            },
+            {
+              "ancora": "pick",
+              "titulo": "Pick's Theorem: pontos inteiros"
+            },
+            {
+              "ancora": "fecho-convexo",
+              "titulo": "Convex Hull",
+              "palavras_chave": [
+                "fecho convexo"
+              ]
+            },
+            {
+              "ancora": "par-mais-proximo",
+              "titulo": "Closest Pair of Points: sweep line",
+              "palavras_chave": [
+                "par mais próximo",
+                "linha de varredura"
+              ]
+            },
+            {
+              "ancora": "manhattan",
+              "titulo": "Manhattan Distance",
+              "palavras_chave": [
+                "distância de Manhattan"
+              ]
+            },
+            {
+              "ancora": "voronoi",
+              "titulo": "Voronoi Diagram",
+              "palavras_chave": [
+                "diagrama de Voronoi",
+                "Delaunay",
+                "maior círculo vazio"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "numeros-de-catalan",
+          "titulo": "Catalan Numbers",
+          "resumo": "A sequência 1, 1, 2, 5, 14... que conta parênteses balanceados, árvores e caminhos.",
+          "icone": "braces",
+          "palavras_chave": [
+            "números de catalan",
+            "combinatória",
+            "contagem",
+            "parênteses balanceados",
+            "árvores binárias",
+            "triangulações",
+            "caminhos de dyck",
+            "coeficiente binomial"
+          ],
+          "disponivel": false
+        }
+      ]
+    },
+    {
+      "slug": "estruturas",
+      "titulo": "Estruturas de Dados",
+      "descricao": "Como organizar os dados para responder consultas rápido.",
+      "topicos": [
+        {
+          "slug": "estruturas-basicas",
+          "titulo": "Estruturas básicas",
+          "resumo": "Stack, Queue, Priority Queue, Set, Map e Prefix Sums.",
+          "icone": "layers",
+          "palavras_chave": [
+            "pilha",
+            "fila",
+            "deque",
+            "fila de prioridade",
+            "heap",
+            "multiset",
+            "pilha monotônica",
+            "monotonic stack",
+            "somas de prefixo"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "pilha-fila",
+              "titulo": "Stack, Queue e Deque",
+              "palavras_chave": [
+                "pilha",
+                "fila"
+              ]
+            },
+            {
+              "ancora": "pilha-monotonica",
+              "titulo": "Monotonic Stack",
+              "palavras_chave": [
+                "pilha monotônica"
+              ]
+            },
+            {
+              "ancora": "heap",
+              "titulo": "Priority Queue (heap)",
+              "palavras_chave": [
+                "fila de prioridade"
+              ]
+            },
+            {
+              "ancora": "set-map",
+              "titulo": "Set e Map",
+              "palavras_chave": [
+                "multiset"
+              ]
+            },
+            {
+              "ancora": "prefixos",
+              "titulo": "Prefix Sums",
+              "palavras_chave": [
+                "somas de prefixo"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "arvore-de-fenwick",
+          "titulo": "Fenwick Tree",
+          "resumo": "Alterar valores e somar intervalos em O(log n).",
+          "icone": "bar-chart-steps",
+          "palavras_chave": [
+            "árvore de fenwick",
+            "bit",
+            "binary indexed tree",
+            "soma de intervalo",
+            "inversões"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "intervalo-ponto",
+              "titulo": "Range Update, Point Query",
+              "palavras_chave": [
+                "somar em intervalo"
+              ]
+            },
+            {
+              "ancora": "inversoes",
+              "titulo": "Aplicação: contar inversões",
+              "palavras_chave": [
+                "inversões"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "arvore-de-segmentos",
+          "titulo": "Segment Tree",
+          "resumo": "Consultas e alterações em intervalos, para soma, mínimo e mais, e a versão persistente.",
+          "icone": "diagram-2",
+          "palavras_chave": [
+            "árvore de segmentos",
+            "seg tree",
+            "segtree",
+            "rmq",
+            "mínimo de intervalo",
+            "lazy propagation",
+            "árvore persistente",
+            "persistent segment tree",
+            "versões",
+            "k-ésimo menor"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "persistente",
+              "titulo": "Persistent Segment Tree",
+              "palavras_chave": [
+                "árvore persistente",
+                "versões",
+                "k-ésimo menor"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "sparse-table",
+          "titulo": "Sparse Table",
+          "resumo": "Mínimo de um intervalo em O(1), sem alterações.",
+          "icone": "table",
+          "palavras_chave": [
+            "rmq",
+            "range minimum query",
+            "mínimo de intervalo"
+          ]
+        },
+        {
+          "slug": "decomposicao-sqrt",
+          "titulo": "Sqrt Decomposition",
+          "resumo": "Blocos de tamanho √n para consultas de intervalo em O(√n) e o Mo's Algorithm para perguntas offline.",
+          "icone": "bricks",
+          "palavras_chave": [
+            "decomposição em raiz",
+            "raiz quadrada",
+            "blocos",
+            "algoritmo de mo",
+            "mo's algorithm",
+            "consultas offline",
+            "valores distintos"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "mo",
+              "titulo": "Mo's Algorithm",
+              "palavras_chave": [
+                "algoritmo de mo",
+                "consultas offline",
+                "valores distintos"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "union-find",
+          "titulo": "Union-Find",
+          "resumo": "Unir grupos e saber quem está junto, quase em O(1).",
+          "icone": "link-45deg",
+          "palavras_chave": [
+            "dsu",
+            "disjoint set union",
+            "kruskal",
+            "árvore geradora mínima"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "otimizacoes",
+              "titulo": "Path Compression e Union by Size",
+              "palavras_chave": [
+                "compressão de caminho"
+              ]
+            },
+            {
+              "ancora": "componentes",
+              "titulo": "Aplicação: componentes que crescem"
+            },
+            {
+              "ancora": "kruskal",
+              "titulo": "Aplicação: Kruskal",
+              "palavras_chave": [
+                "árvore geradora mínima"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "heavy-light-decomposition",
+          "titulo": "Heavy-Light Decomposition",
+          "resumo": "Consultas em caminhos de árvores em O(log² n).",
+          "icone": "share",
+          "palavras_chave": [
+            "hld",
+            "decomposição pesado-leve",
+            "caminho em árvore",
+            "path queries",
+            "cadeias"
+          ],
+          "subtopicos": [
+            {
+              "ancora": "heavy-light",
+              "titulo": "Heavy e Light Edges",
+              "palavras_chave": [
+                "pesado-leve"
+              ]
+            },
+            {
+              "ancora": "path-queries",
+              "titulo": "Path Queries",
+              "palavras_chave": [
+                "caminho em árvore"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "trilha": [
+    {
+      "topico": "estruturas-basicas",
+      "motivo": "As ferramentas do dia a dia: stack, queue, set e map."
+    },
+    {
+      "topico": "busca-binaria",
+      "motivo": "Dividir pela metade: em vetores ordenados e na resposta."
+    },
+    {
+      "topico": "dois-ponteiros",
+      "motivo": "Trocar laços O(n²) por uma passada só."
+    },
+    {
+      "topico": "algoritmos-gulosos",
+      "motivo": "A escolha óbvia, e como provar que ela está certa."
+    },
+    {
+      "topico": "grafos",
+      "motivo": "BFS e DFS aparecem em quase toda prova."
+    },
+    {
+      "topico": "programacao-dinamica",
+      "motivo": "A técnica mais cobrada nos problemas médios."
+    },
+    {
+      "topico": "teoria-dos-numeros",
+      "motivo": "Contas com módulo, inverso e Chinese Remainder Theorem."
+    },
+    {
+      "topico": "primalidade-e-fatoracao",
+      "motivo": "Primos e fatores de números de até 10¹⁸."
+    },
+    {
+      "topico": "union-find",
+      "motivo": "Grupos que se juntam, e a base do algoritmo de Kruskal."
+    },
+    {
+      "topico": "arvore-de-fenwick",
+      "motivo": "Somas de intervalo com valores que mudam."
+    },
+    {
+      "topico": "arvore-de-segmentos",
+      "motivo": "Consultas de intervalo com alterações, para qualquer operação."
+    },
+    {
+      "topico": "heavy-light-decomposition",
+      "motivo": "A Segment Tree levada para caminhos em árvores."
+    },
+    {
+      "topico": "sparse-table",
+      "motivo": "Mínimo de intervalo em O(1)."
+    },
+    {
+      "topico": "decomposicao-sqrt",
+      "motivo": "Uma alternativa simples, em O(√n), para consultas de intervalo."
+    },
+    {
+      "topico": "geometria",
+      "motivo": "Cross Product, polígonos, Convex Hull e sweep line."
+    },
+    {
+      "topico": "fft",
+      "motivo": "Multiplicar polinômios rápido, e o que dá para contar com isso."
+    },
+    {
+      "topico": "strings",
+      "motivo": "Pattern matching, da trie ao Aho-Corasick."
+    }
+  ]
+}

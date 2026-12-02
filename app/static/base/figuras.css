@@ -1,0 +1,33 @@
+/* Figuras com pontos rotulados: pcuff-grafo e pcuff-voronoi. */
+.pcuff-figura svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.pcuff-figura .vertice {
+  fill: var(--bs-body-bg);
+  stroke: var(--bs-primary);
+  stroke-width: 2;
+}
+
+.pcuff-figura .rotulo {
+  fill: var(--bs-body-color);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Pontos arrastáveis: o ArrastarVertices (base/arrastar-vertices.js) marca o SVG. */
+svg.arrastavel :is(.vertice, .rotulo) {
+  cursor: grab;
+  touch-action: none; /* no celular, arrastar o ponto não rola a página */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+svg.arrastando,
+svg.arrastando * {
+  cursor: grabbing;
+}

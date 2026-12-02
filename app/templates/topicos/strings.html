@@ -1,0 +1,284 @@
+{% extends "topico.html" %}
+
+{% block explicacao %}
+  <section id="conceitos">
+    <h2>Pattern Matching</h2>
+    <p>
+      O problema mais comum com strings é a <strong>busca de padrão</strong>: onde uma palavra
+      (o <strong>padrão</strong>, de tamanho m) aparece dentro de um <strong>texto</strong> (de
+      tamanho n)? Alguns termos usados nesta página:
+    </p>
+    <ul>
+      <li><strong>Prefixo:</strong> um começo da string. Os prefixos de "casa" são "c", "ca", "cas" e "casa".</li>
+      <li><strong>Sufixo:</strong> um final da string: "a", "sa", "asa" e "casa".</li>
+      <li><strong>Próprio:</strong> um prefixo ou sufixo que não é a string inteira.</li>
+    </ul>
+    <p>
+      A busca ingênua testa o padrão em cada posição do texto e custa O(n · m) no pior caso. Com
+      n = m = 10⁵, por exemplo procurando "aaa...ab" em "aaaa...a", isso dá 10¹⁰ comparações. Os
+      algoritmos desta página fazem a busca em tempo linear.
+    </p>
+  </section>
+
+  <section id="trie">
+    <h2>Trie (árvore de prefixos)</h2>
+    <p>
+      Uma <strong>trie</strong> guarda um conjunto de palavras numa árvore em que cada aresta é uma
+      letra e cada nó representa um <strong>prefixo</strong>. Palavras com o mesmo começo compartilham
+      o mesmo caminho: "casa", "caso" e "cor" dividem o nó "c", e "casa" e "caso" dividem também
+      "ca" e "cas". Assim, perguntas como "essa palavra existe?" ou "quantas palavras começam com
+      <code>cas</code>?" custam só O(tamanho da pergunta).
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Palavras com letras de 'a' a 'z'.
+        struct Trie {
+            vector<array<int, 26>> filho; // filho[v][c] = nó seguinte pela letra c, ou -1
+            vector<int> terminaAqui;      // quantas palavras terminam em cada nó
+            vector<int> passaAqui;        // quantas palavras têm o prefixo de cada nó
+
+            Trie() { novoNo(); } // o nó 0 é a raiz, o prefixo vazio
+
+            int novoNo() {
+                filho.push_back({});
+                filho.back().fill(-1);
+                terminaAqui.push_back(0);
+                passaAqui.push_back(0);
+                return filho.size() - 1;
+            }
+
+            void inserir(const string& palavra) {
+                int v = 0;
+                passaAqui[v]++;
+                for (char ch : palavra) {
+                    int c = ch - 'a';
+                    if (filho[v][c] == -1) {
+                        int novo = novoNo();
+                        filho[v][c] = novo;
+                    }
+                    v = filho[v][c];
+                    passaAqui[v]++;
+                }
+                terminaAqui[v]++;
+            }
+
+            // Nó que representa s, ou -1 se nenhuma palavra começa com s.
+            int descer(const string& s) {
+                int v = 0;
+                for (char ch : s) {
+                    v = filho[v][ch - 'a'];
+                    if (v == -1) return -1;
+                }
+                return v;
+            }
+
+            bool contem(const string& palavra) {
+                int v = descer(palavra);
+                return v != -1 && terminaAqui[v] > 0;
+            }
+
+            int comPrefixo(const string& prefixo) {
+                int v = descer(prefixo);
+                return v == -1 ? 0 : passaAqui[v];
+            }
+        };
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      Com "casa", "caso" e "cor" inseridas: <code>comPrefixo("cas")</code> dá 2,
+      <code>contem("cas")</code> dá falso (é só um prefixo) e <code>contem("cor")</code> dá
+      verdadeiro. <strong>Complexidade:</strong> O(tamanho da palavra) por operação.
+    </p>
+  </section>
+
+  <section id="kmp">
+    <h2>KMP e Prefix Function</h2>
+    <p>
+      A <strong>função prefixo</strong> de uma string <code>s</code> é um vetor em que
+      <code>pi[i]</code> é o tamanho do maior prefixo <strong>próprio</strong> de
+      <code>s[0..i]</code> que também é sufixo dele. Para "abcabcd", ela vale 0, 0, 0, 1, 2, 3, 0:
+      em "abcabc", por exemplo, o prefixo "abc" também é sufixo.
+    </p>
+    <p>
+      Ela é calculada em O(n) reaproveitando os valores anteriores: quando o próximo caractere não
+      combina, em vez de recomeçar do zero, o algoritmo "pula" para o próximo prefixo que ainda pode
+      ser estendido.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        vector<int> funcaoPrefixo(const string& s) {
+            int n = s.size();
+            vector<int> pi(n, 0);
+            for (int i = 1; i < n; i++) {
+                int j = pi[i - 1];
+                while (j > 0 && s[i] != s[j])
+                    j = pi[j - 1]; // tenta o próximo prefixo menor
+                if (s[i] == s[j])
+                    j++;
+                pi[i] = j;
+            }
+            return pi;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      Para <strong>buscar</strong> um padrão, esse é o algoritmo de Knuth-Morris-Pratt (KMP): calcule
+      a função prefixo de <code>padrão + '#' + texto</code>. O <code>#</code> (um caractere que não
+      aparece em nenhum dos dois) impede que <code>pi</code> passe do tamanho do padrão, e toda
+      posição com <code>pi[i] == m</code> é o fim de uma ocorrência.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Posições (contando de 0) em que o padrão, não vazio, começa no texto.
+        vector<int> buscar(const string& padrao, const string& texto) {
+            string s = padrao + '#' + texto;
+            vector<int> pi = funcaoPrefixo(s);
+            int m = padrao.size();
+            vector<int> posicoes;
+            for (int i = m + 1; i < (int) s.size(); i++)
+                if (pi[i] == m)
+                    posicoes.push_back(i - 2 * m);
+            return posicoes;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      Buscando "aba" em "abababa", as ocorrências começam em 0, 2 e 4, incluindo as que se
+      sobrepõem. <strong>Complexidade:</strong> O(n + m).
+    </p>
+  </section>
+
+  <section id="aho-corasick">
+    <h2>Aho-Corasick</h2>
+    <p>
+      E se forem <strong>muitos padrões</strong> ao mesmo tempo? Rodar o KMP para cada um custa
+      O(k · n) para k padrões. O <strong>Aho-Corasick</strong> junta as duas ideias anteriores e acha
+      todos de uma vez, lendo o texto uma única vez:
+    </p>
+    <ol>
+      <li>Os padrões vão para uma <strong>trie</strong>.</li>
+      <li>
+        Cada nó ganha um <strong>link de falha</strong>: aponta para o nó do maior sufixo próprio da
+        sua string que também existe na trie. É a função prefixo do KMP, só que sobre a trie.
+      </li>
+      <li>
+        Os links são calculados com uma <strong>BFS</strong>, em ordem de profundidade. Ao mesmo tempo,
+        cada transição que falta ("não existe filho com essa letra") é preenchida seguindo o link de
+        falha. No final, de qualquer nó e com qualquer letra, se sabe para onde ir em O(1).
+      </li>
+    </ol>
+    <p>
+      Para contar as ocorrências, percorremos o texto e anotamos quantas vezes cada nó foi visitado.
+      Quem visitou um nó também encontrou todos os sufixos dele, então essas contagens são repassadas
+      pelos links de falha, dos nós mais fundos para os mais rasos.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Padrões e texto com letras de 'a' a 'z'.
+        struct AhoCorasick {
+            vector<array<int, 26>> proximo; // transições do autômato
+            vector<int> falha;              // link de falha de cada nó
+            vector<int> fim;                // fim[i] = nó onde termina o padrão i
+            vector<int> ordem;              // nós em ordem de BFS (por profundidade)
+
+            AhoCorasick() { novoNo(); } // o nó 0 é a raiz
+
+            int novoNo() {
+                proximo.push_back({});
+                proximo.back().fill(-1);
+                falha.push_back(0);
+                return proximo.size() - 1;
+            }
+
+            void adicionar(const string& padrao) {
+                int v = 0;
+                for (char ch : padrao) {
+                    int c = ch - 'a';
+                    if (proximo[v][c] == -1) {
+                        int novo = novoNo();
+                        proximo[v][c] = novo;
+                    }
+                    v = proximo[v][c];
+                }
+                fim.push_back(v);
+            }
+
+            // Chame depois de adicionar todos os padrões.
+            void construir() {
+                queue<int> fila;
+                for (int c = 0; c < 26; c++) {
+                    int u = proximo[0][c];
+                    if (u == -1) {
+                        proximo[0][c] = 0;
+                    } else {
+                        falha[u] = 0;
+                        fila.push(u);
+                    }
+                }
+                while (!fila.empty()) {
+                    int v = fila.front();
+                    fila.pop();
+                    ordem.push_back(v);
+                    for (int c = 0; c < 26; c++) {
+                        int u = proximo[v][c];
+                        if (u == -1) {
+                            proximo[v][c] = proximo[falha[v]][c]; // transição que faltava
+                        } else {
+                            falha[u] = proximo[falha[v]][c];
+                            fila.push(u);
+                        }
+                    }
+                }
+            }
+
+            // Quantas vezes cada padrão aparece no texto, na ordem em que foram adicionados.
+            vector<long long> contar(const string& texto) {
+                vector<long long> visitas(proximo.size(), 0);
+                int v = 0;
+                for (char ch : texto) {
+                    v = proximo[v][ch - 'a'];
+                    visitas[v]++;
+                }
+                for (int i = (int) ordem.size() - 1; i >= 0; i--) // do mais fundo para o mais raso
+                    visitas[falha[ordem[i]]] += visitas[ordem[i]];
+
+                vector<long long> resposta;
+                for (int no : fim)
+                    resposta.push_back(visitas[no]);
+                return resposta;
+            }
+        };
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      O exemplo clássico: com os padrões "he", "she", "his" e "hers" e o texto "ahishers", cada padrão
+      aparece uma vez. Repare que, ao ler "she", o autômato também encontra "he", que é sufixo de
+      "she", graças aos links de falha.
+    </p>
+    <p>
+      <strong>Complexidade:</strong> O(26 · S + T), em que S é a soma dos tamanhos dos padrões e T é o
+      tamanho do texto.
+    </p>
+  </section>
+{% endblock %}
+
+{% block referencias %}
+  <h3 class="h6">cp-algorithms</h3>
+  <ul>
+    <li><a href="https://cp-algorithms.com/string/prefix-function.html" target="_blank" rel="noopener">Prefix function - Knuth-Morris-Pratt</a></li>
+    <li><a href="https://cp-algorithms.com/string/aho_corasick.html" target="_blank" rel="noopener">Aho-Corasick algorithm</a></li>
+  </ul>
+
+  <h3 class="h6">USACO Guide</h3>
+  <ul>
+    <li><a href="https://usaco.guide/adv/string-search" target="_blank" rel="noopener">String Searching</a> (Advanced)</li>
+  </ul>
+{% endblock %}

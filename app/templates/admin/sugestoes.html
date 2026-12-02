@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titulo %}Sugestões pendentes · {{ config.SITE_NOME }}{% endblock %}
+
+{% block conteudo %}
+  <div class="container py-5">
+    <h1 class="h3 mb-2">Sugestões pendentes</h1>
+    <p class="text-body-secondary mb-4">Aprovados, os problemas aparecem na seção "Para praticar" do tópico.</p>
+
+    {% if pendentes %}
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Problema</th>
+              <th scope="col">Tópico</th>
+              <th scope="col">Sugerido por</th>
+              <th scope="col">Quando</th>
+              <th scope="col"><span class="visually-hidden">Decisão</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for problema in pendentes %}
+              <tr>
+                <td>
+                  <a href="{{ problema.url }}" target="_blank" rel="noopener nofollow">{{ problema.nome }}</a>
+                  <span class="text-body-secondary">({{ problema.plataforma }})</span>
+                  {% if problema.observacao %}
+                    <div class="small text-body-secondary">{{ problema.observacao | codigo }}</div>
+                  {% endif %}
+                </td>
+                <td>{{ problema.topico.titulo }}</td>
+                <td>{{ problema.autor.nome }}</td>
+                <td class="text-nowrap">{{ problema.criado_em | data_hora }}</td>
+                <td class="text-end text-nowrap">
+                  {% for acao, rotulo, classe in [("admin.aprovar", "Aprovar", "btn-success"), ("admin.recusar", "Recusar", "btn-outline-danger")] %}
+                    <form class="d-inline" method="post" action="{{ url_for(acao, id=problema.id) }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button class="btn btn-sm {{ classe }}" type="submit">
+                        {{ rotulo }}<span class="visually-hidden"> {{ problema.nome }}</span>
+                      </button>
+                    </form>
+                  {% endfor %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-body-secondary">Nenhuma sugestão esperando aprovação.</p>
+    {% endif %}
+  </div>
+{% endblock %}

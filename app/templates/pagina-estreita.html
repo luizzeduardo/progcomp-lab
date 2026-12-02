@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{# Formulário numa coluna estreita e centralizada: entrar, criar conta, trocar senha e apagar conta. #}
+{% block conteudo %}
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-7 col-lg-5">
+        {% block coluna %}{% endblock %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

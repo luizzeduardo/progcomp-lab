@@ -1,0 +1,36 @@
+pcuff-grafo {
+  display: block;
+}
+
+pcuff-grafo .aresta {
+  stroke: var(--bs-secondary-color);
+  stroke-width: 2;
+}
+
+/* Animação da BFS (atributo bfs). */
+pcuff-grafo .vertice,
+pcuff-grafo .rotulo,
+pcuff-grafo .aresta {
+  transition: fill 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+pcuff-grafo .vertice.visitado {
+  fill: var(--bs-primary);
+}
+
+pcuff-grafo .rotulo.visitado {
+  fill: var(--marca-contraste);
+}
+
+pcuff-grafo .aresta.destaque {
+  stroke: var(--bs-primary);
+  stroke-width: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  pcuff-grafo .vertice,
+  pcuff-grafo .rotulo,
+  pcuff-grafo .aresta {
+    transition: none;
+  }
+}

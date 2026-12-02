@@ -1,0 +1,506 @@
+{
+  "algoritmos-gulosos": [
+    {
+      "nome": "Movie Festival",
+      "url": "https://cses.fi/problemset/task/1629",
+      "observacao": "activity selection."
+    },
+    {
+      "nome": "Tasks and Deadlines",
+      "url": "https://cses.fi/problemset/task/1630",
+      "observacao": "as mais curtas primeiro."
+    },
+    {
+      "nome": "Stick Lengths",
+      "url": "https://cses.fi/problemset/task/1074",
+      "observacao": "mediana."
+    },
+    {
+      "nome": "Missing Coin Sum",
+      "url": "https://cses.fi/problemset/task/2183",
+      "observacao": "dica: ordene as moedas; enquanto a próxima for no máximo a soma atual + 1, todas as somas até a nova soma são possíveis."
+    },
+    {
+      "nome": "Movie Festival II",
+      "url": "https://cses.fi/problemset/task/1632",
+      "observacao": "dica: a ordem de activity selection (pelo fim), com um `multiset` de quando cada membro fica livre: use o que ficou livre por último antes do início."
+    }
+  ],
+  "arvore-de-fenwick": [
+    {
+      "nome": "Dynamic Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1648",
+      "observacao": "alterar um valor e somar intervalos."
+    },
+    {
+      "nome": "Range Update Queries",
+      "url": "https://cses.fi/problemset/task/1651",
+      "observacao": "somar num intervalo e consultar um ponto."
+    },
+    {
+      "nome": "Shift and Inversions",
+      "url": "https://atcoder.jp/contests/abc190/tasks/abc190_f",
+      "observacao": "contar inversões e ver como mudam quando o vetor gira."
+    }
+  ],
+  "arvore-de-segmentos": [
+    {
+      "nome": "Dynamic Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1649",
+      "observacao": "o código desta página."
+    },
+    {
+      "nome": "Dynamic Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1648",
+      "observacao": "a mesma árvore, com soma."
+    },
+    {
+      "nome": "Hotel Queries",
+      "url": "https://cses.fi/problemset/task/1143",
+      "observacao": "máximo, descendo pela árvore até a primeira posição que serve."
+    },
+    {
+      "nome": "List Removals",
+      "url": "https://cses.fi/problemset/task/1749",
+      "observacao": "soma de quantos elementos ainda existem, descendo pela árvore."
+    },
+    {
+      "nome": "Range Queries and Copies",
+      "url": "https://cses.fi/problemset/task/1737",
+      "observacao": "o código de Persistent Segment Tree; criar uma cópia é só repetir a raiz."
+    },
+    {
+      "nome": "Range Kth Smallest",
+      "url": "https://judge.yosupo.jp/problem/range_kth_smallest",
+      "observacao": "dica: uma versão por prefixo, contando os valores comprimidos, e as versões `r` e `l` descidas juntas."
+    }
+  ],
+  "busca-binaria": [
+    {
+      "nome": "Snuke Festival",
+      "url": "https://atcoder.jp/contests/abc077/tasks/arc084_a",
+      "observacao": "dica: ordene A e C; para cada B, `lower_bound` em A conta os menores e `upper_bound` em C conta os maiores."
+    },
+    {
+      "nome": "Factory Machines",
+      "url": "https://cses.fi/problemset/task/1620",
+      "observacao": "o exemplo desta página."
+    },
+    {
+      "nome": "Array Division",
+      "url": "https://cses.fi/problemset/task/1085",
+      "observacao": "busca binária no maior valor permitido para a soma de cada parte."
+    },
+    {
+      "nome": "Suspension Bridges",
+      "url": "https://open.kattis.com/problems/suspensionbridges",
+      "observacao": "dica: Binary Search em números reais no parâmetro a da fórmula do enunciado; depois o comprimento sai direto."
+    },
+    {
+      "nome": "Multiplication Table",
+      "url": "https://cses.fi/problemset/task/2422",
+      "observacao": "dica: Binary Search na resposta x; a linha i tem `min(n, x / i)` números até x, e a resposta é o menor x com pelo menos (n² + 1) / 2 deles."
+    }
+  ],
+  "decomposicao-sqrt": [
+    {
+      "nome": "Dynamic Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1648",
+      "observacao": "o código desta página."
+    },
+    {
+      "nome": "Dynamic Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1649",
+      "observacao": "cada bloco guarda o mínimo; ao alterar, recalcule o mínimo do bloco em O(√n)."
+    },
+    {
+      "nome": "Distinct Values Queries",
+      "url": "https://cses.fi/problemset/task/1734",
+      "observacao": "o código de Mo's Algorithm, com os valores comprimidos antes."
+    },
+    {
+      "nome": "Range Pairing Query",
+      "url": "https://atcoder.jp/contests/abc242/tasks/abc242_g",
+      "observacao": "dica: Mo's Algorithm; adicionar uma cor que já aparecia um número ímpar de vezes forma mais um par. Como q chega a 10⁶, leia a entrada rápido."
+    }
+  ],
+  "dois-ponteiros": [
+    {
+      "nome": "Sum of Two Values",
+      "url": "https://cses.fi/problemset/task/1640",
+      "observacao": "ponteiros nas pontas."
+    },
+    {
+      "nome": "Apartments",
+      "url": "https://cses.fi/problemset/task/1084",
+      "observacao": "dois vetores ordenados, um ponteiro em cada."
+    },
+    {
+      "nome": "Subarray Sums I",
+      "url": "https://cses.fi/problemset/task/1660",
+      "observacao": "janela variável com soma igual a x."
+    },
+    {
+      "nome": "Playlist",
+      "url": "https://cses.fi/problemset/task/1141",
+      "observacao": "o maior trecho sem repetir."
+    },
+    {
+      "nome": "Sliding Window Sum",
+      "url": "https://cses.fi/problemset/task/3220",
+      "observacao": "o exemplo da janela fixa."
+    },
+    {
+      "nome": "Sliding Window Minimum",
+      "url": "https://cses.fi/problemset/task/3221",
+      "observacao": "o exemplo do mínimo da janela."
+    }
+  ],
+  "estruturas-basicas": [
+    {
+      "nome": "Distinct Numbers",
+      "url": "https://cses.fi/problemset/task/1621",
+      "observacao": "`set`."
+    },
+    {
+      "nome": "Concert Tickets",
+      "url": "https://cses.fi/problemset/task/1091",
+      "observacao": "`multiset` com `upper_bound`."
+    },
+    {
+      "nome": "Room Allocation",
+      "url": "https://cses.fi/problemset/task/1164",
+      "observacao": "fila de prioridade."
+    },
+    {
+      "nome": "Nearest Smaller Values",
+      "url": "https://cses.fi/problemset/task/1645",
+      "observacao": "pilha monotônica."
+    },
+    {
+      "nome": "Static Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1646",
+      "observacao": "somas de prefixo."
+    }
+  ],
+  "fft": [
+    {
+      "nome": "Apples and Bananas",
+      "url": "https://cses.fi/problemset/task/2111",
+      "observacao": "o exemplo desta página."
+    },
+    {
+      "nome": "One Bit Positions",
+      "url": "https://cses.fi/problemset/task/2112",
+      "observacao": "dica: multiplique a string pela string ao contrário."
+    },
+    {
+      "nome": "Signal Processing",
+      "url": "https://cses.fi/problemset/task/2113",
+      "observacao": "dica: inverta a máscara antes de multiplicar."
+    }
+  ],
+  "geometria": [
+    {
+      "nome": "Point Location Test",
+      "url": "https://cses.fi/problemset/task/2189",
+      "observacao": "orientação de três pontos."
+    },
+    {
+      "nome": "Line Segment Intersection",
+      "url": "https://cses.fi/problemset/task/2190",
+      "observacao": "interseção de segmentos."
+    },
+    {
+      "nome": "Polygon Area",
+      "url": "https://cses.fi/problemset/task/2191",
+      "observacao": "fórmula do cadarço."
+    },
+    {
+      "nome": "Point in Polygon",
+      "url": "https://cses.fi/problemset/task/2192",
+      "observacao": "ray casting."
+    },
+    {
+      "nome": "Polygon Lattice Points",
+      "url": "https://cses.fi/problemset/task/2193",
+      "observacao": "Teorema de Pick."
+    },
+    {
+      "nome": "Minimum Euclidean Distance",
+      "url": "https://cses.fi/problemset/task/2194",
+      "observacao": "par mais próximo com sweep line."
+    },
+    {
+      "nome": "Convex Hull",
+      "url": "https://cses.fi/problemset/task/2195",
+      "observacao": "fecho convexo (aqui, os pontos alinhados nas arestas também contam)."
+    },
+    {
+      "nome": "Maximum Manhattan Distances",
+      "url": "https://cses.fi/problemset/task/3410",
+      "observacao": "a rotação de 45°, atualizando os mínimos e máximos a cada ponto."
+    },
+    {
+      "nome": "All Manhattan Distances",
+      "url": "https://cses.fi/problemset/task/3411",
+      "observacao": "dica: x e y se somam separadamente; ordene cada um e use Prefix Sums."
+    },
+    {
+      "nome": "Intersection Points",
+      "url": "https://cses.fi/problemset/task/1740",
+      "observacao": "dica: sweep line com uma Fenwick Tree contando os segmentos horizontais ativos em cada altura."
+    },
+    {
+      "nome": "Good Manners",
+      "url": "https://acm.timus.ru/problem.aspx?space=1&num=1504",
+      "observacao": "dica: a célula de um pedaço chega na borda da mesa quando algum vértice dela fica fora do círculo; escolha o mais pesado entre esses."
+    },
+    {
+      "nome": "Empire Strikes Back",
+      "url": "https://acm.timus.ru/problem.aspx?space=1&num=1520",
+      "observacao": "dica: o lugar mais longe das fábricas é um vértice de Voronoi dentro do círculo, um ponto em que uma célula cruza a borda ou o ponto da borda mais longe do dono da célula."
+    }
+  ],
+  "grafos": [
+    {
+      "nome": "Counting Rooms",
+      "url": "https://cses.fi/problemset/task/1192",
+      "observacao": "componentes conexas numa grade."
+    },
+    {
+      "nome": "Building Roads",
+      "url": "https://cses.fi/problemset/task/1666",
+      "observacao": "com C componentes, bastam C - 1 estradas."
+    },
+    {
+      "nome": "Message Route",
+      "url": "https://cses.fi/problemset/task/1667",
+      "observacao": "BFS com reconstrução do caminho."
+    },
+    {
+      "nome": "Building Teams",
+      "url": "https://cses.fi/problemset/task/1668",
+      "observacao": "grafo bipartido."
+    },
+    {
+      "nome": "Shortest Routes I",
+      "url": "https://cses.fi/problemset/task/1671",
+      "observacao": "Dijkstra."
+    },
+    {
+      "nome": "Shortest Routes II",
+      "url": "https://cses.fi/problemset/task/1672",
+      "observacao": "Floyd-Warshall."
+    },
+    {
+      "nome": "Flight Discount",
+      "url": "https://cses.fi/problemset/task/1195",
+      "observacao": "desafio: Dijkstra com um estado a mais."
+    }
+  ],
+  "heavy-light-decomposition": [
+    {
+      "nome": "Company Queries II",
+      "url": "https://cses.fi/problemset/task/1688",
+      "observacao": "dica: LCA com HLD: suba pela cadeia cujo topo é mais fundo até os dois vértices ficarem na mesma cadeia."
+    },
+    {
+      "nome": "Path Queries",
+      "url": "https://cses.fi/problemset/task/1138",
+      "observacao": "soma no caminho até a raiz."
+    },
+    {
+      "nome": "Path Queries II",
+      "url": "https://cses.fi/problemset/task/2134",
+      "observacao": "o código desta página."
+    },
+    {
+      "nome": "Vertex Add Path Sum",
+      "url": "https://judge.yosupo.jp/problem/vertex_add_path_sum",
+      "observacao": "dica: HLD com uma Fenwick Tree sobre a ordem da DFS: alteração num vértice e soma no caminho."
+    },
+    {
+      "nome": "Water Tree",
+      "url": "https://codeforces.com/problemset/problem/343/D",
+      "observacao": "dica: encher é atribuir no intervalo da subárvore (Euler Tour) e esvaziar é atribuir no caminho até a raiz (HLD); as duas pedem lazy propagation."
+    }
+  ],
+  "primalidade-e-fatoracao": [
+    {
+      "nome": "Exponentiation II",
+      "url": "https://cses.fi/problemset/task/1712",
+      "observacao": "Fermat para reduzir o expoente."
+    },
+    {
+      "nome": "Primality Test",
+      "url": "https://judge.yosupo.jp/problem/primality_test",
+      "observacao": "Miller-Rabin para números até 10¹⁸."
+    },
+    {
+      "nome": "Factorize",
+      "url": "https://judge.yosupo.jp/problem/factorize",
+      "observacao": "Pollard Rho."
+    }
+  ],
+  "programacao-dinamica": [
+    {
+      "nome": "Maximum Subarray Sum",
+      "url": "https://cses.fi/problemset/task/1643",
+      "observacao": "Kadane."
+    },
+    {
+      "nome": "Dice Combinations",
+      "url": "https://cses.fi/problemset/task/1633",
+      "observacao": "contar formas, com ordem."
+    },
+    {
+      "nome": "Minimizing Coins",
+      "url": "https://cses.fi/problemset/task/1634",
+      "observacao": "menor número de moedas."
+    },
+    {
+      "nome": "Coin Combinations I",
+      "url": "https://cses.fi/problemset/task/1635",
+      "observacao": "com ordem."
+    },
+    {
+      "nome": "Coin Combinations II",
+      "url": "https://cses.fi/problemset/task/1636",
+      "observacao": "sem ordem."
+    },
+    {
+      "nome": "Grid Paths I",
+      "url": "https://cses.fi/problemset/task/1638",
+      "observacao": "caminhos em grade com armadilhas."
+    },
+    {
+      "nome": "Book Shop",
+      "url": "https://cses.fi/problemset/task/1158",
+      "observacao": "mochila 0/1."
+    },
+    {
+      "nome": "Money Sums",
+      "url": "https://cses.fi/problemset/task/1745",
+      "observacao": "soma de subconjuntos."
+    },
+    {
+      "nome": "Edit Distance",
+      "url": "https://cses.fi/problemset/task/1639",
+      "observacao": "distância de edição."
+    },
+    {
+      "nome": "Increasing Subsequence",
+      "url": "https://cses.fi/problemset/task/1145",
+      "observacao": "LIS em O(n log n)."
+    },
+    {
+      "nome": "Educational DP Contest",
+      "url": "https://atcoder.jp/contests/dp",
+      "observacao": "para ir além: 26 problemas clássicos de PD, do mais fácil ao mais difícil."
+    }
+  ],
+  "sparse-table": [
+    {
+      "nome": "Static Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1647",
+      "observacao": "o problema desta página."
+    },
+    {
+      "nome": "Static RMQ",
+      "url": "https://judge.yosupo.jp/problem/staticrmq",
+      "observacao": "o mesmo problema com n e q até 5 · 10⁵: bom para ver a consulta em O(1) fazer diferença."
+    },
+    {
+      "nome": "Integers Have Friends",
+      "url": "https://codeforces.com/problemset/problem/1548/B",
+      "observacao": "dica: olhe as diferenças entre vizinhos; o maior trecho delas com MDC maior que 1 (Sparse Table de MDC e Two Pointers) dá a resposta, mais 1."
+    },
+    {
+      "nome": "Pair of Numbers",
+      "url": "https://codeforces.com/problemset/problem/359/D",
+      "observacao": "dica: um trecho serve quando o MDC é igual ao mínimo; Sparse Tables de MDC e de mínimo, e Binary Search no tamanho."
+    },
+    {
+      "nome": "Friends and Subsequences",
+      "url": "https://codeforces.com/problemset/problem/689/D",
+      "observacao": "dica: para cada l, o máximo de a só cresce e o mínimo de b só cai com r; duas Binary Searches com Sparse Tables acham os r em que são iguais."
+    }
+  ],
+  "strings": [
+    {
+      "nome": "String Matching",
+      "url": "https://cses.fi/problemset/task/1753",
+      "observacao": "busca de um padrão com KMP."
+    },
+    {
+      "nome": "Finding Borders",
+      "url": "https://cses.fi/problemset/task/1732",
+      "observacao": "função prefixo."
+    },
+    {
+      "nome": "Word Combinations",
+      "url": "https://cses.fi/problemset/task/1731",
+      "observacao": "trie junto com programação dinâmica."
+    },
+    {
+      "nome": "Finding Patterns",
+      "url": "https://cses.fi/problemset/task/2102",
+      "observacao": "Aho-Corasick."
+    },
+    {
+      "nome": "Counting Patterns",
+      "url": "https://cses.fi/problemset/task/2103",
+      "observacao": "Aho-Corasick."
+    },
+    {
+      "nome": "Pattern Positions",
+      "url": "https://cses.fi/problemset/task/2104",
+      "observacao": "Aho-Corasick."
+    }
+  ],
+  "teoria-dos-numeros": [
+    {
+      "nome": "Exponentiation",
+      "url": "https://cses.fi/problemset/task/1095",
+      "observacao": "exponenciação rápida."
+    },
+    {
+      "nome": "Exponentiation II",
+      "url": "https://cses.fi/problemset/task/1712",
+      "observacao": "dica: pelo teorema de Fermat, o expoente pode ser reduzido módulo 10⁹ + 6."
+    },
+    {
+      "nome": "Counting Divisors",
+      "url": "https://cses.fi/problemset/task/1713",
+      "observacao": "divisores com uma ideia parecida com a do crivo."
+    },
+    {
+      "nome": "Common Divisors",
+      "url": "https://cses.fi/problemset/task/1081",
+      "observacao": "maior MDC entre pares."
+    },
+    {
+      "nome": "Chinese Remainder",
+      "url": "https://open.kattis.com/problems/chineseremainder",
+      "observacao": "Teorema Chinês do Resto com dois módulos."
+    }
+  ],
+  "union-find": [
+    {
+      "nome": "Road Construction",
+      "url": "https://cses.fi/problemset/task/1676",
+      "observacao": "grupos que crescem."
+    },
+    {
+      "nome": "Road Reparation",
+      "url": "https://cses.fi/problemset/task/1675",
+      "observacao": "árvore geradora mínima."
+    },
+    {
+      "nome": "Closing the Farm",
+      "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=646",
+      "observacao": "dica: processe as remoções de trás para frente, como se fossem uniões (divisão Gold)."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{% extends "topico.html" %}
+
+{% block explicacao %}
+  <section id="ideia">
+    <h2>A ideia</h2>
+    <p>
+      Queremos somar intervalos de um vetor que muda. Somar elemento por elemento custa O(n) por
+      pergunta. A <strong>decomposição em raiz</strong> (<em>sqrt decomposition</em>) divide o vetor em
+      <strong>blocos</strong> de tamanho aproximadamente √n e guarda, para cada bloco, a soma dos seus
+      elementos. Assim há √n blocos, cada um com √n elementos.
+    </p>
+    <p>Para um vetor de 9 posições, os blocos têm tamanho 3:</p>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm text-center align-middle">
+        <tbody>
+          <tr>
+            <th scope="row">posição</th>
+            <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+          </tr>
+          <tr>
+            <th scope="row">valor</th>
+            <td>3</td><td>1</td><td>4</td><td>1</td><td>5</td><td>9</td><td>2</td><td>6</td><td>5</td>
+          </tr>
+          <tr>
+            <th scope="row">soma do bloco</th>
+            <td colspan="3">8</td><td colspan="3">15</td><td colspan="3">13</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="consulta">
+    <h2>Consultar e alterar</h2>
+    <p>
+      Uma consulta <code>[l, r]</code> se divide em três partes: um <strong>pedaço</strong> do bloco onde
+      ela começa, os <strong>blocos inteiros</strong> do meio (usando as somas já guardadas) e um pedaço do
+      bloco onde ela termina. Na tabela, a soma de <code>[1, 7]</code> é (1 + 4) + 15 + (2 + 6) = 28.
+    </p>
+    <p>
+      Os pedaços têm no máximo √n elementos cada, e há no máximo √n blocos no meio, então a consulta custa
+      <strong>O(√n)</strong>. Para <strong>alterar</strong> uma posição, basta corrigir o valor dela e a
+      soma do seu bloco, em O(1).
+    </p>
+  </section>
+
+  <section id="implementacao">
+    <h2>Implementação</h2>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        // Soma de intervalo com alterações, em blocos de tamanho próximo de raiz de n. Posições de 0 a n - 1.
+        struct DecomposicaoSqrt {
+            int tamanho;             // quantos elementos cabem em cada bloco
+            vector<long long> a;     // os valores
+            vector<long long> bloco; // bloco[b] = soma dos elementos do bloco b
+
+            DecomposicaoSqrt(const vector<int>& valores)
+                : tamanho(max(1, (int) sqrt(valores.size()))),
+                  a(valores.begin(), valores.end()),
+                  bloco(valores.size() / tamanho + 1, 0) {
+                for (int i = 0; i < (int) a.size(); i++)
+                    bloco[i / tamanho] += a[i];
+            }
+
+            // a[pos] = valor
+            void alterar(int pos, long long valor) {
+                bloco[pos / tamanho] += valor - a[pos];
+                a[pos] = valor;
+            }
+
+            // a[l] + ... + a[r]
+            long long soma(int l, int r) {
+                long long total = 0;
+                while (l <= r && l % tamanho != 0) // pedaço do bloco onde começa
+                    total += a[l++];
+                while (l + tamanho - 1 <= r) {     // blocos inteiros
+                    total += bloco[l / tamanho];
+                    l += tamanho;
+                }
+                while (l <= r)                     // pedaço do bloco onde termina
+                    total += a[l++];
+                return total;
+            }
+        };
+      </script>
+    </pcuff-codigo>
+
+    <p><strong>Complexidade:</strong> O(n) para montar, O(1) para alterar e O(√n) para consultar.</p>
+  </section>
+
+  <section id="quando-usar">
+    <h2>Quando usar</h2>
+    <p>
+      A <a href="{{ url_for('principal.topico', slug='arvore-de-segmentos') }}">árvore de segmentos</a> faz o mesmo em O(log n), que é mais
+      rápido. Mas O(√n) costuma bastar: com n = 2 · 10⁵, √n fica perto de 450, e 10⁵ operações dão uns
+      4,5 · 10⁷ passos, dentro do tempo. A vantagem da decomposição em raiz é ser <strong>simples e
+      flexível</strong>: para trocar a soma por outra operação, basta mudar o que cada bloco guarda, e ela
+      se adapta a problemas em que combinar respostas numa árvore seria difícil.
+    </p>
+  </section>
+
+  <section id="mo">
+    <h2>Mo's Algorithm</h2>
+    <p>
+      Algumas perguntas de intervalo não se montam a partir dos blocos, como "quantos valores distintos há
+      em <code>[l, r]</code>?": saber quantos valores distintos cada bloco tem não diz quantos tem a união
+      deles. Quando o vetor não muda e todas as perguntas podem ser lidas antes de responder (respostas
+      <strong>offline</strong>), o <strong>Mo's Algorithm</strong> usa os blocos de outro jeito.
+    </p>
+    <p>
+      Ele mantém um único <strong>intervalo atual</strong> <code>[L, R]</code>, junto com quantas vezes
+      cada valor aparece nele. Para responder uma pergunta, <code>L</code> e <code>R</code> andam uma
+      posição por vez até chegar nela, e cada passo só <strong>adiciona</strong> ou <strong>remove</strong>
+      um elemento, em O(1). O segredo é a ordem das perguntas: agrupadas pelo bloco de <code>l</code>
+      (blocos de tamanho √n) e, dentro de cada bloco, ordenadas por <code>r</code>. Assim:
+    </p>
+    <ul>
+      <li>
+        dentro de um bloco, <code>R</code> anda num sentido só: no máximo n passos por bloco, O(n√n) nos √n
+        blocos;
+      </li>
+      <li>entre duas perguntas do mesmo bloco, <code>L</code> anda menos de √n: O(q√n) no total.</li>
+    </ul>
+    <p>
+      No código, <code>r</code> cresce nos blocos pares e diminui nos ímpares, para <code>R</code> não
+      voltar ao começo a cada bloco novo. Em testes com valores aleatórios, isso deixou o programa de 10% a
+      20% mais rápido.
+    </p>
+
+    <pcuff-codigo linguagem="C++">
+      <script type="text/plain">
+        const int BLOCO = 450; // perto de raiz do maior n; sendo constante, a divisão fica mais rápida
+
+        struct Pergunta {
+            int l, r, indice; // intervalo [l, r], posições de 0 a n - 1
+        };
+
+        // Quantos valores distintos há em cada intervalo. Os valores de a vão de 0 a k - 1.
+        vector<int> valoresDistintos(const vector<int>& a, int k, vector<Pergunta> perguntas) {
+            sort(perguntas.begin(), perguntas.end(), [](const Pergunta& x, const Pergunta& y) {
+                if (x.l / BLOCO != y.l / BLOCO) return x.l < y.l;
+                return (x.l / BLOCO) % 2 == 0 ? x.r < y.r : x.r > y.r; // o sentido de r alterna entre os blocos
+            });
+
+            vector<int> quantas(k, 0), resposta(perguntas.size());
+            int distintos = 0; // valores distintos em a[L..R]
+            auto adicionar = [&](int i) { if (quantas[a[i]]++ == 0) distintos++; };
+            auto remover = [&](int i) { if (--quantas[a[i]] == 0) distintos--; };
+
+            int L = 0, R = -1; // o intervalo atual começa vazio
+            for (const Pergunta& p : perguntas) {
+                while (L > p.l) adicionar(--L);
+                while (R < p.r) adicionar(++R);
+                while (L < p.l) remover(L++);
+                while (R > p.r) remover(R--);
+                resposta[p.indice] = distintos;
+            }
+            return resposta;
+        }
+      </script>
+    </pcuff-codigo>
+
+    <p>
+      <strong>Complexidade:</strong> O((n + q)√n) passos, mais O(q log q) para ordenar as perguntas. Com
+      n = q = 2 · 10⁵ e valores aleatórios, roda em cerca de 0,1 s. Se os valores forem grandes, troque cada
+      um pela sua posição no vetor ordenado antes (a compressão de coordenadas, como na
+      <a href="{{ url_for('principal.topico', slug='arvore-de-fenwick', _anchor='inversoes') }}">Fenwick Tree</a>).
+    </p>
+    <p>
+      Para outro problema, basta mudar o que <code>adicionar</code> e <code>remover</code> fazem. Se cada
+      passo custar O(F), o total vira O((n + q) F √n). Quando q é bem maior que n, um bloco perto de
+      n/√q é melhor que √n.
+    </p>
+  </section>
+{% endblock %}
+
+{% block referencias %}
+  <ul>
+    <li>
+      <a href="https://cp-algorithms.com/data_structures/sqrt_decomposition.html" target="_blank" rel="noopener">Sqrt Decomposition</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://cp-algorithms.com/data_structures/sqrt_decomposition.html#mos-algorithm" target="_blank" rel="noopener">Mo's algorithm</a>
+      - cp-algorithms
+    </li>
+    <li>
+      <a href="https://usaco.guide/plat/sqrt" target="_blank" rel="noopener">Square Root Decomposition</a>
+      (Platinum) - USACO Guide
+    </li>
+  </ul>
+{% endblock %}

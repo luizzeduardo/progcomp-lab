@@ -1,0 +1,98 @@
+<nav class="pcuff-menu navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top" aria-label="Menu principal">
+  <div class="container-fluid px-lg-4">
+    <a class="navbar-brand fw-bold" href="{{ url_for('principal.inicio') }}">
+      <pcuff-logo variante="simbolo"></pcuff-logo> {{ config.SITE_NOME }}
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+      aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu-principal">
+      <ul class="navbar-nav me-auto">
+        {% set na_home = request.endpoint == "principal.inicio" %}
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if na_home }}" href="{{ url_for('principal.inicio') }}"
+            aria-current="{{ 'page' if na_home else 'false' }}">Início</a>
+        </li>
+
+        {% for secao in secoes_do_menu %}
+          {% set secao_atual = topico is defined and topico.secao_id == secao.id %}
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle {{ 'active' if secao_atual }}" type="button"
+              data-bs-toggle="dropdown" aria-expanded="false">{{ secao.titulo }}</button>
+            <ul class="dropdown-menu">
+              {% for item in secao.topicos %}
+                <li>
+                  {% if item.disponivel %}
+                    {% set atual = topico is defined and topico.id == item.id %}
+                    <a class="dropdown-item {{ 'active' if atual }}" href="{{ url_for('principal.topico', slug=item.slug) }}"
+                      aria-current="{{ 'page' if atual else 'false' }}">
+                      <pcuff-icone nome="{{ item.icone }}"></pcuff-icone> {{ item.titulo }}
+                    </a>
+                  {% else %}
+                    <span class="dropdown-item disabled">
+                      <pcuff-icone nome="{{ item.icone }}"></pcuff-icone> {{ item.titulo }}
+                      <span class="badge text-bg-secondary ms-1">em breve</span>
+                    </span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <ul class="navbar-nav me-lg-2">
+        {% if current_user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              {{ current_user.nome }}
+              {% if sugestoes_pendentes %}
+                <span class="badge rounded-pill text-bg-primary">{{ sugestoes_pendentes }}<span class="visually-hidden"> sugestões pendentes</span></span>
+              {% endif %}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-lg-end">
+              <li><a class="dropdown-item" href="{{ url_for('principal.inicio', _anchor='progresso') }}">Meu progresso</a></li>
+              <li>
+                {% set em_sugerir = request.endpoint == "problemas.sugerir" %}
+                <a class="dropdown-item {{ 'active' if em_sugerir }}" href="{{ url_for('problemas.sugerir') }}"
+                  aria-current="{{ 'page' if em_sugerir else 'false' }}">Sugerir problema</a>
+              </li>
+              {% if current_user.admin %}
+                <li>
+                  <a class="dropdown-item {{ 'active' if request.endpoint == 'admin.sugestoes' }}"
+                    href="{{ url_for('admin.sugestoes') }}"
+                    aria-current="{{ 'page' if request.endpoint == 'admin.sugestoes' else 'false' }}">
+                    Sugestões pendentes <span class="badge rounded-pill text-bg-secondary">{{ sugestoes_pendentes }}</span>
+                  </a>
+                </li>
+              {% endif %}
+              <li>
+                {% set na_conta = request.endpoint in ("contas.conta", "contas.trocar_senha", "contas.apagar") %}
+                <a class="dropdown-item {{ 'active' if na_conta }}" href="{{ url_for('contas.conta') }}"
+                  aria-current="{{ 'page' if request.endpoint == 'contas.conta' else 'false' }}">Minha conta</a>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <form method="post" action="{{ url_for('contas.sair') }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button class="dropdown-item" type="submit">Sair</button>
+                </form>
+              </li>
+            </ul>
+          </li>
+        {% else %}
+          {% set na_entrada = request.endpoint in ("contas.entrar", "contas.cadastro") %}
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if na_entrada }}" href="{{ url_for('contas.entrar') }}"
+              aria-current="{{ 'page' if na_entrada else 'false' }}">Entrar</a>
+          </li>
+        {% endif %}
+      </ul>
+
+      <pcuff-botao-tema></pcuff-botao-tema>
+    </div>
+  </div>
+</nav>

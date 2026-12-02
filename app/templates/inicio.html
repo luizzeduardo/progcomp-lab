@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+  {% include "componentes/pcuff-destaque.html" %}
+
+  <div class="container py-5">
+    <section id="sobre" class="mb-5">
+      <h2 class="h3 mb-3">Sobre o projeto</h2>
+      <div class="row">
+        <div class="col-lg-9">
+          <p>
+            O Guia PCUFF reúne os assuntos que mais aparecem em maratonas de programação,
+            como a OBI e a Maratona SBC. Ele foi pensado para quem já programa em C++ e quer entender as
+            técnicas por trás dos problemas, e não só decorar códigos prontos.
+          </p>
+          <p class="text-body-secondary">
+            Cada tópico traz a ideia explicada passo a passo, o código em C++ testado antes de entrar no site,
+            problemas selecionados para praticar e as referências usadas, principalmente o cp-algorithms e o
+            USACO Guide. Se ainda não sabe por onde começar, siga a <a href="#trilha">trilha de estudo</a>.
+          </p>
+          <p class="text-body-secondary mb-0">
+            {% if current_user.is_authenticated %}
+              Marque seu status em cada tópico e problema, acompanhe sua atividade logo abaixo e sugira problemas
+              para a equipe.
+            {% else %}
+              Com uma <a href="{{ url_for('contas.cadastro') }}">conta</a>, você marca seu status em cada tópico e
+              problema, acompanha sua atividade aqui na página inicial e sugere problemas para a equipe.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {% if current_user.is_authenticated %}
+      {% include "componentes/pcuff-progresso.html" %}
+    {% endif %}
+
+    <section id="topicos">
+      <h2 class="h3 mb-4">Todos os tópicos</h2>
+      <pcuff-busca-topicos>
+        {% include "componentes/pcuff-lista-secoes.html" %}
+      </pcuff-busca-topicos>
+    </section>
+
+    <section id="trilha">
+      <h2 class="h3 mb-1">Por onde começar</h2>
+      <p class="text-body-secondary mb-4">Uma ordem sugerida de estudo: cada etapa usa ideias das anteriores.</p>
+      {% include "componentes/pcuff-trilha.html" %}
+    </section>
+  </div>
+{% endblock %}

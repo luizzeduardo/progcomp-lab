@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block titulo %}Accepted · {{ config.SITE_NOME }}{% endblock %}
+
+{# Tela inteira, sem menu nem texto: só os balões. #}
+{% block corpo %}
+  <main>
+    <h1 class="visually-hidden">Accepted!</h1>
+    <pcuff-baloes voltar-para="{{ url_for('principal.inicio') }}"></pcuff-baloes>
+  </main>
+{% endblock %}

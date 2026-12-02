@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo }} · {{ config.SITE_NOME }}{% endblock %}
+
+{% block conteudo %}
+  <div class="pagina-de-erro container d-flex flex-column justify-content-center align-items-center text-center py-5">
+    <p class="display-1 fw-bold text-body-tertiary mb-0">{{ codigo }}</p>
+    <h1 class="h3">{{ titulo }}</h1>
+    <p class="text-body-secondary">{{ mensagem }}</p>
+    <a class="btn btn-primary" href="{{ url_for('principal.inicio') }}">Voltar ao início</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{# Um quadrado por dia nas últimas 53 semanas; a tabela em pcuff-progresso.html traz os mesmos números. #}
+<pcuff-atividade>
+  <div class="rolagem" tabindex="0" role="group"
+    aria-label="Gráfico de atividade. Use as setas para ver os avanços de cada dia.">
+    <div class="grade" aria-hidden="true">
+      <div class="meses">
+        {% for coluna, mes in grafico.meses %}
+          <span style="grid-column: {{ coluna + 1 }}">{{ mes }}</span>
+        {% endfor %}
+      </div>
+      <div class="semana">
+        {% for nome in ["", "seg", "", "qua", "", "sex", ""] %}<span>{{ nome }}</span>{% endfor %}
+      </div>
+      <div class="dias">
+        {% for semana in grafico.semanas %}
+          {% for dia in semana %}
+            {% if dia %}
+              <span class="dia" data-nivel="{{ dia.nivel }}" data-data="{{ dia.rotulo }}"
+                data-problemas="{{ dia.problemas }}" data-topicos="{{ dia.topicos }}"></span>
+            {% else %}
+              <span class="dia futuro"></span>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <p class="anuncio visually-hidden" aria-live="polite"></p>
+  <div class="dica" aria-hidden="true" hidden>
+    <strong></strong>
+    <span class="problemas"></span>
+    <span class="topicos"></span>
+  </div>
+
+  <div class="legenda" aria-hidden="true">
+    Menos {% for nivel in range(5) %}<span class="dia" data-nivel="{{ nivel }}"></span>{% endfor %} Mais
+  </div>
+</pcuff-atividade>

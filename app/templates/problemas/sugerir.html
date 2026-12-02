@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "componentes/campo.html" import botao, campo %}
+{% from "componentes/pcuff-selo-status.html" import selo_status %}
+
+{% block titulo %}Sugerir um problema · {{ config.SITE_NOME }}{% endblock %}
+
+{% block conteudo %}
+  <div class="container py-5">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-6">
+        <h1 class="h3 mb-2">Sugerir um problema</h1>
+        <p class="text-body-secondary mb-4">
+          {% if current_user.admin %}
+            Como admin, o problema entra direto na seção "Para praticar" do tópico.
+          {% else %}
+            Conhece um bom problema para praticar um tópico? Depois que o admin aprovar, ele aparece na seção
+            "Para praticar", com o seu nome.
+          {% endif %}
+        </p>
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          {{ campo(form.topico) }}
+          {{ campo(form.nome) }}
+          {{ campo(form.url) }}
+          {{ campo(form.observacao) }}
+          {{ botao(form.enviar) }}
+        </form>
+      </div>
+
+      <div class="col-lg-6">
+        <h2 class="h4 mb-3">Suas sugestões</h2>
+        {% if minhas %}
+          <ul class="list-group">
+            {% for problema in minhas %}
+              <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                <div>
+                  <a href="{{ problema.url }}" target="_blank" rel="noopener nofollow">{{ problema.nome }}</a>
+                  <div class="small text-body-secondary">
+                    {{ problema.topico.titulo }} · {{ problema.criado_em | data_hora }}
+                  </div>
+                </div>
+                {{ selo_status(problema.situacao, problema.situacao | capitalize) }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-body-secondary">Você ainda não sugeriu nenhum problema.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

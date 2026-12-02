@@ -1,0 +1,46 @@
+{# Um campo do WTForms com label, classes do Bootstrap, erros e texto de ajuda ligados por aria-describedby. #}
+{% macro campo(campo) %}
+  <div class="mb-3">
+    {% if campo.type == "BooleanField" %}
+      <div class="form-check">
+        {{ campo(class_="form-check-input") }}
+        {{ campo.label(class_="form-check-label") }}
+      </div>
+    {% else %}
+      {% set descricao = ((campo.id ~ "-erro ") if campo.errors else "") ~ ((campo.id ~ "-ajuda") if campo.description else "") %}
+      {{ campo.label(class_="form-label") }}
+      {{ campo(
+        class_=("form-select" if campo.type == "SelectField" else "form-control") ~ (" is-invalid" if campo.errors else ""),
+        aria_describedby=(descricao | trim) or false,
+        aria_invalid="true" if campo.errors else false,
+      ) }}
+      {% if campo.errors %}
+        <div class="invalid-feedback" id="{{ campo.id }}-erro">{{ campo.errors | join(" ") }}</div>
+      {% endif %}
+      {% if campo.description %}
+        <div class="form-text" id="{{ campo.id }}-ajuda">{{ campo.description | codigo }}</div>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# Um campo de texto com o botão de enviar colado nele (input-group), com os mesmos erros e aria do campo(). #}
+{% macro campo_com_botao(campo, enviar, classe="btn-primary") %}
+  {{ campo.label(class_="form-label fw-semibold") }}
+  <div class="input-group has-validation">
+    {{ campo(
+      class_="form-control" ~ (" is-invalid" if campo.errors else ""),
+      aria_describedby=(campo.id ~ "-erro") if campo.errors else false,
+      aria_invalid="true" if campo.errors else false,
+    ) }}
+    <button class="btn {{ classe }}" type="submit">{{ enviar.label.text }}</button>
+    {% if campo.errors %}
+      <div class="invalid-feedback" id="{{ campo.id }}-erro">{{ campo.errors | join(" ") }}</div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# O SubmitField do WTForms vira <input type="submit">; aqui ele sai como <button>, com o mesmo texto. #}
+{% macro botao(campo, classe="btn-primary") %}
+  <button class="btn {{ classe }}" type="submit">{{ campo.label.text }}</button>
+{% endmacro %}

@@ -1,0 +1,4 @@
+{# canto=true: no canto de cima do card, sem mexer no resto do layout. #}
+{% macro selo_status(valor, rotulo, canto=false) -%}
+  <span class="pcuff-selo-status badge {{ 'canto' if canto }}" data-status="{{ valor }}">{{ rotulo }}</span>
+{%- endmacro %}

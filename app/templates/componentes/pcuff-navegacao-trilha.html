@@ -1,0 +1,22 @@
+{# Links para a etapa anterior e a próxima da trilha de estudo. #}
+{% macro link_da_trilha(etapa, rotulo, sentido) %}
+  <a class="card card-clicavel h-100 text-reset text-decoration-none" href="{{ url_for('principal.topico', slug=etapa.slug) }}">
+    <div class="card-body {{ 'text-md-end' if sentido == 'proximo' }}">
+      <span class="d-block small text-uppercase fw-semibold text-body-secondary">{{ rotulo }}</span>
+      <span class="d-block h5 mb-0 mt-1">
+        {% if sentido == "anterior" %}<pcuff-icone nome="arrow-left"></pcuff-icone>{% endif %}
+        {{ etapa.titulo }}
+        {% if sentido == "proximo" %}<pcuff-icone nome="arrow-right"></pcuff-icone>{% endif %}
+      </span>
+    </div>
+  </a>
+{% endmacro %}
+
+{% if anterior or proximo %}
+  <div class="pcuff-navegacao-trilha">
+    <nav class="row g-3" aria-label="Trilha de estudo">
+      <div class="col-md-6">{% if anterior %}{{ link_da_trilha(anterior, "Anterior na trilha", "anterior") }}{% endif %}</div>
+      <div class="col-md-6">{% if proximo %}{{ link_da_trilha(proximo, "Próximo na trilha", "proximo") }}{% endif %}</div>
+    </nav>
+  </div>
+{% endif %}
