@@ -16,9 +16,9 @@ def test_iniciar_banco_de_novo_nao_duplica_nem_apaga_sugestoes(app, criar_usuari
         db.session.commit()
 
     resultado = app.test_cli_runner().invoke(args=["iniciar-banco"])
-    assert "18 tópicos e 82 problemas da equipe" in resultado.output
+    assert "18 tópicos e 94 problemas da equipe" in resultado.output
     assert _contar(app, Topico) == 18
-    assert _contar(app, Problema) == 83
+    assert _contar(app, Problema) == 95
 
 
 def test_iniciar_banco_de_novo_atualiza_os_subtopicos(app):

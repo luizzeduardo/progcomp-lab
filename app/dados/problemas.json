@@ -14,6 +14,16 @@
       "nome": "Stick Lengths",
       "url": "https://cses.fi/problemset/task/1074",
       "observacao": "mediana."
+    },
+    {
+      "nome": "Missing Coin Sum",
+      "url": "https://cses.fi/problemset/task/2183",
+      "observacao": "dica: ordene as moedas; enquanto a próxima for no máximo a soma atual + 1, todas as somas até a nova soma são possíveis."
+    },
+    {
+      "nome": "Movie Festival II",
+      "url": "https://cses.fi/problemset/task/1632",
+      "observacao": "dica: a ordem de activity selection (pelo fim), com um `multiset` de quando cada membro fica livre: use o que ficou livre por último antes do início."
     }
   ],
   "arvore-de-fenwick": [
@@ -67,6 +77,11 @@
   ],
   "busca-binaria": [
     {
+      "nome": "Snuke Festival",
+      "url": "https://atcoder.jp/contests/abc077/tasks/arc084_a",
+      "observacao": "dica: ordene A e C; para cada B, `lower_bound` em A conta os menores e `upper_bound` em C conta os maiores."
+    },
+    {
       "nome": "Factory Machines",
       "url": "https://cses.fi/problemset/task/1620",
       "observacao": "o exemplo desta página."
@@ -75,6 +90,16 @@
       "nome": "Array Division",
       "url": "https://cses.fi/problemset/task/1085",
       "observacao": "busca binária no maior valor permitido para a soma de cada parte."
+    },
+    {
+      "nome": "Suspension Bridges",
+      "url": "https://open.kattis.com/problems/suspensionbridges",
+      "observacao": "dica: Binary Search em números reais no parâmetro a da fórmula do enunciado; depois o comprimento sai direto."
+    },
+    {
+      "nome": "Multiplication Table",
+      "url": "https://cses.fi/problemset/task/2422",
+      "observacao": "dica: Binary Search na resposta x; a linha i tem `min(n, x / i)` números até x, e a resposta é o menor x com pelo menos (n² + 1) / 2 deles."
     }
   ],
   "decomposicao-sqrt": [
@@ -276,14 +301,29 @@
   ],
   "heavy-light-decomposition": [
     {
-      "nome": "Path Queries II",
-      "url": "https://cses.fi/problemset/task/2134",
-      "observacao": "o código desta página."
+      "nome": "Company Queries II",
+      "url": "https://cses.fi/problemset/task/1688",
+      "observacao": "dica: LCA com HLD: suba pela cadeia cujo topo é mais fundo até os dois vértices ficarem na mesma cadeia."
     },
     {
       "nome": "Path Queries",
       "url": "https://cses.fi/problemset/task/1138",
       "observacao": "soma no caminho até a raiz."
+    },
+    {
+      "nome": "Path Queries II",
+      "url": "https://cses.fi/problemset/task/2134",
+      "observacao": "o código desta página."
+    },
+    {
+      "nome": "Vertex Add Path Sum",
+      "url": "https://judge.yosupo.jp/problem/vertex_add_path_sum",
+      "observacao": "dica: HLD com uma Fenwick Tree sobre a ordem da DFS: alteração num vértice e soma no caminho."
+    },
+    {
+      "nome": "Water Tree",
+      "url": "https://codeforces.com/problemset/problem/343/D",
+      "observacao": "dica: encher é atribuir no intervalo da subárvore (Euler Tour) e esvaziar é atribuir no caminho até a raiz (HLD); as duas pedem lazy propagation."
     }
   ],
   "primalidade-e-fatoracao": [
@@ -365,6 +405,26 @@
       "nome": "Static Range Minimum Queries",
       "url": "https://cses.fi/problemset/task/1647",
       "observacao": "o problema desta página."
+    },
+    {
+      "nome": "Static RMQ",
+      "url": "https://judge.yosupo.jp/problem/staticrmq",
+      "observacao": "o mesmo problema com n e q até 5 · 10⁵: bom para ver a consulta em O(1) fazer diferença."
+    },
+    {
+      "nome": "Integers Have Friends",
+      "url": "https://codeforces.com/problemset/problem/1548/B",
+      "observacao": "dica: olhe as diferenças entre vizinhos; o maior trecho delas com MDC maior que 1 (Sparse Table de MDC e Two Pointers) dá a resposta, mais 1."
+    },
+    {
+      "nome": "Pair of Numbers",
+      "url": "https://codeforces.com/problemset/problem/359/D",
+      "observacao": "dica: um trecho serve quando o MDC é igual ao mínimo; Sparse Tables de MDC e de mínimo, e Binary Search no tamanho."
+    },
+    {
+      "nome": "Friends and Subsequences",
+      "url": "https://codeforces.com/problemset/problem/689/D",
+      "observacao": "dica: para cada l, o máximo de a só cresce e o mínimo de b só cai com r; duas Binary Searches com Sparse Tables acham os r em que são iguais."
     }
   ],
   "strings": [
