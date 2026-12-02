@@ -2,7 +2,7 @@
 
 Guia de Estudos da Equipe de Programação Competitiva da UFF, agora uma aplicação Flask. São 17 tópicos de algoritmos, matemática e estruturas de dados, com explicação, código em C++ testado e problemas para praticar. Quem tem conta marca o status de cada tópico e problema, acompanha a própria atividade num gráfico e sugere problemas, que o admin aprova.
 
-- Aplicação: https://USUARIO.pythonanywhere.com
+- Aplicação: https://luizzeduardo.pythonanywhere.com
 - Código: https://github.com/luizzeduardo/progcomp-lab
 
 ## Grupo
