@@ -69,6 +69,11 @@
                   </a>
                 </li>
               {% endif %}
+              <li>
+                {% set em_senha = request.endpoint == "contas.trocar_senha" %}
+                <a class="dropdown-item {{ 'active' if em_senha }}" href="{{ url_for('contas.trocar_senha') }}"
+                  aria-current="{{ 'page' if em_senha else 'false' }}">Trocar senha</a>
+              </li>
               <li><hr class="dropdown-divider" /></li>
               <li>
                 <form method="post" action="{{ url_for('contas.sair') }}">

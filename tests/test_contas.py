@@ -117,3 +117,49 @@ def test_bloqueio_acaba_quando_a_janela_passa(app, criar_usuario, entrar):
     assert entrar().status_code == 302
     with app.app_context():
         assert db.session.scalar(select(func.count()).select_from(TentativaLogin)) == 1
+
+
+def _trocar(cliente, atual, nova, confirmacao=None):
+    dados = {"senha_atual": atual, "nova": nova, "confirmacao": confirmacao or nova}
+    return cliente.post("/conta/senha", data=dados)
+
+
+def test_trocar_senha_pede_login(cliente):
+    resposta = cliente.get("/conta/senha")
+    assert resposta.status_code == 302 and resposta.headers["Location"].startswith("/entrar")
+
+
+def test_trocar_senha(app, cliente, criar_usuario, entrar):
+    criar_usuario()
+    entrar()
+    assert 'href="/conta/senha"' in cliente.get("/").get_data(as_text=True)
+    assert _trocar(cliente, "segredo123", "novasenha1").status_code == 302
+
+    cliente.post("/sair")
+    assert entrar().status_code == 200  # a senha antiga não serve mais
+    assert entrar(senha="novasenha1").status_code == 302
+    assert "INFO app.rotas.contas: senha trocada: usuario=1" in app.config["LOG_ARQUIVO"].read_text(encoding="utf-8")
+
+
+def test_trocar_senha_recusa_atual_errada_nova_igual_e_confirmacao_diferente(cliente, criar_usuario, entrar):
+    criar_usuario()
+    entrar()
+    assert "Senha atual incorreta." in _trocar(cliente, "errada123", "novasenha1").get_data(as_text=True)
+    assert "Escolha uma senha diferente da atual." in _trocar(cliente, "segredo123", "segredo123").get_data(as_text=True)
+    assert "As senhas não são iguais." in _trocar(cliente, "segredo123", "novasenha1", "outra1234").get_data(as_text=True)
+
+    cliente.post("/sair")
+    assert entrar().status_code == 302  # a senha continua a mesma
+
+
+def test_senha_atual_errada_conta_no_limite_do_login(cliente, criar_usuario, entrar):
+    criar_usuario()
+    entrar()
+    for _ in range(5):
+        _trocar(cliente, "errada123", "novasenha1")
+    resposta = _trocar(cliente, "segredo123", "novasenha1")
+    assert resposta.status_code == 429
+    assert "Tente de novo em 15 minutos." in resposta.get_data(as_text=True)
+
+    cliente.post("/sair")
+    assert entrar().status_code == 429

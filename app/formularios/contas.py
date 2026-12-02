@@ -21,6 +21,21 @@ class FormCadastro(Formulario):
             raise ValidationError("Já existe uma conta com esse e-mail.")
 
 
+class FormTrocarSenha(Formulario):
+    senha_atual = PasswordField("Senha atual", validators=[DataRequired()])
+    nova = PasswordField(
+        "Nova senha", validators=[DataRequired(), Length(min=8, max=128, message="Use uma senha de 8 a 128 caracteres.")]
+    )
+    confirmacao = PasswordField(
+        "Repita a nova senha", validators=[DataRequired(), EqualTo("nova", message="As senhas não são iguais.")]
+    )
+    enviar = SubmitField("Trocar senha")
+
+    def validate_nova(self, campo):
+        if campo.data == self.senha_atual.data:
+            raise ValidationError("Escolha uma senha diferente da atual.")
+
+
 class FormEntrar(Formulario):
     email = EmailField("E-mail", filters=[aparar], validators=[DataRequired(), Email(), Length(max=120)])
     senha = PasswordField("Senha", validators=[DataRequired()])

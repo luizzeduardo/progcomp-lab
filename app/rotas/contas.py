@@ -4,7 +4,7 @@ from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
 from ..extensoes import db
-from ..formularios import FormCadastro, FormEntrar
+from ..formularios import FormCadastro, FormEntrar, FormTrocarSenha
 from ..modelos import Usuario
 from ..servicos.limite_login import limpar_falhas, minutos_de_bloqueio, registrar_falha
 
@@ -40,8 +40,7 @@ def entrar():
         email = form.email.data.lower()
         if minutos := minutos_de_bloqueio(email):
             log.warning("login bloqueado: email=%s", email)
-            espera = "1 minuto" if minutos == 1 else f"{minutos} minutos"
-            flash(f"Muitas senhas erradas para este e-mail. Tente de novo em {espera}.", "danger")
+            flash(f"Muitas senhas erradas para este e-mail. Tente de novo em {_espera(minutos)}.", "danger")
             return render_template("contas/entrar.html", form=form), 429
 
         usuario = Usuario.por_email(email)
@@ -56,6 +55,31 @@ def entrar():
     return render_template("contas/entrar.html", form=form)
 
 
+# A senha atual errada conta no mesmo limite do login: são 5 em 15 minutos para o e-mail da conta.
+@bp.route("/conta/senha", methods=["GET", "POST"])
+@login_required
+def trocar_senha():
+    form = FormTrocarSenha()
+    if form.validate_on_submit():
+        if minutos := minutos_de_bloqueio(current_user.email):
+            log.warning("troca de senha bloqueada: usuario=%s", current_user.id)
+            flash(f"Muitas senhas erradas para esta conta. Tente de novo em {_espera(minutos)}.", "danger")
+            return render_template("contas/senha.html", form=form), 429
+
+        if current_user.senha_confere(form.senha_atual.data):
+            current_user.definir_senha(form.nova.data)
+            db.session.commit()
+            limpar_falhas(current_user.email)
+            log.info("senha trocada: usuario=%s", current_user.id)
+            flash("Senha trocada.", "success")
+            return redirect(url_for("principal.inicio"))
+
+        registrar_falha(current_user.email)
+        log.warning("troca de senha com a senha atual errada: usuario=%s", current_user.id)
+        form.senha_atual.errors.append("Senha atual incorreta.")
+    return render_template("contas/senha.html", form=form)
+
+
 @bp.post("/sair")
 @login_required
 def sair():
@@ -63,6 +87,10 @@ def sair():
     logout_user()
     flash("Você saiu da sua conta.", "info")
     return redirect(url_for("principal.inicio"))
+
+
+def _espera(minutos: int) -> str:
+    return "1 minuto" if minutos == 1 else f"{minutos} minutos"
 
 
 # Só aceita caminhos deste site: "/topicos/grafos" serve; "https://outro.site", "//outro.site" e "/\outro.site" não.

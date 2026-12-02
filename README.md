@@ -78,6 +78,7 @@ Os componentes que mostram dados do banco são templates Jinja (`templates/compo
 | `GET, POST /cadastro` | criar conta |
 | `GET, POST /entrar` | entrar |
 | `POST /sair` | sair |
+| `GET, POST /conta/senha` | trocar a senha (pede a atual) |
 | `POST /topicos/<slug>/status` | trocar o status de um tópico |
 | `POST /problemas/<id>/status` | trocar o status de um problema |
 | `GET, POST /problemas/sugerir` | sugerir um problema e ver as próprias sugestões |
@@ -87,15 +88,15 @@ Os componentes que mostram dados do banco são templates Jinja (`templates/compo
 
 ### Formulários
 
-`FormCadastro` e `FormEntrar` (contas), `FormSugestao` (tópico, nome, link http/https e observação) e `FormStatus` (só aceita as opções de status do model).
+`FormCadastro`, `FormEntrar` e `FormTrocarSenha` (contas), `FormSugestao` (tópico, nome, link http/https e observação) e `FormStatus` (só aceita as opções de status do model).
 
 ### Log
 
 Fica em `logs/guia-pcuff.log` (até 1 MB, mais 3 arquivos antigos) e também sai no terminal. O nível vem do `.env`:
 
 - `DEBUG`: cada requisição (método, caminho, status, tempo e usuário) e os erros de formulário.
-- `INFO`: cadastro, login, logout, troca de status, sugestão, aprovação, recusa e carga do banco.
-- `WARNING`: login que falhou, login bloqueado e acesso negado.
+- `INFO`: cadastro, login, logout, troca de senha, troca de status, sugestão, aprovação, recusa e carga do banco.
+- `WARNING`: login que falhou, login bloqueado, senha atual errada na troca de senha e acesso negado.
 - `ERROR`: exceções, com o traceback.
 
 ```
@@ -114,6 +115,7 @@ Fica em `logs/guia-pcuff.log` (até 1 MB, mais 3 arquivos antigos) e também sai
 **Com conta** (Entrar -> Crie uma)
 
 - Depois de 5 senhas erradas em 15 minutos, o login daquele e-mail fica bloqueado por até 15 minutos. A tela diz quanto falta.
+- Em **Trocar senha** (no menu com o seu nome), digite a senha atual e a nova duas vezes. Errar a senha atual conta no mesmo limite do login.
 - No topo de cada tópico, escolha o seu status: Não comecei, Lendo, Praticando ou Concluído. Em "Para praticar", escolha o status de cada problema: Não tentei, Tentando, Resolvido ou Revisar. O status é salvo na hora.
 - Na página inicial, os cards e a trilha mostram o seu status em cada tópico.
 - Na página inicial, logo depois de "Sobre o projeto", fica **Seu progresso** (o item Meu progresso, no menu com o seu nome, leva até lá): os totais por status, o gráfico de atividade dos últimos 12 meses e as últimas trocas. Cada quadrado do gráfico é um dia: passe o mouse (ou, com o foco no gráfico, use as setas) para ver quantos problemas você resolveu e quantos tópicos marcou como praticando ou concluído. Só você vê esta parte.
