@@ -142,7 +142,7 @@ flask criar-admin           # pede nome, e-mail e senha
 flask run --debug
 ```
 
-Para os testes: `pip install pytest` e depois `pytest`.
+Para os testes: `pip install pytest` e depois `python -m pytest` (na raiz do projeto; só `pytest` não acha o pacote `app`).
 
 Para adicionar um tópico, coloque-o em `app/dados/topicos.json` (com os subtópicos: âncora e título de cada seção que a busca deve achar), crie `app/templates/topicos/<slug>.html` estendendo `topico.html` e rode `flask iniciar-banco` de novo. O comando atualiza o conteúdo sem mexer em contas, status ou sugestões. Os problemas da equipe ficam em `app/dados/problemas.json`.
 
